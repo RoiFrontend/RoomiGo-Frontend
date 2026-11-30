@@ -1,0 +1,179 @@
+.modal-detail-dialog {
+  max-width: 760px !important;
+  overflow: hidden;
+  border: 1px solid var(--ui-border, rgba(15, 23, 42, 0.08));
+  border-radius: 24px !important;
+  background: var(--ui-surface, #ffffff);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18), 0 8px 20px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.modal-detail-dialog .detail-hero {
+  height: 272px;
+  background: var(--ui-surface-strong, #e2e8f0);
+}
+
+.modal-detail-dialog .detail-badge-group {
+  top: 16px;
+  left: 16px;
+  right: 64px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-detail-dialog .hero-badge {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.modal-detail-dialog .detail-body {
+  padding: 28px 32px 24px !important;
+  gap: 20px !important;
+}
+
+.modal-detail-dialog .detail-header-row {
+  align-items: end !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px !important;
+}
+
+.modal-detail-dialog .detail-header-row h2 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem) !important;
+  letter-spacing: -0.035em;
+}
+
+.modal-detail-dialog .detail-price-box {
+  min-width: 144px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-accent-border, rgba(0, 82, 255, 0.12));
+  border-radius: 14px;
+  background: var(--ui-surface-muted, #f8fbff);
+}
+
+.modal-detail-dialog .wallets-banner {
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--ui-tint-success-border, rgba(16, 185, 129, 0.2));
+  background: var(--ui-tint-success, #ecfdf5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.modal-detail-dialog .features-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 12px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--ui-border, rgba(15, 23, 42, 0.07));
+  background: var(--ui-surface-muted, #f8fafc) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.modal-detail-dialog .feature-item {
+  min-height: 56px;
+  padding: 10px;
+  border: 1px solid var(--ui-border, rgba(15, 23, 42, 0.06));
+  border-radius: 12px;
+  background: var(--ui-surface, #fff);
+  box-shadow: none;
+  font-size: 12px !important;
+  line-height: 1.35;
+}
+
+.modal-detail-dialog .feature-item i {
+  flex: 0 0 18px;
+  color: var(--ui-accent-text, #0052ff) !important;
+}
+
+.modal-detail-dialog .detail-section {
+  padding-top: 2px;
+}
+
+.modal-detail-dialog .detail-section h3 {
+  margin-bottom: 8px !important;
+  font-size: 15px !important;
+  letter-spacing: -0.015em;
+}
+
+.modal-detail-dialog .description-text,
+.modal-detail-dialog .no-reviews {
+  color: var(--ui-text-muted, #64748b) !important;
+  font-size: 13px !important;
+}
+
+.modal-detail-dialog .reviews-header {
+  margin-bottom: 8px !important;
+}
+
+.modal-detail-dialog .rating-badge {
+  padding: 6px 10px;
+  color: var(--ui-warning-text, #b45309);
+  background: var(--ui-tint-warning, #fff7ed);
+  border: 1px solid var(--ui-warning-border, #fed7aa);
+  font-size: 12px;
+}
+
+.modal-detail-dialog .modal-close {
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-detail-dialog .modal-close:active,
+.modal-detail-dialog .detail-actions .btn:active {
+  transform: scale(0.97);
+}
+
+.modal-detail-dialog .detail-actions {
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 4px -32px -24px;
+  padding: 16px 32px;
+  border-top: 1px solid var(--ui-border, rgba(15, 23, 42, 0.07));
+  background: var(--ui-surface-muted, #f8fafc);
+}
+
+.modal-detail-dialog .detail-actions .btn {
+  min-height: 44px;
+  border-radius: 12px;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 640px) {
+  .modal-detail-dialog .detail-hero {
+    height: 220px;
+  }
+
+  .modal-detail-dialog .detail-body {
+    padding: 20px 16px 18px !important;
+  }
+
+  .modal-detail-dialog .detail-header-row {
+    align-items: flex-start !important;
+    flex-direction: column;
+    display: flex;
+    gap: 12px !important;
+  }
+
+  .modal-detail-dialog .detail-price-box {
+    width: 100%;
+    text-align: left !important;
+  }
+
+  .modal-detail-dialog .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .modal-detail-dialog .detail-actions {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .modal-detail-dialog .detail-actions .btn {
+    flex: 1 1 0;
+  }
+}

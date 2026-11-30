@@ -1,0 +1,56 @@
+<section class="erp" aria-labelledby="erp-title">
+  <header class="erp__header">
+    <div>
+      <h3 id="erp-title">Fotos de la publicación</h3>
+      <p>La primera es la portada. Obligatorias: la fachada, la habitación y el baño.</p>
+    </div>
+    <span class="erp__counter" [class.is-complete]="!missing().length">{{ photos().length }}/{{ maxPhotos }}</span>
+  </header>
+
+  @if (loading()) {
+    <p class="erp__status"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Cargando las fotos…</p>
+  } @else if (loadFailed()) {
+    <p class="erp__status erp__status--error">No se pudieron cargar las fotos. Puedes guardar el resto de cambios; las fotos actuales se conservan.</p>
+  } @else {
+    <ul class="erp__grid">
+      @for (photo of photos(); track photo.url + $index; let i = $index) {
+        <li class="erp-card" [class.is-cover]="i === 0">
+          <div class="erp-card__media">
+            <img [src]="photo.url" [alt]="categoryLabel(photo.category) + ' — foto ' + (i + 1)">
+            @if (i === 0) { <span class="erp-card__badge">Portada</span> }
+            <button type="button" class="erp-card__remove" (click)="remove(i)" [attr.aria-label]="'Quitar la foto ' + (i + 1)">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <select class="erp-card__category" (change)="setCategory(i, $any($event.target).value)"
+            [attr.aria-label]="'Qué muestra la foto ' + (i + 1)">
+            @for (option of options; track option.value) {
+              <option [value]="option.value" [selected]="option.value === photo.category">{{ option.label }}</option>
+            }
+          </select>
+          @if (i !== 0) {
+            <button type="button" class="erp-card__cover" (click)="makeCover(i)">Usar de portada</button>
+          }
+        </li>
+      }
+      @if (photos().length + processing() < maxPhotos) {
+        <li>
+          <label class="erp-add">
+            <input type="file" accept="image/*" multiple (change)="onAdd($event)">
+            @if (processing() > 0) {
+              <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Procesando…
+            } @else {
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar fotos
+            }
+          </label>
+        </li>
+      }
+    </ul>
+
+    @if (missing().length && changed()) {
+      <p class="erp__status erp__status--error" role="alert">Faltan fotos de: {{ missing().join(', ') }}.</p>
+    } @else if (missing().length) {
+      <p class="erp__status">Esta publicación es anterior a las fotos obligatorias: si cambias las fotos, agrega {{ missing().join(', ') }}.</p>
+    }
+  }
+</section>

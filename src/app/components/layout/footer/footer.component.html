@@ -1,0 +1,31 @@
+<footer class="rg-footer" id="contacto-footer">
+  <div class="rg-footer-inner">
+    <div class="rg-footer-grid">
+      <div class="rg-footer-brand">
+        <button class="rg-footer-logo" type="button" (click)="app.switchTab('explore')" aria-label="RoomiGo, inicio">
+          <span><img src="/figma/landing/house-footer.svg" alt=""></span>
+          <strong>Roomi<span>Go.</span></strong>
+        </button>
+        <p>Tu próximo hogar, más cerca. Conectamos personas y espacios en Abancay, Apurímac.</p>
+        <strong class="rg-footer-tagline">Hecho para vivir Abancay.</strong>
+      </div>
+
+      <div class="rg-footer-column">
+        <h2>Explora RoomiGo</h2>
+        <button type="button" (click)="app.onSearchRoomsClick()">Buscar inmuebles</button>
+        <button type="button" (click)="app.onPublishPropertyClick()">Publicar inmueble</button>
+        <button type="button" (click)="app.scrollToSection('faq-section')">Cómo funciona</button>
+        <button type="button" (click)="app.scrollToSection('faq-section')">Centro de ayuda</button>
+      </div>
+
+      <div class="rg-footer-column rg-footer-contact">
+        <h2>Estamos en Abancay</h2>
+        <a href="mailto:hola@roomigo.pe">hola&#64;roomigo.pe</a>
+        <span>Lunes a viernes · 9:00–18:00</span>
+        <span>Abancay, Apurímac, Perú</span>
+      </div>
+    </div>
+    <div class="rg-footer-divider"></div>
+    <p class="rg-footer-legal">© 2026 RoomiGo. Fotos de referencia. Confirma los detalles y condiciones con el propietario.</p>
+  </div>
+</footer>

@@ -1,0 +1,97 @@
+<!-- =========================================================================
+     MODAL: EDITAR PUBLICACIÓN DEL PROPIETARIO
+     ========================================================================= -->
+@if (app.showOwnerEditModal(); as isOpen) {
+@if (app.ownerEditingRoom; as room) {
+<div class="modal-backdrop">
+  <div class="modal-dialog modal-md animate-scale-up" (click)="$event.stopPropagation()">
+    <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeOwnerEditRoomModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-pen-to-square text-primary"></i> Editar Publicación {{ room.id }}</h2>
+      <p>Modifica los datos de tu habitación publicada en Roomix Abancay.</p>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Título de la Publicación *</label>
+        <input type="text" class="form-input" [(ngModel)]="app.ownerEditTitle"
+          placeholder="Ej. Habitación amoblada cerca a la UNAMBA">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-textarea" [(ngModel)]="app.ownerEditDescription" rows="3"
+          placeholder="Detalles de la habitación, servicios incluidos, reglas del inmueble..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <app-location-picker labelId="edit-listing-location" [shared]="true"
+          [point]="app.ownerEditPoint ?? coordinatesOf(room)"
+          (pointChange)="app.ownerEditPoint = $event"></app-location-picker>
+      </div>
+
+      @if (app.isForSale(app.ownerEditingRoom)) {
+      <div class="form-group">
+        <label class="form-label">Precio de venta (S/) *</label>
+        <input type="number" class="form-input" [(ngModel)]="app.ownerEditSalePrice" min="1" step="1000">
+      </div>
+      } @else {
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Precio Mensual (S/.) *</label>
+          <input type="number" class="form-input" [(ngModel)]="app.ownerEditPrice" min="50" step="10">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Garantía (S/.)</label>
+          <input type="number" class="form-input" [(ngModel)]="app.ownerEditDeposit" min="0" step="10">
+        </div>
+      </div>
+      }
+
+      <div class="form-group">
+        <label class="form-label">Tipo de inmueble</label>
+        <select class="form-select" [(ngModel)]="app.ownerEditType">
+          @for (type of app.roomTypeOptions; track type.value) {
+            @if (!app.isForSale(app.ownerEditingRoom) || type.allowsSale) {
+              <option [value]="type.value">{{ type.label }} · {{ type.audience }}</option>
+            }
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Servicios Incluidos</label>
+        <div class="checkbox-group-grid">
+          <label class="checkbox-option">
+            <input type="checkbox" [(ngModel)]="app.ownerEditBathroom">
+            <span><i class="fa-solid fa-bath text-primary"></i> Baño Privado</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" [(ngModel)]="app.ownerEditWifi">
+            <span><i class="fa-solid fa-wifi text-primary"></i> WiFi Fibra Óptica</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" [(ngModel)]="app.ownerEditPets">
+            <span><i class="fa-solid fa-paw text-primary"></i> Acepta Mascotas</span>
+          </label>
+        </div>
+      </div>
+
+      <app-edit-room-photos [room]="room"></app-edit-room-photos>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="app.closeOwnerEditRoomModal()">Cancelar</button>
+        <button class="btn btn-primary" [disabled]="app.ownerEditSaving || app.ownerEditPhotosProcessing > 0" (click)="app.saveOwnerEditRoom()">
+          @if (app.ownerEditSaving) {
+          <i class="fa-solid fa-spinner fa-spin"></i> Guardando...
+          } @else {
+          <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}
+}

@@ -1,0 +1,247 @@
+<section class="rg-catalog">
+  <header class="rg-catalog-hero">
+    <div class="rg-catalog-hero__inner">
+      <nav class="rg-breadcrumb" aria-label="Ruta de navegación">
+        <button type="button" (click)="app.switchTab('explore')">Inicio</button>
+        <span aria-hidden="true">/</span>
+        <span>Buscar inmuebles</span>
+      </nav>
+      <p class="rg-eyebrow">ABANCAY · APURÍMAC</p>
+      <h1>Encuentra tu lugar en Abancay.</h1>
+      <p class="rg-catalog-hero__copy">Cuartos, minidepartamentos, departamentos y casas, en alquiler o en venta.</p>
+      <form class="rg-catalog-search" (submit)="$event.preventDefault(); search()">
+        <label for="rg-catalog-location">Ubicación o referencia</label>
+        <div class="rg-catalog-search__row">
+          <div class="rg-catalog-search__input">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="rg-catalog-location" name="location" type="search" [(ngModel)]="app.searchKeyword"
+              placeholder="Abancay, Apurímac" autocomplete="off">
+          </div>
+          <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <div class="rg-catalog-content">
+    <aside class="rg-filter-panel" aria-label="Filtros de inmuebles">
+      <div class="rg-filter-panel__heading">
+        <h2>Filtrar resultados</h2>
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+      </div>
+
+      <div class="rg-filter-field rg-filter-field--full">
+        <span id="rg-operation-label">Operación</span>
+        <div class="rg-segmented" role="radiogroup" aria-labelledby="rg-operation-label">
+          @for (op of operations; track op.value) {
+            <button type="button" role="radio" [attr.aria-checked]="app.selectedOperation === op.value"
+              [class.is-active]="app.selectedOperation === op.value" (click)="setOperation(op.value)">{{ op.label }}</button>
+          }
+        </div>
+      </div>
+
+      <label class="rg-filter-field">
+        <span>Zona</span>
+        <select [(ngModel)]="app.selectedDistrict">
+          <option value="">Todas las zonas</option>
+          <option value="Centro">Centro de Abancay</option>
+          <option value="Tamburco">Tamburco</option>
+          <option value="Patibamba">Patibamba</option>
+          <option value="UTEA">Cerca a UTEA</option>
+          <option value="UNAMBA">Cerca a UNAMBA</option>
+        </select>
+      </label>
+
+      <label class="rg-filter-field">
+        <span>Tipo</span>
+        <select [(ngModel)]="app.selectedRoomType">
+          <option value="">Todos</option>
+          @for (type of app.roomTypeOptions; track type.value) {
+            @if (app.selectedOperation !== 'SALE' || type.allowsSale) {
+              <option [value]="type.value">{{ type.label }} · {{ type.audience }}</option>
+            }
+          }
+        </select>
+      </label>
+
+      @if (app.selectedOperation === 'RENT') {
+        <label class="rg-filter-field">
+          <span>Máximo al mes</span>
+          <div class="rg-price-input">
+            <span>S/</span>
+            <input type="number" min="0" max="10000" step="50" [(ngModel)]="app.maxPrice" aria-label="Precio máximo mensual">
+          </div>
+        </label>
+      } @else if (app.selectedOperation === 'SALE') {
+        <label class="rg-filter-field">
+          <span>Precio máximo de venta</span>
+          <div class="rg-price-input">
+            <span>S/</span>
+            <input type="number" min="0" step="5000" [(ngModel)]="app.maxSalePrice" placeholder="Sin límite" aria-label="Precio máximo de venta">
+          </div>
+        </label>
+      }
+
+      <label class="rg-filter-field">
+        <span>Dormitorios</span>
+        <select [(ngModel)]="app.minBedrooms">
+          <option [ngValue]="0">Cualquiera</option>
+          <option [ngValue]="1">1 o más</option>
+          <option [ngValue]="2">2 o más</option>
+          <option [ngValue]="3">3 o más</option>
+          <option [ngValue]="4">4 o más</option>
+        </select>
+      </label>
+
+      <fieldset class="rg-filter-options">
+        <legend>Características</legend>
+        <label><input type="checkbox" [(ngModel)]="app.filterBathroom"> <span>Baño privado</span></label>
+        <label><input type="checkbox" [(ngModel)]="app.filterWifi"> <span>Wifi incluido</span></label>
+        <label><input type="checkbox" [(ngModel)]="app.filterPets"> <span>Acepta mascotas</span></label>
+      </fieldset>
+
+      <button class="rg-filter-submit" type="button" (click)="search()">Aplicar filtros</button>
+      <button class="rg-filter-reset" type="button" (click)="clearFilters()">Limpiar filtros</button>
+    </aside>
+
+    <main class="rg-catalog-results">
+      <div class="rg-results-toolbar">
+        <div>
+          <h2>{{ app.rooms().length }} {{ app.rooms().length === 1 ? 'inmueble disponible' : 'inmuebles disponibles' }} <span>en Abancay</span></h2>
+          <p>Resultados de inmuebles publicados</p>
+        </div>
+        <label class="rg-sort-control">
+          <span>Ordenar:</span>
+          <select [(ngModel)]="sortOrder" (ngModelChange)="page = 1">
+            <option value="newest">Más recientes</option>
+            <option value="price-low">Menor precio</option>
+            <option value="price-high">Mayor precio</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="rg-applied-filters">
+        <span>Abancay · Apurímac</span>
+        @if (app.selectedDistrict) { <span>{{ app.selectedDistrict }}</span> }
+        @if (app.selectedOperation) { <span>{{ app.operationLabel(app.selectedOperation) }}</span> }
+        @if (app.selectedRoomType) { <span>{{ app.getRoomTypeName(app.selectedRoomType) }}</span> }
+        @if (app.minBedrooms) { <span>{{ app.minBedrooms }}+ dormitorios</span> }
+        @if (app.filterBathroom) { <span>Baño privado</span> }
+        @if (app.filterWifi) { <span>Wifi</span> }
+        @if (app.filterPets) { <span>Acepta mascotas</span> }
+      </div>
+
+      @if (app.loadingRooms()) {
+        <div class="rg-catalog-state" role="status">
+          <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+          <span>Buscando inmuebles disponibles...</span>
+        </div>
+      } @else if (app.rooms().length === 0) {
+        <div class="rg-catalog-state rg-catalog-state--empty">
+          <span class="rg-empty-icon"><i class="fa-solid fa-house-circle-xmark" aria-hidden="true"></i></span>
+          <h3>No encontramos inmuebles con estos filtros</h3>
+          <p>Prueba otra zona o amplía tu presupuesto para ver más opciones.</p>
+          <button type="button" (click)="clearFilters()">Ver todos los inmuebles</button>
+        </div>
+      } @else {
+        <div class="rg-property-grid">
+          @for (room of paginatedRooms; track room.id) {
+            <article class="rg-property-card">
+              <button class="rg-property-card__photo" type="button" (click)="app.openRoomPage(room)"
+                [attr.aria-label]="'Ver ' + room.title">
+                @if (room.mainImageUrl) {
+                  <img [src]="room.mainImageUrl" [alt]="room.title" loading="lazy">
+                } @else {
+                  <span class="rg-property-card__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Imagen no disponible</span></span>
+                }
+                @if (app.isForSale(room)) {
+                  <span class="rg-property-card__status rg-property-card__status--sale"><i aria-hidden="true"></i>En venta</span>
+                } @else {
+                  <span class="rg-property-card__status"><i aria-hidden="true"></i>En alquiler</span>
+                }
+              </button>
+              <button type="button" class="rg-property-card__favorite" (click)="app.toggleFavorite(room)"
+                [class.is-favorite]="app.isFavorite(room.id)"
+                [attr.aria-label]="app.isFavorite(room.id) ? 'Quitar ' + room.title + ' de favoritos' : 'Guardar ' + room.title + ' en favoritos'"
+                [attr.aria-pressed]="app.isFavorite(room.id)" title="Me gusta">
+                <i [class]="app.isFavorite(room.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" aria-hidden="true"></i>
+              </button>
+              <div class="rg-property-card__body">
+                <p class="rg-property-card__location">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  {{ room.propertyAddress || 'Ubicación por confirmar' }} · {{ room.propertyCity || 'Abancay' }}
+                </p>
+                <button class="rg-property-card__title" type="button" (click)="app.openRoomPage(room)">{{ room.title }}</button>
+                <p class="rg-property-card__segment">
+                  <i [class]="app.roomTypeIcon(room.roomType)" aria-hidden="true"></i>
+                  {{ app.getRoomTypeName(room.roomType) }} <span aria-hidden="true">·</span> {{ app.audienceLabel(room.roomType) }}
+                </p>
+                <p class="rg-property-card__features">
+                  @if (room.bedrooms) {
+                    {{ room.bedrooms }} {{ room.bedrooms === 1 ? 'dormitorio' : 'dormitorios' }}
+                    @if (room.bathrooms) { <span aria-hidden="true">·</span> {{ room.bathrooms }} {{ room.bathrooms === 1 ? 'baño' : 'baños' }} }
+                  } @else {
+                    {{ room.capacity }} {{ room.capacity === 1 ? 'persona' : 'personas' }}
+                    <span aria-hidden="true">·</span>
+                    {{ room.privateBathroom ? 'Baño privado' : 'Baño compartido' }}
+                  }
+                  @if (room.sizeSqm) { <span aria-hidden="true">·</span> {{ room.sizeSqm }} m² }
+                </p>
+                <div class="rg-property-card__price">
+                  <p><strong>{{ app.priceText(room) }}</strong><span>{{ app.priceSuffix(room) }}</span></p>
+                  <button type="button" (click)="app.openRoomPage(room)" aria-label="Ver detalle del inmueble">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (pageCount > 1) {
+          <nav class="rg-pagination" aria-label="Paginación del catálogo">
+            <button type="button" [disabled]="page === 1" (click)="setPage(page - 1)" aria-label="Página anterior">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            @for (pageNumber of pageNumbers; track pageNumber) {
+              <button type="button" [class.active]="page === pageNumber" [attr.aria-current]="page === pageNumber ? 'page' : null"
+                (click)="setPage(pageNumber)">{{ pageNumber }}</button>
+            }
+            <button type="button" [disabled]="page === pageCount" (click)="setPage(page + 1)" aria-label="Página siguiente">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </nav>
+        }
+      }
+
+      <section class="rg-nearby-panel" aria-labelledby="rg-nearby-title">
+        <div class="rg-nearby-panel__copy">
+          <p class="rg-eyebrow">TU PRÓXIMA ZONA</p>
+          <h2 id="rg-nearby-title">También importa lo que tienes cerca.</h2>
+          <p>Compara las zonas de Abancay y Tamburco antes de elegir dónde vivir.</p>
+          <button type="button" (click)="app.scrollToSection('zonas-section')">Ver zonas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        @if (mapListings().length) {
+          <app-leaflet-map class="rg-catalog-map" [listings]="mapListings()" (listingSelected)="openMapListing($event)"></app-leaflet-map>
+        } @else {
+        <div class="rg-schematic-map" aria-label="Mapa ilustrativo e interactivo de Abancay y Tamburco">
+          <button class="rg-map-label rg-map-label--center" type="button"
+            [class.active]="app.activeMapZone() === 'centro'" [attr.aria-pressed]="app.activeMapZone() === 'centro'"
+            (click)="filterToMapZone('centro')">Centro de Abancay</button>
+          <button class="rg-map-label rg-map-label--north" type="button"
+            [class.active]="app.activeMapZone() === 'tamburco'" [attr.aria-pressed]="app.activeMapZone() === 'tamburco'"
+            (click)="filterToMapZone('tamburco')">Tamburco</button>
+          <button class="rg-map-label rg-map-label--south" type="button"
+            [class.active]="app.activeMapZone() === 'patibamba'" [attr.aria-pressed]="app.activeMapZone() === 'patibamba'"
+            (click)="filterToMapZone('patibamba')">Patibamba</button>
+          <button class="rg-map-marker" type="button" aria-label="Explorar opciones en el centro de Abancay"
+            [attr.aria-pressed]="app.activeMapZone() === 'centro'" (click)="filterToMapZone('centro')">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          </button>
+          <small>Mapa ilustrativo · Ubicaciones aproximadas</small>
+        </div>
+        }
+      </section>
+    </main>
+  </div>
+</section>

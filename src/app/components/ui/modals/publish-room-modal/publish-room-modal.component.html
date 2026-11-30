@@ -1,0 +1,295 @@
+<!-- =========================================================================
+     MODAL: PUBLICAR INMUEBLE (alquiler o venta, fotos obligatorias)
+     ========================================================================= -->
+@if (app.showNewRoomModal(); as isOpen) {
+<div class="modal-backdrop">
+  <div class="modal-dialog modal-lg animate-scale-up" (click)="$event.stopPropagation()">
+    <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeNewRoomModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-cloud-arrow-up text-indigo"></i> Publicar inmueble en Abancay</h2>
+      <p>Cuartos, minidepartamentos, departamentos y casas, en alquiler o en venta. El administrador revisa cada publicación.</p>
+    </div>
+
+    <div class="modal-body">
+      <!-- Inmueble / Propiedad: Selección o Escritura Manual -->
+      <div class="form-group property-mode-section">
+        <div class="property-mode-header">
+          <label class="form-label">Inmueble / Propiedad en Abancay</label>
+          <div class="property-mode-toggle">
+            <button type="button" class="btn-mode-toggle" [class.active]="app.newRoomPropertyMode === 'select'"
+              (click)="app.newRoomPropertyMode = 'select'">
+              <i class="fa-solid fa-list-check"></i> Mis Inmuebles
+            </button>
+            <button type="button" class="btn-mode-toggle" [class.active]="app.newRoomPropertyMode === 'manual'"
+              (click)="app.newRoomPropertyMode = 'manual'">
+              <i class="fa-solid fa-pen-to-square"></i> Escribir Manualmente
+            </button>
+          </div>
+        </div>
+
+        @if (app.newRoomPropertyMode === 'select') {
+        @if (app.myProperties().length > 0) {
+        <select class="form-select" [ngModel]="app.newRoomPropertyId" (ngModelChange)="app.newRoomPropertyId = $event; app.newRoomPropertyPoint = null">
+          @for (p of app.myProperties(); track p.id) {
+          <option [ngValue]="p.id">{{ p.title }} - {{ p.address }} ({{ p.city }})</option>
+          }
+        </select>
+        @for (property of app.myProperties(); track property.id) {
+          @if (property.id === app.newRoomPropertyId) {
+            <div class="pr-location">
+              <app-location-picker labelId="pr-existing-location" [shared]="true"
+                [center]="propertyCenter(property)"
+                [point]="app.newRoomPropertyPoint ?? coordinatesOf(property)"
+                (pointChange)="app.newRoomPropertyPoint = $event"></app-location-picker>
+            </div>
+          }
+        }
+        } @else {
+        <div class="no-props-alert">
+          <p><i class="fa-solid fa-circle-info"></i> Aún no tienes inmuebles registrados. Puedes escribir los datos de
+            tu inmueble manualmente.</p>
+          <button type="button" class="btn btn-sm btn-white" (click)="app.newRoomPropertyMode = 'manual'">
+            <i class="fa-solid fa-pen"></i> Escribir Inmueble Manualmente
+          </button>
+        </div>
+        }
+        } @else {
+        <!-- Escritura Manual de Inmueble -->
+        <div class="manual-property-card animate-fade-in">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-sublabel">Nombre del Inmueble / Edificio *</label>
+              <input type="text" class="form-input" [(ngModel)]="app.manualPropertyTitle"
+                placeholder="Ej. Residencial Los Sauces / Edificio Arenas">
+            </div>
+            <div class="form-group">
+              <label class="form-sublabel">Zona / Distrito en Abancay *</label>
+              <select class="form-select" [ngModel]="app.manualPropertyDistrict"
+                (ngModelChange)="app.manualPropertyDistrict = $event; app.manualPropertyPoint = null; manualPicker.cancelLocation()">
+                <option value="Centro">Centro de Abancay (Plaza de Armas)</option>
+                <option value="Tamburco">Tamburco (Frente a UNAMBA)</option>
+                <option value="Americas/Fonavi">Américas / Fonavi</option>
+                <option value="Condebamba/Aymas">Condebamba / Aymas</option>
+                <option value="Seguro/Illanya">Seguro / Illanya</option>
+                <option value="Victor Acosta/Bosque">Victor Acosta / Bosque</option>
+                <option value="Senati/Guillermo Diaz">Senati / Guillermo Diaz</option>
+                <option value="Vallecito/Circunvalacion">Vallecito el Olivo / Circunvalación</option>
+                <option value="Malvinas/San Martin">Malvinas / San Martin</option>
+                <option value="Olivo/Seoane">Olivo / Seoane</option>
+                <option value="Villa Ampay/4 de Noviembre">Villa Ampay / 4 de Noviembre</option>
+                <option value="Patibamba">Patibamba</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-sublabel">Dirección Exacta o Referencia en Abancay *</label>
+            <input type="text" class="form-input" [(ngModel)]="app.manualPropertyAddress"
+              placeholder="Ej. Av. Arenas 450, a 2 cuadras de la puerta principal">
+          </div>
+          <app-location-picker #manualPicker labelId="pr-new-location"
+            [center]="zoneCenter(app.manualPropertyDistrict)" [point]="app.manualPropertyPoint"
+            (pointChange)="app.manualPropertyPoint = $event"></app-location-picker>
+        </div>
+        }
+      </div>
+
+      <!-- Operación y tipo de inmueble -->
+      <div class="form-group">
+        <span class="form-label" id="pr-operation-label">¿Qué quieres publicar?</span>
+        <div class="pr-segmented" role="radiogroup" aria-labelledby="pr-operation-label">
+          <button type="button" role="radio" [class.is-active]="app.newRoomOperation === 'RENT'"
+            [attr.aria-checked]="app.newRoomOperation === 'RENT'" (click)="app.setNewRoomOperation('RENT')">
+            <i class="fa-solid fa-key" aria-hidden="true"></i> Alquiler mensual
+          </button>
+          <button type="button" role="radio" [class.is-active]="app.newRoomOperation === 'SALE'"
+            [attr.aria-checked]="app.newRoomOperation === 'SALE'" (click)="app.setNewRoomOperation('SALE')">
+            <i class="fa-solid fa-sign-hanging" aria-hidden="true"></i> Venta
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label" id="pr-type-label">Tipo de inmueble</span>
+        <div class="pr-types" role="radiogroup" aria-labelledby="pr-type-label">
+          @for (type of app.roomTypeOptions; track type.value) {
+            <button type="button" role="radio" class="pr-type" [class.is-active]="app.newRoomType === type.value"
+              [attr.aria-checked]="app.newRoomType === type.value"
+              [disabled]="app.newRoomOperation === 'SALE' && !type.allowsSale"
+              [title]="app.newRoomOperation === 'SALE' && !type.allowsSale ? 'Un cuarto solo se publica en alquiler' : ''"
+              (click)="app.setNewRoomType(type.value)">
+              <i [class]="type.icon" aria-hidden="true"></i>
+              <strong>{{ type.label }}</strong>
+              <span>{{ type.audience }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pr-title">Título del anuncio</label>
+        <input id="pr-title" type="text" class="form-input" maxlength="120" [(ngModel)]="app.newRoomTitle"
+          [placeholder]="app.newRoomOperation === 'SALE' ? 'Ej. Casa de 2 pisos con huerto en Villa Ampay' : 'Ej. Cuarto amoblado frente a la UNAMBA con baño privado'">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pr-description">Descripción detallada</label>
+        <textarea id="pr-description" class="form-textarea" rows="3" [(ngModel)]="app.newRoomDescription"
+          [placeholder]="app.newRoomOperation === 'SALE' ? 'Estado del inmueble, documentos (título, partida registral), servicios, accesos…' : 'Servicios incluidos (agua caliente, wifi), reglas de convivencia…'"></textarea>
+      </div>
+
+      <!-- Precios: dependen de la operación -->
+      @if (app.newRoomOperation === 'RENT') {
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pr-price">Renta mensual (S/)</label>
+            <input id="pr-price" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomPrice">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pr-deposit">Depósito de garantía (S/)</label>
+            <input id="pr-deposit" type="number" min="0" class="form-input pr-num" [(ngModel)]="app.newRoomDeposit">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pr-capacity">Capacidad (personas)</label>
+            <input id="pr-capacity" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomCapacity">
+          </div>
+        </div>
+      } @else {
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="pr-sale-price">Precio de venta (S/)</label>
+            <input id="pr-sale-price" type="number" min="1" step="1000" class="form-input pr-num"
+              [(ngModel)]="app.newRoomSalePrice" placeholder="Ej. 280000">
+          </div>
+          @if (app.newRoomType === 'HOUSE') {
+            <div class="form-group">
+              <label class="form-label" for="pr-land">Área de terreno (m²)</label>
+              <input id="pr-land" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomLandArea" placeholder="Opcional">
+            </div>
+          }
+        </div>
+      }
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="pr-size">{{ app.newRoomOperation === 'SALE' ? 'Área construida (m²)' : 'Área (m²)' }}</label>
+          <input id="pr-size" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomSize">
+        </div>
+        @if (app.newRoomType !== 'ROOM') {
+          <div class="form-group">
+            <label class="form-label" for="pr-bedrooms">Dormitorios</label>
+            <input id="pr-bedrooms" type="number" min="0" class="form-input pr-num" [(ngModel)]="app.newRoomBedrooms">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pr-bathrooms">Baños</label>
+            <input id="pr-bathrooms" type="number" min="0" class="form-input pr-num" [(ngModel)]="app.newRoomBathrooms">
+          </div>
+        }
+      </div>
+
+      <!-- Fotos: 3 obligatorias + adicionales -->
+      <div class="form-group pr-photos">
+        <div class="pr-photos__header">
+          <div>
+            <span class="form-label"><i class="fa-solid fa-camera text-primary" aria-hidden="true"></i> Fotos del inmueble</span>
+            <p class="pr-photos__hint">Obligatorias: la fachada, la habitación y el baño. Puedes sumar hasta {{ app.maxPhotos - 3 }} más.</p>
+          </div>
+          <span class="pr-photos__counter" [class.is-complete]="app.newRoomMissingRequired.length === 0">
+            {{ 3 - app.newRoomMissingRequired.length }}/3 obligatorias · {{ app.newRoomPhotoCount }}/{{ app.maxPhotos }}
+          </span>
+        </div>
+
+        <div class="pr-slots">
+          @for (category of app.requiredPhotoCategories; track category) {
+            @let option = app.photoCategoryOptions[$index];
+            <div class="pr-slot" [class.is-filled]="app.newRoomRequiredPhotos[category]">
+              <input type="file" accept="image/*" #slotInput hidden (change)="app.onSelectRequiredPhoto(category, $event)">
+              @if (app.newRoomRequiredPhotos[category]; as url) {
+                <img [src]="url" [alt]="option.label">
+                <span class="pr-slot__tag"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ option.label }}</span>
+                <div class="pr-slot__tools">
+                  <button type="button" (click)="slotInput.click()" [attr.aria-label]="'Cambiar foto: ' + option.label">
+                    <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" (click)="app.removeRequiredPhoto(category)" [attr.aria-label]="'Quitar foto: ' + option.label">
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                  </button>
+                </div>
+              } @else {
+                <button type="button" class="pr-slot__empty" (click)="slotInput.click()">
+                  <i [class]="option.icon" aria-hidden="true"></i>
+                  <strong>{{ option.label }}</strong>
+                  <span>{{ option.hint }}</span>
+                  <em>Obligatoria</em>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        @if (app.newRoomExtraPhotos.length > 0) {
+          <div class="pr-extras">
+            @for (photo of app.newRoomExtraPhotos; track $index) {
+              <div class="pr-extra">
+                <img [src]="photo.url" alt="Foto adicional {{ $index + 1 }}">
+                <select class="pr-extra__category" [(ngModel)]="photo.category" [attr.aria-label]="'Qué muestra la foto ' + ($index + 1)">
+                  @for (option of app.photoCategoryOptions; track option.value) {
+                    <option [ngValue]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+                <button type="button" class="pr-extra__remove" (click)="app.removeExtraPhoto($index)" aria-label="Quitar foto adicional">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <input type="file" #extraInput multiple accept="image/*" hidden (change)="app.onSelectExtraPhotos($event)">
+        <button type="button" class="pr-add-more" (click)="extraInput.click()"
+          [disabled]="app.newRoomExtraPhotos.length >= app.maxPhotos - 3">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar fotos adicionales (sala, cocina, patio…)
+        </button>
+        @if (app.newRoomPhotosProcessing > 0) {
+          <p class="pr-photos__processing" role="status"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Optimizando fotos…</p>
+        }
+      </div>
+
+      @if (app.newRoomOperation === 'RENT') {
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="app.newRoomBathroom">
+            <span>Baño privado</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="app.newRoomWifi">
+            <span>Wifi incluido</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="app.newRoomPets">
+            <span>Acepta mascotas</span>
+          </label>
+        </div>
+      }
+
+      <p class="pr-footnote">
+        @if (app.newRoomOperation === 'SALE') {
+          La publicación se enviará al administrador para su revisión. En venta no se reserva ni se cobra por la plataforma: los interesados te pedirán una visita.
+        } @else {
+          La publicación se enviará al administrador para su revisión. Por ahora no se requiere ningún pago.
+        }
+      </p>
+<div class="modal-actions">
+        <button class="btn btn-secondary" (click)="app.closeNewRoomModal()">Cancelar</button>
+        <button class="btn btn-primary" [disabled]="app.newRoomSubmitting" (click)="app.submitRoomWithoutPayment()">
+          @if (app.newRoomSubmitting) {
+          <i class="fa-solid fa-spinner fa-spin"></i> Enviando publicación…
+          } @else {
+          <i class="fa-solid fa-circle-check"></i> Enviar para revisión
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}

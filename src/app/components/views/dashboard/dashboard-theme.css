@@ -1,0 +1,192 @@
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-layout-container {
+  /* Mantiene las barras fijas ligadas al viewport, también en móvil. */
+  animation: none;
+  background: var(--ui-panel-canvas, #f3f6fa);
+  height: calc(100dvh - 88px);
+}
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage {
+  padding: 32px 36px 48px;
+  gap: 24px;
+  background: var(--ui-panel-canvas, #f3f6fa);
+}
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(24px, 2.6vw, 36px);
+  color: var(--ui-text-strong, #142b49);
+  font-weight: 700;
+  line-height: 1.2;
+}
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metrics,
+app-admin-dashboard .admin-metrics-grid { gap: 16px; }
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric,
+app-admin-dashboard .admin-metric-card {
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid var(--ui-panel-line, rgba(15,23,42,.06));
+  background: var(--ui-surface, #fff);
+  box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255,255,255,.9)), 0 2px 4px var(--ui-panel-shadow, rgba(15,35,70,.045)), 0 8px 24px var(--ui-panel-shadow, rgba(15,35,70,.045));
+  transition: transform 180ms cubic-bezier(.16,1,.3,1), box-shadow 180ms cubic-bezier(.16,1,.3,1);
+}
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+:is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > small { color: var(--ui-text-muted, #64748b); }
+app-admin-dashboard .admin-header-banner { padding: 0; border: 0; background: transparent; box-shadow: none; }
+app-admin-dashboard .admin-shield-icon, app-admin-dashboard .admin-header-badge { display: none; }
+app-admin-dashboard .admin-metrics-grid .admin-metric-card { position: relative; display: block; }
+app-admin-dashboard .admin-metric-card .metric-icon { position: absolute; right: 24px; top: 24px; background: transparent; width: 24px; height: 24px; color: var(--ui-accent-text, #1264e8); }
+app-admin-dashboard .admin-metric-card .metric-title { padding-right: 24px; text-transform: none; color: var(--ui-text-muted, #64748b); font-size: 12px; font-weight: 500; }
+app-admin-dashboard .admin-metric-card .metric-num { font-size: 32px; color: var(--ui-text-strong, #142b49); }
+app-admin-dashboard .admin-metric-card .metric-body { gap: 16px; }
+app-admin-dashboard .admin-metric-card .kpi-micro-badge { color: var(--ui-success-text, #087f63); background: transparent; }
+app-admin-dashboard .admin-crud-block { border-radius: 20px; }
+app-admin-dashboard .crud-header-icon, app-admin-dashboard .crud-tag-pill { display: none; }
+app-admin-dashboard .crud-title { font-size: 22px; font-weight: 500; }
+app-admin-dashboard .crud-search-box { max-width: none; min-width: 0; background: var(--ui-surface, #fff); padding: 16px; border-radius: 12px; }
+app-admin-dashboard .crud-search-input { min-width: 0; }
+app-admin-dashboard .crud-desc { max-width: 640px; }
+app-admin-dashboard .moderation-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+app-admin-dashboard .moderation-heading h3 { margin: 0 0 8px; color: var(--ui-text-strong, #142b49); font: 500 22px/1.2 'Outfit', sans-serif; }
+app-admin-dashboard .moderation-heading p { margin: 0; color: var(--ui-text-muted, #64748b); font-size: 12px; line-height: 1.5; }
+@media (max-width: 860px) {
+  app-admin-dashboard .moderation-heading { align-items: flex-start; flex-direction: column; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-layout-container { height: auto; min-height: calc(100dvh - 72px); }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage { padding: 24px 16px 32px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric,
+  app-admin-dashboard .admin-metric-card { padding: 16px; }
+}
+
+@media (max-width: 600px) {
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage { padding: 24px 16px 32px; min-width: 0; gap: 16px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-overview__header { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .section-title { font-size: clamp(24px, 6vw, 28px); line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .section-desc { font-size: 13px; line-height: 1.65; margin-top: 8px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; width: 100%; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-actions .btn { width: 100%; margin: 0; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice { padding: 16px; gap: 12px; border-radius: 16px; align-items: flex-start; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice p { font-size: 12px; line-height: 1.65; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { min-width: 0; padding: 16px; border-radius: 16px; gap: 8px; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > span { padding-right: 20px; font-size: 12px; line-height: 1.5; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > strong { font-size: clamp(24px, 7vw, 32px); overflow-wrap: anywhere; line-height: 1.2; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > small { font-size: 11px; line-height: 1.5; }
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i { top: 16px; right: 16px; font-size: 15px; }
+}
+
+@media (width >= 1024px) {
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-layout-container {
+    height: calc(100dvh - var(--desktop-header-height) - 1px);
+    box-sizing: border-box;
+    padding-inline-start: var(--desktop-sidebar-width);
+    /* Un ancestro transformado desplazaría el sidebar fijo al entrar al panel. */
+    animation: none;
+  }
+
+  :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage {
+    min-width: 0;
+    padding: 32px 32px 48px;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Una misma jerarquía de superficies y estados para los tres roles. */
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric {
+  --metric-ink: var(--ui-accent-text, #1264e8);
+  --metric-tint: var(--ui-tint-accent, #eaf2ff);
+  padding: 24px;
+  gap: 12px;
+}
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > span {
+  max-width: none; min-height: 40px; padding-inline-end: 48px;
+  font-size: 13px; line-height: 1.5; color: var(--ui-text-body, #475569);
+}
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > strong { line-height: 1.2; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > small { font-size: 12px; line-height: 1.5; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i {
+  display: grid; place-items: center; position: absolute;
+  top: 24px; right: 24px; width: 40px; height: 40px;
+  border-radius: 12px; background: var(--metric-tint); color: var(--metric-ink); font-size: 18px;
+}
+/* Repite el tratamiento semántico en las tarjetas KPI legado de Propietario y Administrador. */
+app-root app-owner-dashboard .owner-metric-card,
+app-root app-admin-dashboard .admin-metric-card {
+  border: 1px solid var(--ui-panel-line, rgba(15, 23, 42, 0.06));
+  background: var(--ui-surface, #fff);
+  box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255, 255, 255, 0.9)),
+    0 2px 4px var(--ui-panel-shadow, rgba(15, 35, 70, 0.045)),
+    0 8px 24px var(--ui-panel-shadow, rgba(15, 35, 70, 0.045));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+app-root app-owner-dashboard .owner-metric-card:nth-child(1) .metric-icon,
+app-root app-owner-dashboard .owner-metric-card:nth-child(2) .metric-icon,
+app-root app-admin-dashboard .admin-metric-card:nth-child(1) .metric-icon {
+  color: var(--ui-accent-text, #1264e8);
+  background: var(--ui-tint-accent, #eaf2ff);
+}
+app-root app-owner-dashboard .owner-metric-card:nth-child(3) .metric-icon,
+app-root app-admin-dashboard .admin-metric-card:nth-child(2) .metric-icon {
+  color: var(--ui-success-text, #047857);
+  background: var(--ui-tint-success, #e8f7f0);
+}
+app-root app-owner-dashboard .owner-metric-card:nth-child(4) .metric-icon,
+app-root app-admin-dashboard .admin-metric-card:nth-child(3) .metric-icon {
+  color: var(--ui-panel-money-text, #4f46a5);
+  background: var(--ui-panel-money-tint, #efedfc);
+}
+app-root app-admin-dashboard .admin-metric-card:nth-child(4) .metric-icon {
+  color: var(--ui-warning-text, #a16207);
+  background: var(--ui-tint-warning, #fff4df);
+}
+app-root app-admin-dashboard .admin-metric-card .metric-icon { border-radius: 12px; }
+app-root .rg-dashboard-metric:has(.fa-circle-check) {
+  --metric-ink: var(--ui-success-text, #047857);
+  --metric-tint: var(--ui-tint-success, #e8f7f0);
+}
+app-root .rg-dashboard-metric:has(:is(.fa-clock, .fa-shield-halved)) {
+  --metric-ink: var(--ui-warning-text, #a16207);
+  --metric-tint: var(--ui-tint-warning, #fff4df);
+}
+app-root .rg-dashboard-metric:has(.fa-wallet) {
+  --metric-ink: var(--ui-panel-money-text, #4f46a5);
+  --metric-tint: var(--ui-panel-money-tint, #efedfc);
+}
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-refresh,
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-desktop-action {
+  min-height: 44px; border: 1px solid var(--ui-border, #dbe3ed);
+  background: var(--ui-surface, #fff); color: var(--ui-text-body, #475569);
+  box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255,255,255,.9)), 0 1px 2px var(--ui-panel-shadow, rgba(15,35,70,.045));
+}
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice {
+  padding: 12px 16px; gap: 12px; border: 1px solid var(--ui-panel-line, rgba(15,23,42,.06));
+  border-inline-start: 3px solid var(--ui-accent-text, #1264e8);
+  background: var(--ui-tint-accent, #eaf2ff); border-radius: 12px;
+}
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice p { font-size: 12px; color: var(--ui-text-body, #475569); line-height: 1.6; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) :is(.panel-filter-pill, .tenant-mobile-filters button) { min-height: 44px; touch-action: manipulation; }
+
+@media (hover: hover) and (pointer: fine) {
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255,255,255,.9)), 0 4px 8px var(--ui-panel-shadow, rgba(15,35,70,.045)), 0 12px 28px var(--ui-panel-shadow, rgba(15,35,70,.045));
+  }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-refresh:hover { background: var(--ui-hover, #f8fafc); }
+  app-root :is(app-owner-dashboard, app-admin-dashboard) :is(.owner-metric-card, .admin-metric-card):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255, 255, 255, 0.9)),
+      0 4px 8px var(--ui-panel-shadow, rgba(15, 35, 70, 0.045)),
+      0 12px 28px var(--ui-panel-shadow, rgba(15, 35, 70, 0.045));
+  }
+}
+@media (width < 768px) {
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { padding: 16px; gap: 8px; grid-template-rows: minmax(40px, auto) 1fr minmax(32px, auto); }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > span { min-height: 40px; padding-inline-end: 40px; font-size: 12px; }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i { top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 12px; font-size: 15px; }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > small { font-size: 11px; }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { transition: none; transform: none; }
+  app-root :is(app-owner-dashboard, app-admin-dashboard) :is(.owner-metric-card, .admin-metric-card) { transition: none; transform: none; }
+}

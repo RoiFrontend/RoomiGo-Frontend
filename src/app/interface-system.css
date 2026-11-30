@@ -1,0 +1,222 @@
+/* Shared interaction layer. Keep component layouts and semantic state colors intact.
+   Important dimensions here intentionally replace legacy fixed-height controls. */
+app-root {
+  --control-radius: 12px;
+  --control-ease: cubic-bezier(.16, 1, .3, 1);
+  --surface-shadow: inset 0 1px 0 var(--ui-surface, #fff),
+    0 1px 2px var(--ui-shadow-soft, rgba(15, 23, 42, .04)),
+    0 8px 24px var(--ui-shadow-soft, rgba(15, 23, 42, .03));
+  --font-heading: 'Outfit', sans-serif;
+}
+app-root :is(button, a, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+app-root :is(button, a, input[type='checkbox'], input[type='radio']) { touch-action: manipulation; }
+app-root button { user-select: none; }
+app-root button:active:not(:disabled) { transform: scale(.97); }
+app-root button:focus-visible { transform: none; }
+app-root :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ui-accent-text, #1264e8);
+  outline-offset: 4px;
+}
+app-root :is(h1, h2, h3) { font-family: var(--font-heading); text-wrap: balance; }
+app-root :is(p, label) { text-wrap: pretty; }
+app-root :is(.section-title, .rg-catalog-hero h1) { letter-spacing: -.035em; }
+
+/* Primary actions are deliberately quieter than decorative marketing elements. */
+app-root .btn {
+  height: auto !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  padding: 12px 20px !important;
+  border-radius: var(--control-radius);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  gap: 8px;
+  white-space: normal;
+  text-align: center;
+  transition: transform 160ms var(--control-ease), background-color 160ms var(--control-ease),
+    border-color 160ms var(--control-ease), box-shadow 160ms var(--control-ease) !important;
+}
+app-root .btn-primary {
+  background: var(--primary, #0052ff) !important;
+  border-color: var(--primary, #0052ff) !important;
+  box-shadow: inset 0 1px 0 var(--ui-button-highlight, rgba(255,255,255,.18)),
+    0 2px 3px var(--ui-shadow-soft, rgba(15,23,42,.08)) !important;
+}
+app-root :is(.btn-secondary, .btn-white) {
+  background: var(--ui-surface, #fff) !important;
+  border-color: var(--ui-border, #dce3ec) !important;
+  box-shadow: 0 1px 2px var(--ui-shadow-soft, rgba(15,23,42,.04)) !important;
+}
+app-root .btn-success {
+  background: var(--ui-action-success, #087f5b) !important;
+  border-color: var(--ui-action-success, #087f5b) !important;
+  box-shadow: none !important;
+}
+app-root .btn-sm { padding: 8px 12px !important; font-size: 12px; }
+app-root :is(.btn, .rg-account-btn, .rg-segmented button, .theme-seg-btn):active:not(:disabled) {
+  transform: scale(.97);
+}
+app-root :is(button, .btn):disabled,
+app-root [aria-disabled='true'] { cursor: not-allowed; opacity: .55; transform: none !important; }
+app-root [aria-busy='true'] { cursor: progress; }
+
+/* Forms: one field rhythm, visible focus and no placeholder-as-label styling. */
+app-root :is(.form-label, .form-label-compact) {
+  color: var(--ui-text-body, #334155);
+  font: 600 12px/1.5 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 8px;
+}
+app-root :is(.form-input, .form-select, .form-textarea, .form-input-compact) {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  border: 1px solid var(--ui-border-strong, #cbd5e1);
+  border-radius: var(--control-radius);
+  padding: 12px 16px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-text-strong, #142b49);
+  line-height: 1.5;
+  transition: border-color 160ms var(--control-ease), box-shadow 160ms var(--control-ease);
+}
+app-root :is(.form-input, .form-select, .form-textarea, .form-input-compact):focus {
+  border-color: var(--ui-accent-text, #1264e8) !important;
+  box-shadow: 0 0 0 3px var(--ui-tint-accent, #eaf2ff) !important;
+}
+app-root .input-with-icon .form-input { padding-left: 44px; }
+app-root .auth-input-password-wrap .auth-modern-input { padding-right: 48px; }
+app-root :is(input, textarea)::placeholder { color: var(--ui-text-subtle, #738096); opacity: 1; }
+app-root :is(input, select, textarea)[aria-invalid='true'],
+app-root :is(input, select, textarea).ng-invalid.ng-touched {
+  border-color: var(--ui-danger-text, #b91c1c) !important;
+}
+app-root :is(.modal-dialog, .rg-account-card, .rg-filter-panel) { box-shadow: var(--surface-shadow); }
+app-root .modal-dialog {
+  border: 1px solid var(--ui-border, #e2e8f0);
+  border-radius: 24px;
+  overscroll-behavior: contain;
+}
+app-root .modal-dialog .modal-header h2 { font-weight: 700; letter-spacing: -.025em; }
+app-root .modal-dialog .modal-header p { color: var(--ui-text-muted, #64748b); line-height: 1.65; }
+app-root :is(.empty-state, .empty-state-card) {
+  padding: 32px 24px;
+  border: 1px solid var(--ui-border, #e2e8f0);
+  box-shadow: none;
+  gap: 8px;
+}
+app-root :is(.empty-state, .empty-state-card) p { line-height: 1.65; max-width: 40ch; }
+app-root :is(.empty-state-icon-box, .empty-icon-circle) {
+  width: 48px; height: 48px; border-radius: 16px;
+  background: var(--ui-tint-accent, #eff6ff);
+  border: 1px solid var(--ui-border-accent, #dbeafe);
+  box-shadow: none;
+}
+app-root :is(.custom-table, .owner-properties-table) th { font-size: 11px; letter-spacing: .04em; }
+app-root :is(.custom-table, .owner-properties-table) td { line-height: 1.6; }
+app-root :is(.room-price, .metric-num, .panel-count) { font-variant-numeric: tabular-nums; }
+app-root :is(.rg-room-card, .rg-property-card) {
+  border-radius: 20px;
+  box-shadow: var(--surface-shadow);
+}
+app-root :is(.rg-room-heart, .rg-property-card__favorite) { width: 44px; height: 44px; }
+app-root :is(.rg-filter-field select, .rg-price-input, .rg-sort-control select) {
+  min-height: 44px; border-radius: 12px; font-size: 13px;
+}
+app-root .rg-property-card__location { font-size: 11px; }
+app-root .rg-property-card__price p span { font-size: 11px; }
+app-root .rg-catalog-hero__inner { padding-block: 24px 32px; }
+app-root .rg-dashboard-overview__header { gap: 24px; align-items: flex-start; }
+app-root .rg-dashboard-overview__header .section-desc { max-width: 64ch; line-height: 1.65; }
+app-root .rg-dashboard-notice { border-color: var(--ui-border-accent, #dbeafe); box-shadow: none; }
+app-root .rg-dashboard-metric > small { color: var(--ui-text-muted, #64748b); }
+app-root :is(.rg-account-card__head h2, .crud-title) { letter-spacing: -.02em; }
+app-root :is(.rg-account-btn, .rg-button, .rg-catalog-search__row > button, .rg-segmented button) {
+  transition: transform 160ms var(--control-ease), background-color 160ms var(--control-ease), border-color 160ms var(--control-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  app-root .btn-primary:hover:not(:disabled) { background: var(--primary-dark, #0038b8) !important; }
+  app-root :is(.btn-secondary, .btn-white):hover:not(:disabled) {
+    background: var(--ui-surface-muted, #f8fafc) !important;
+    border-color: var(--ui-border-strong, #b8c5d6) !important;
+  }
+  app-root .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  app-root .btn:active:not(:disabled) { transform: scale(.97); }
+}
+@media (hover: none), (pointer: coarse) {
+  app-root :is(input:not([type='checkbox']):not([type='radio']), select, textarea) { font-size: 16px !important; }
+  app-root :is(.btn, .rg-account-btn, .theme-seg-btn) { min-height: 48px !important; }
+  app-root :is(.btn, .room-card, .rg-room-card, .rg-property-card, .mobile-nav-item, .mobile-quick-btn):hover { transform: none; }
+  app-root :is(.rg-room-card:hover .rg-room-image > img, .rg-property-card:hover .rg-property-card__photo img) { transform: none; }
+  app-root .btn-primary:hover { background: var(--primary, #0052ff) !important; }
+  app-root :is(.btn-secondary, .btn-white):hover { background: var(--ui-surface, #fff) !important; }
+  app-root :is(.btn, .mobile-nav-item, .mobile-quick-btn):active:not(:disabled) { transform: scale(.97); }
+}
+@media (max-width: 600px) {
+  app-root .modal-backdrop {
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  app-root .modal-dialog {
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+    border-radius: 20px;
+    scroll-padding-block: 24px;
+  }
+  app-root :is(.empty-state, .empty-state-card) { padding: 24px 16px; }
+  app-root .btn { padding: 12px 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  app-root *, app-root *::before, app-root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Keyboard activation must not move the target out from under its focus ring. */
+app-root button:focus-visible:not(:disabled) { transform: none !important; }
+
+@media (width >= 1024px) {
+  app-root {
+    --desktop-header-height: 72px;
+    --desktop-sidebar-width: 256px;
+    --desktop-primary: var(--primary, #0052ff);
+    --desktop-primary-hover: var(--primary-dark, #0038b8);
+    --ui-on-primary: #fff;
+    --desktop-action-height: 44px;
+    --desktop-action-shadow: inset 0 1px 0 var(--ui-button-highlight, rgba(255, 255, 255, .18)),
+      0 1px 2px var(--ui-shadow-soft, rgba(15, 23, 42, .08)),
+      0 4px 8px var(--ui-shadow-soft, rgba(15, 23, 42, .05));
+  }
+
+  /* Legacy component styles set local dimensions and colors for these actions. */
+  app-root :is(.btn.btn-primary, .rg-nav-button--primary, .rg-publish-button, .rg-button--primary,
+    .rg-catalog-search__row > button, .rg-filter-submit, .rg-signin-submit,
+    .rg-catalog-state button, .rg-caption-cta, .rg-favorites__browse, .rg-favorites__toolbar > button,
+    .rg-detail-booking > button, .rg-detail-missing > button, .vr__btn--primary,
+    .rg-account-btn:not(.rg-account-btn--ghost)) {
+    min-height: var(--desktop-action-height) !important;
+    height: auto !important;
+    padding-block: 8px !important;
+    border-radius: var(--control-radius) !important;
+    background: var(--desktop-primary) !important;
+    border-color: var(--desktop-primary) !important;
+    color: var(--ui-on-primary, #fff) !important;
+    box-shadow: var(--desktop-action-shadow) !important;
+  }
+
+  app-root .desktop-panel-footer { display: none; }
+}
+
+@media (width >= 1024px) and (hover: hover) and (pointer: fine) {
+  app-root :is(.btn.btn-primary, .rg-nav-button--primary, .rg-publish-button, .rg-button--primary,
+    .rg-catalog-search__row > button, .rg-filter-submit, .rg-signin-submit,
+    .rg-catalog-state button, .rg-caption-cta, .rg-favorites__browse, .rg-favorites__toolbar > button,
+    .rg-detail-booking > button, .rg-detail-missing > button, .vr__btn--primary,
+    .rg-account-btn:not(.rg-account-btn--ghost)):hover:not(:disabled):not(.is-disabled) {
+    background: var(--desktop-primary-hover) !important;
+    border-color: var(--desktop-primary-hover) !important;
+  }
+}

@@ -1,0 +1,20 @@
+:host { display: block; min-width: 0; }
+.location-picker { display: grid; gap: 8px; }
+.location-header, .location-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.location-header h3 { margin: 0; color: var(--ui-text-strong, #142b49); font: 700 15px/1.25 'Outfit', sans-serif; }
+.location-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 4px 12px; border: 1px solid var(--ui-border, #e2e8f0); border-radius: 12px;
+  color: var(--ui-accent-text, #1264e8); background: var(--ui-surface, #fff);
+  font: 700 12px/1.4 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+  transition: transform 160ms var(--control-ease), background-color 160ms var(--control-ease);
+}
+.location-action:active { transform: scale(.97); }
+.location-center { min-height: 32px; padding-inline: 4px; border: 0; background: transparent; font-size: 11px; }
+.location-footer p, .location-note, .location-error { margin: 0; color: var(--ui-text-muted, #64748b); font-size: 11px; line-height: 1.5; }
+.location-footer .is-set { color: var(--ui-success-text, #047857); font-weight: 700; }
+.location-error { color: var(--ui-danger-text, #b91c1c); }
+@media (hover: hover) and (pointer: fine) {
+  .location-action:hover:not(:disabled) { background: var(--ui-hover, #f1f5f9); }
+}
+@media (pointer: coarse) { .location-center { min-height: 44px; } }

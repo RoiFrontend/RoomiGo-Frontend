@@ -1,0 +1,85 @@
+@if (app.adminTab() === 'users') {
+  <section class="admin-users-block glass-card animate-fade-in" aria-labelledby="admin-users-title">
+    <header class="admin-users-heading">
+      <div>
+        <p class="rg-dashboard-eyebrow">COMUNIDAD ROOMIGO</p>
+        <h3 id="admin-users-title">Usuarios</h3>
+        <p>Consulta las cuentas registradas y su rol dentro de la plataforma.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" (click)="app.loadAdminUsers()" [disabled]="app.loadingAdminUsers()">
+        <i class="fa-solid fa-arrows-rotate" [class.fa-spin]="app.loadingAdminUsers()" aria-hidden="true"></i>
+        Actualizar
+      </button>
+    </header>
+
+    <div class="admin-users-toolbar">
+      <label class="admin-users-search">
+        <span class="sr-only">Buscar usuarios</span>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" [(ngModel)]="app.adminUserSearchKeyword" placeholder="Buscar por nombre o correo…">
+      </label>
+      <label class="admin-users-filter">
+        <span>Rol</span>
+        <select [(ngModel)]="app.adminUserFilterRole">
+          <option value="ALL">Todos los roles</option>
+          <option value="ROLE_TENANT">Inquilinos</option>
+          <option value="ROLE_OWNER">Propietarios</option>
+          <option value="ROLE_ADMIN">Administradores</option>
+        </select>
+      </label>
+    </div>
+
+    @if (app.loadingAdminUsers() && !app.adminUsers().length) {
+      <div class="admin-users-empty" role="status">
+        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+        <p>Cargando usuarios…</p>
+      </div>
+    } @else if (!app.filteredAdminUsers.length) {
+      <div class="admin-users-empty">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+        <p>No encontramos usuarios con esos filtros.</p>
+      </div>
+    } @else {
+      <div class="admin-users-table-wrap">
+        <table class="admin-users-table">
+          <caption class="sr-only">Usuarios registrados en RoomiGo</caption>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Contacto</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Registro</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of app.filteredAdminUsers; track user.id) {
+              <tr>
+                <td>
+                  <div class="admin-user-person">
+                    @if (user.profileImage) {
+                      <img [src]="user.profileImage" alt="">
+                    } @else {
+                      <span class="admin-user-avatar" aria-hidden="true">{{ (user.firstName || 'U').charAt(0) }}{{ (user.lastName || '').charAt(0) }}</span>
+                    }
+                    <div>
+                      <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+                      <small>#{{ user.id }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="admin-user-email">{{ user.email }}</span>
+                  @if (user.phone) { <small class="admin-user-phone">{{ user.phone }}</small> }
+                </td>
+                <td><span class="admin-user-role" [class.admin-user-role--admin]="user.role === 'ROLE_ADMIN'">{{ app.adminUserRoleLabel(user.role) }}</span></td>
+                <td><span class="admin-user-status" [class.admin-user-status--inactive]="user.status !== 'ACTIVE'">{{ app.adminUserStatusLabel(user.status) }}</span></td>
+                <td class="admin-user-date">{{ user.createdAt ? (user.createdAt | date:'dd MMM yyyy') : '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}

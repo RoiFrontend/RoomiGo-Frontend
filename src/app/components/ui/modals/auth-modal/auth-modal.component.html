@@ -1,0 +1,195 @@
+<dialog
+  #authDialog
+  class="rg-auth-dialog"
+  aria-labelledby="roomigo-auth-title"
+  (cancel)="$event.preventDefault(); app.closeAuth()"
+>
+  @if (app.showAuthModal()) {
+    <header class="auth-heading">
+      <h2 id="roomigo-auth-title" tabindex="-1">
+        @switch (app.authMode()) {
+          @case ('register') {
+            Crea tu cuenta
+          }
+          @case ('verify') {
+            Verifica tu correo
+          }
+          @default {
+            Recuperar contraseña
+          }
+        }
+      </h2>
+      <button
+        type="button"
+        class="auth-close"
+        (click)="app.closeAuth()"
+        aria-label="Cerrar"
+        autofocus
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      @if (app.authMode() === 'register') {
+        <p>Encuentra o publica un inmueble en Abancay.</p>
+      }
+    </header>
+
+    <div class="auth-content">
+      @if (app.authSuccessMessage) {
+        <div class="auth-success-box" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-check"></i> {{ app.authSuccessMessage }}
+        </div>
+      }
+
+      @if (app.authError) {
+        <div class="auth-error-box" role="alert" aria-live="assertive">
+          <i class="fa-solid fa-triangle-exclamation"></i> {{ app.authError }}
+        </div>
+      }
+
+      @if (app.authMode() === 'verify') {
+        <div class="auth-verify-panel">
+          <div class="auth-verify-icon" aria-hidden="true">
+            <i class="fa-solid fa-envelope-circle-check"></i>
+          </div>
+          <div class="auth-verify-copy">
+            <p>
+              Enviamos un código de 6 dígitos a <strong>{{ app.authEmail }}</strong
+              >. Caduca en 10 minutos.
+            </p>
+          </div>
+        </div>
+
+        <form class="auth-fields" (ngSubmit)="app.verifyRegistrationOtp()">
+          <div class="auth-field auth-otp-group">
+            <label for="registration-otp">Código de verificación</label>
+            <input
+              id="registration-otp"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              class="auth-otp-input"
+              [(ngModel)]="app.authOtpCode"
+              placeholder="000000"
+            />
+          </div>
+          <button type="submit" class="auth-primary" [disabled]="app.authLoading" [attr.aria-busy]="app.authLoading">
+            Verificar cuenta
+          </button>
+          <div class="auth-back-to-login">
+            <button type="button" class="auth-text-button" [disabled]="app.authLoading" (click)="app.resendRegistrationOtp()">
+              Reenviar código
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (app.authMode() === 'register') {
+        <app-auth-register></app-auth-register>
+      }
+
+      @if (app.authMode() === 'forgot') {
+        @if (app.authResetStep === 'REQUEST_CODE') {
+          <div class="form-group auth-field-group">
+            <label class="form-label" for="modal-reset-email">Correo electrónico registrado</label>
+            <input
+              id="modal-reset-email"
+              type="email"
+              autocomplete="email"
+              class="form-input"
+              [(ngModel)]="app.authResetEmail"
+              placeholder="ejemplo@correo.com"
+            />
+          </div>
+
+          <div class="auth-action">
+            <button
+              class="auth-primary"
+              [disabled]="app.authResetLoading"
+              (click)="app.requestResetCode()"
+            >
+              @if (app.authResetLoading) {
+                <i class="fa-solid fa-spinner fa-spin"></i> Enviando código...
+              } @else {
+                <i class="fa-solid fa-paper-plane"></i> Enviar Código de Seguridad
+              }
+            </button>
+          </div>
+        }
+
+        @if (app.authResetStep === 'ENTER_NEW_PASSWORD') {
+          <div class="reset-code-alert">
+            <i class="fa-solid fa-circle-check text-emerald"></i>
+            <div>
+              <strong>Revisa tu correo</strong>
+              <p>{{ app.authResetSuccessMessage }} Si no lo ves, busca en la carpeta de spam.</p>
+            </div>
+          </div>
+
+          <div class="form-group auth-field-group">
+            <label class="form-label" for="modal-reset-code">Código de seguridad (6 dígitos)</label>
+            <input
+              id="modal-reset-code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              class="form-input code-input font-mono"
+              [(ngModel)]="app.authResetCode"
+              placeholder="Ej. 654321"
+            />
+          </div>
+
+          <div class="form-group auth-field-group">
+            <div class="label-with-hint">
+              <label class="form-label" for="modal-reset-password">Nueva contraseña</label>
+              <span class="field-hint">8+ caracteres, mayúscula, número y símbolo</span>
+            </div>
+            <input
+              id="modal-reset-password"
+              type="password"
+              class="form-input"
+              [(ngModel)]="app.authNewPassword"
+              autocomplete="new-password"
+              placeholder="Nueva contraseña"
+            />
+          </div>
+
+          <div class="form-group auth-field-group">
+            <label class="form-label" for="modal-reset-confirm">Confirmar nueva contraseña</label>
+            <input
+              id="modal-reset-confirm"
+              type="password"
+              class="form-input"
+              [(ngModel)]="app.authConfirmPassword"
+              autocomplete="new-password"
+              placeholder="Repite la nueva contraseña"
+            />
+          </div>
+
+          <div class="auth-action">
+            <button
+              class="auth-primary"
+              [disabled]="app.authResetLoading"
+              (click)="app.submitResetPassword()"
+            >
+              @if (app.authResetLoading) {
+                <i class="fa-solid fa-spinner fa-spin"></i> Guardando...
+              } @else {
+                <i class="fa-solid fa-lock-open"></i> Restablecer Contraseña y Acceder
+              }
+            </button>
+          </div>
+        }
+
+        <div class="auth-back-to-login">
+          <button type="button" class="auth-text-button" (click)="app.openSignInPage()">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Iniciar Sesión
+          </button>
+        </div>
+      }
+    </div>
+  }
+</dialog>
+<app-auth-social></app-auth-social>

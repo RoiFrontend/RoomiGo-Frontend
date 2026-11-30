@@ -1,0 +1,93 @@
+/* Visible, consistent close controls, independent of icon-font availability. */
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn) {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  flex: 0 0 44px; padding: 0; border-radius: 50%;
+  background: var(--ui-surface, #fff) !important;
+  border: 1px solid var(--ui-border-strong, #cbd5e1) !important;
+  color: var(--ui-accent-text, #1264e8) !important;
+  box-shadow: inset 0 1px 0 var(--ui-surface, #fff), 0 2px 4px var(--ui-shadow-soft, rgba(15,23,42,.06)), 0 8px 20px var(--ui-shadow-soft, rgba(15,23,42,.04)) !important;
+  cursor: pointer; display: inline-grid; place-items: center;
+  transition: transform 180ms cubic-bezier(.16,1,.3,1), background-color 180ms cubic-bezier(.16,1,.3,1), border-color 180ms cubic-bezier(.16,1,.3,1);
+}
+.modal-backdrop .modal-dialog :is(.auth-close-btn, .settings-close-btn) { position: relative; }
+.modal-backdrop .modal-dialog .modal-close { top: 12px; right: 12px; }
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn) > i { display: none; }
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn)::before,
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn)::after {
+  content: ''; position: absolute; width: 16px; height: 2px; top: calc(50% - 1px); left: calc(50% - 8px);
+  border-radius: 2px; background: currentColor; transform: rotate(45deg);
+}
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn)::after { transform: rotate(-45deg); }
+@media (hover: hover) and (pointer: fine) {
+  .modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn):hover { background: var(--ui-tint-accent, #eff6ff) !important; border-color: var(--ui-accent-text, #1264e8) !important; transform: translateY(-1px); }
+}
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn):active { transform: scale(.97); }
+.modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn):focus-visible { outline: 3px solid var(--ui-accent-text, #1264e8); outline-offset: 3px; }
+.modal-backdrop .modal-dialog > .modal-header { padding-right: 64px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop .modal-dialog :is(.modal-close, .auth-close-btn, .settings-close-btn) { transition: none; }
+}
+/* Shared mobile form rhythm. Component-specific desktop layouts stay unchanged. */
+@media (max-width: 600px) {
+  .modal-backdrop { padding: 12px; align-items: center; }
+  .modal-backdrop .modal-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 20px;
+    padding: 24px 16px;
+  }
+  .modal-backdrop .modal-dialog > .modal-header { padding-right: 64px !important; }
+  .modal-dialog .modal-header h2 { font: 700 22px/1.25 'Outfit', sans-serif; overflow-wrap: anywhere; }
+  .modal-dialog .modal-header p { font-size: 13px; line-height: 1.6; }
+  .modal-dialog .modal-body { padding: 16px 0 0; min-width: 0; }
+  .modal-dialog :is(.form-row, .form-row-compact, .auth-names-grid) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .modal-dialog .form-group { min-width: 0; }
+  :is(.modal-dialog, .panel-main-stage) :is(.form-label, .form-sublabel) { display: block; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+  :is(.modal-dialog, .panel-main-stage) :is(.form-input, .form-select, .form-textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  :is(.modal-dialog, .panel-main-stage) textarea { min-height: 112px; resize: vertical; }
+  :is(.modal-dialog, .panel-main-stage) .btn {
+    min-height: 48px;
+    min-width: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  /* Legacy global button/input rules use fixed heights with !important. */
+  :is(.modal-dialog, .panel-main-stage) .btn { height: auto !important; min-height: 48px !important; max-height: none !important; padding: 12px 16px !important; }
+  :is(.modal-dialog, .panel-main-stage) :is(.form-input, .form-select, .form-textarea) { height: auto !important; min-height: 48px !important; max-height: none !important; font-size: 16px !important; }
+  .modal-dialog :is(.modal-footer, .property-mode-header) { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .modal-dialog .modal-footer .btn { width: 100%; margin: 0; }
+  .modal-dialog .property-mode-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .modal-dialog .btn-mode-toggle { min-height: 48px; padding: 8px; font-size: 12px; white-space: normal; line-height: 1.5; }
+  .modal-dialog .no-props-alert { padding: 16px; }
+  .modal-dialog .no-props-alert .btn { width: 100%; }
+  .settings-modal-card .settings-option-row { align-items: stretch; flex-direction: column; gap: 12px; padding: 16px 0; }
+  .settings-modal-card .settings-option-action-wrap { width: 100%; }
+  .settings-modal-card .theme-toggle-segmented { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .settings-modal-card .theme-seg-btn { min-height: 44px; padding: 8px; font-size: 12px; }
+  .rg-account .rg-account-card__head { align-items: flex-start; gap: 12px; }
+  .rg-account .rg-account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rg-account .rg-account-btn { min-height: 48px; padding: 12px 16px; white-space: normal; text-align: center; }
+  .rg-account :is(input:not([type='file']):not([type='checkbox']), select, textarea) { font-size: 16px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+}

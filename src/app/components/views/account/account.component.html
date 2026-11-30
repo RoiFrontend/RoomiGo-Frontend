@@ -1,0 +1,136 @@
+<section class="rg-account">
+  <header class="rg-account__header">
+    <p class="rg-account__eyebrow">MI CUENTA</p>
+    <h1>Tus datos y tu seguridad.</h1>
+    <p>Lo que cambies aquí se guarda en RoomiGo y se ve en todos tus dispositivos.</p>
+  </header>
+
+  <div class="rg-account__content">
+    <!-- ==================== DATOS PERSONALES ==================== -->
+    <article class="rg-account-card" aria-labelledby="account-profile-title">
+      <div class="rg-account-card__head">
+        <div>
+          <h2 id="account-profile-title">Datos personales</h2>
+          <p>Así te ven los propietarios e interesados.</p>
+        </div>
+        <span class="rg-account-badge">{{ roleLabel }}</span>
+      </div>
+
+      <div class="rg-account-photo">
+        <span class="rg-account-avatar" aria-hidden="true">
+          @if (image) { <img [src]="image" alt=""> } @else { {{ initials }} }
+        </span>
+        <div class="rg-account-photo__actions">
+          <label class="rg-account-btn rg-account-btn--ghost" [class.is-disabled]="confirming()">
+            <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImageSelected($event)" [disabled]="confirming()">
+            <i class="fa-regular fa-image" aria-hidden="true"></i>
+            {{ imageLoading ? 'Procesando…' : (image ? 'Cambiar foto' : 'Subir foto') }}
+          </label>
+          @if (image) {
+            <button type="button" class="rg-account-link" (click)="removeImage()" [disabled]="confirming()">Quitar foto</button>
+          }
+        </div>
+      </div>
+
+      <div class="rg-account-grid">
+        <label class="rg-account-field">
+          <span>Nombre</span>
+          <input type="text" [(ngModel)]="firstName" autocomplete="given-name" maxlength="50" [disabled]="confirming()">
+        </label>
+        <label class="rg-account-field">
+          <span>Apellido</span>
+          <input type="text" [(ngModel)]="lastName" autocomplete="family-name" maxlength="50" [disabled]="confirming()">
+        </label>
+        <label class="rg-account-field">
+          <span>Celular</span>
+          <input type="tel" [(ngModel)]="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="985 660 123" [disabled]="confirming()">
+          <small>Se muestra cuando confirmas una reserva o una visita. Cambiarlo pide tu contraseña.</small>
+        </label>
+        <label class="rg-account-field">
+          <span>Correo</span>
+          <input type="email" [value]="auth.currentUser()?.email || ''" readonly aria-readonly="true">
+          <small>Identifica tu cuenta y no se puede cambiar.</small>
+        </label>
+      </div>
+
+      @if (profileError) {
+        <p class="rg-account-error" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ profileError }}</p>
+      }
+
+      @if (confirming()) {
+        <div class="rg-account-review" role="region" aria-labelledby="account-review-title">
+          <h3 id="account-review-title">Revisa antes de guardar</h3>
+          <ul>
+            @for (change of changes(); track change.label) {
+              <li>
+                <span>{{ change.label }}</span>
+                <span class="rg-account-review__values">
+                  <s>{{ change.before }}</s>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  <strong>{{ change.after }}</strong>
+                </span>
+              </li>
+            }
+          </ul>
+          @if (phoneChanged) {
+            <label class="rg-account-field">
+              <span>Contraseña actual</span>
+              <input type="password" [(ngModel)]="confirmPassword" autocomplete="current-password" (keyup.enter)="saveProfile()">
+              <small>Por seguridad, confirma que eres tú para cambiar el teléfono.</small>
+            </label>
+          }
+          <div class="rg-account-actions">
+            <button type="button" class="rg-account-btn rg-account-btn--ghost" (click)="confirming.set(false)" [disabled]="profileSaving">Volver a editar</button>
+            <button type="button" class="rg-account-btn" (click)="saveProfile()" [disabled]="profileSaving">
+              @if (profileSaving) { <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Guardando… } @else { Confirmar y guardar }
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="rg-account-actions">
+          @if (changes().length) {
+            <button type="button" class="rg-account-btn rg-account-btn--ghost" (click)="discard()">Descartar</button>
+          }
+          <button type="button" class="rg-account-btn" (click)="review()" [disabled]="!changes().length || imageLoading">
+            Revisar cambios
+          </button>
+        </div>
+      }
+    </article>
+
+    <!-- ==================== CONTRASEÑA ==================== -->
+    <article class="rg-account-card" aria-labelledby="account-password-title">
+      <div class="rg-account-card__head">
+        <div>
+          <h2 id="account-password-title">Contraseña</h2>
+          <p>Al cambiarla se cierran las sesiones abiertas en otros dispositivos.</p>
+        </div>
+        <span class="rg-account-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+      </div>
+      <form class="rg-account-stack" (ngSubmit)="changePassword()">
+        <input type="email" class="rg-account-hidden" [value]="auth.currentUser()?.email || ''" autocomplete="username" tabindex="-1" aria-hidden="true">
+        <label class="rg-account-field">
+          <span>Contraseña actual</span>
+          <input type="password" [(ngModel)]="pwCurrent" name="pwCurrent" autocomplete="current-password">
+        </label>
+        <label class="rg-account-field">
+          <span>Contraseña nueva</span>
+          <input type="password" [(ngModel)]="pwNew" name="pwNew" autocomplete="new-password">
+          <small>{{ passwordHint }}.</small>
+        </label>
+        <label class="rg-account-field">
+          <span>Repite la contraseña nueva</span>
+          <input type="password" [(ngModel)]="pwRepeat" name="pwRepeat" autocomplete="new-password">
+        </label>
+        @if (pwError) {
+          <p class="rg-account-error" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ pwError }}</p>
+        }
+        <div class="rg-account-actions">
+          <button type="submit" class="rg-account-btn" [disabled]="pwSaving || !pwCurrent || !pwNew || !pwRepeat">
+            @if (pwSaving) { <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Guardando… } @else { Cambiar contraseña }
+          </button>
+        </div>
+      </form>
+    </article>
+  </div>
+</section>

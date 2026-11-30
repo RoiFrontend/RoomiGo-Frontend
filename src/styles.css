@@ -1,0 +1,513 @@
+/* ==========================================================================
+   ROOMIX ABANCAY - DESIGN SYSTEM & GLOBAL STYLES
+   Estética Moderna: Blanco Puro y Azul Eléctrico (#0052FF)
+   Animaciones de Olas de Mar, Alto Contraste y 100% Responsivo
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Hamster Script';
+  src: url('assets/fonts/hamster/Hamster.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hamster';
+  src: url('assets/fonts/hamster/Hamster.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Identidad compartida de los tres paneles; el navy coincide con el Hero. */
+  --ui-panel-nav-bg: #092c61;
+  --ui-panel-nav-text: rgba(255, 255, 255, 0.78);
+  --ui-panel-nav-strong: #ffffff;
+  --ui-panel-nav-muted: #b7c9e3;
+  --ui-panel-nav-hover: rgba(255, 255, 255, 0.08);
+  --ui-panel-nav-active: rgba(255, 255, 255, 0.14);
+  --ui-panel-nav-line: rgba(255, 255, 255, 0.1);
+  --ui-panel-nav-accent: #ffb454;
+  --ui-panel-nav-blue: #80b4ff;
+  --ui-panel-canvas: #f3f6fa;
+  --ui-panel-line: rgba(15, 23, 42, 0.06);
+  --ui-panel-highlight: rgba(255, 255, 255, 0.9);
+  --ui-panel-shadow: rgba(15, 35, 70, 0.045);
+  --ui-panel-money-text: #4f46a5;
+  --ui-panel-money-tint: #efedfc;
+  /* Color Palette - Blanco y Azul Eléctrico */
+  --bg-main: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f7ff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8faff;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Azul Eléctrico & Acentos */
+  --primary: #0052ff;
+  --primary-light: #2563eb;
+  --primary-dark: #0038b8;
+  --primary-glow: rgba(0, 82, 255, 0.35);
+
+  --secondary: #06b6d4;
+  --secondary-glow: rgba(6, 182, 212, 0.35);
+
+  --accent-pink: #ec4899;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+
+  --gradient-brand: linear-gradient(135deg, #0052ff 0%, #2563eb 50%, #06b6d4 100%);
+  --gradient-secondary: linear-gradient(135deg, #0052ff 0%, #38bdf8 100%);
+  --gradient-ocean: linear-gradient(180deg, rgba(0, 82, 255, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+  --gradient-card: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(0, 82, 255, 0.12);
+  --border-glow: rgba(0, 82, 255, 0.4);
+  --shadow-sm: 0 2px 10px rgba(0, 82, 255, 0.06);
+  --shadow-md: 0 8px 30px -4px rgba(0, 82, 255, 0.12);
+  --shadow-lg: 0 16px 40px -6px rgba(15, 23, 42, 0.15);
+  --shadow-glow: 0 0 25px var(--primary-glow);
+
+  /* Typography - Modern Sans Serif System */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  /* Emil Kowalski Spring Easings & Physics */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --transition-fast: 0.15s var(--ease-out-expo);
+  --transition-normal: 0.25s var(--ease-out-expo);
+  --transition-bounce: 0.38s var(--ease-out-back);
+  --transition-spring: 0.45s var(--ease-spring);
+
+  /* Impeccable Layered Shadows */
+  --shadow-layered-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 4px rgba(15, 23, 42, 0.02);
+  --shadow-layered-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+}
+
+/* Dark theme tokens */
+html.dark-theme {
+  --ui-panel-canvas: #0b1221;
+  --ui-panel-line: rgba(148, 163, 184, 0.14);
+  --ui-panel-highlight: rgba(255, 255, 255, 0.04);
+  --ui-panel-shadow: rgba(0, 0, 0, 0.14);
+  --ui-panel-money-text: #b9b1ff;
+  --ui-panel-money-tint: rgba(167, 139, 250, 0.14);
+  --bg-main: #0b1120;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+  --bg-card: #0f172a;
+  --bg-card-hover: #1e293b;
+  --bg-glass: rgba(15, 23, 42, 0.92);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-inverse: #0f172a;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(0, 82, 255, 0.5);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 30px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -6px rgba(0, 0, 0, 0.6);
+  --shadow-layered-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-layered-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-layered-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+  /* ------------------------------------------------------------------------
+     Tokens semánticos del modo oscuro (--ui-*). Los CSS de los componentes los
+     usan como var(--ui-x, <color original>): en claro no están definidos y se
+     ve el color original; aquí toman el valor oscuro. Ver docs/arquitectura.md.
+     ------------------------------------------------------------------------ */
+  color-scheme: dark;
+
+  /* Superficies: página < pozo (muted) < tarjeta < chip (sunken) < fuerte */
+  --ui-surface: #131c2f;
+  --ui-surface-muted: #0f1727;
+  --ui-surface-sunken: #1b263b;
+  --ui-surface-strong: #26324b;
+  --ui-surface-glass: rgba(15, 22, 38, 0.88);
+  --ui-hover: rgba(148, 163, 184, 0.1);
+
+  /* Tintes de estado sobre fondo oscuro */
+  --ui-tint-accent: rgba(77, 140, 255, 0.14);
+  --ui-tint-success: rgba(16, 185, 129, 0.14);
+  --ui-tint-danger: rgba(244, 63, 94, 0.14);
+  --ui-tint-warning: rgba(245, 158, 11, 0.14);
+
+  /* Texto (contraste AA sobre --ui-surface) */
+  --ui-text-strong: #eef2f8;
+  --ui-text-body: #cdd6e3;
+  --ui-text-muted: #a1aec2;
+  --ui-text-subtle: #8492a8;
+  --ui-accent-text: #82abff;
+  --ui-success-text: #4fd1a5;
+  --ui-danger-text: #fb7f97;
+  --ui-warning-text: #f5c04d;
+
+  /* Bordes */
+  --ui-border: rgba(148, 163, 184, 0.2);
+  --ui-border-soft: rgba(148, 163, 184, 0.12);
+  --ui-border-strong: rgba(148, 163, 184, 0.32);
+  --ui-border-accent: rgba(110, 160, 255, 0.38);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Glassmorphism Canvas — Professional Blue & White mesh */
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%,   rgba(0, 108, 228, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 10%,  rgba(0, 163, 255, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 95%,  rgba(0, 53, 128, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 90% 70%,  rgba(0, 108, 228, 0.3) 0%, transparent 55%),
+    linear-gradient(160deg, #00224f 0%, #003580 40%, #004bb0 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Oscuro: fondo liso. La malla azul de arriba se transparenta en las franjas con tinte
+   (p. ej. la de ventajas del inicio) y en oscuro quedaba como una banda azul intensa. */
+html.dark-theme body {
+  background: var(--bg-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ui-text-strong, #0f172a);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Scrollbars share the theme tokens across the page and nested scrollers. */
+html {
+  --scrollbar-thumb: var(--ui-text-muted, #64748b);
+  --scrollbar-track: var(--ui-surface-sunken, #f1f5f9);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:is(html, .table-responsive, .panel-main-stage, .dashboard-sidebar, .dashboard-vertical-sidebar) {
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  :is(html, .table-responsive, .panel-main-stage, .dashboard-sidebar, .dashboard-vertical-sidebar) {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: var(--scrollbar-thumb);
+  }
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES (OLAS DE MAR & FLOTACIÓN)
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+
+/* Animación de Olas de Mar */
+@keyframes waveFlow {
+  0% { transform: translateX(0) translateZ(0) scaleY(1); }
+  50% { transform: translateX(-25%) translateZ(0) scaleY(1.05); }
+  100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+}
+
+@keyframes waveParallax1 {
+  0% { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
+}
+
+@keyframes waveParallax2 {
+  0% { transform: translate3d(-60px, 0, 0); }
+  100% { transform: translate3d(60px, 0, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   SURFACES & GLASSMORPHISM — FULL GLASS DESIGN SYSTEM
+   ========================================================================== */
+
+/* Glass Panel — Navbar, Modal frames, Section wrappers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass Card — Room cards, Info boxes */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   BUTTONS (BLANCO Y AZUL ELÉCTRICO - TOUCH OPTIMIZED)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.45rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 44px; /* Touch target móvil */
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #006ce4 0%, #004bb0 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 108, 228, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #005ce6 0%, #003580 100%);
+  box-shadow: 0 6px 24px rgba(0, 108, 228, 0.5);
+  transform: translateY(-2px);
+}
+}
+
+.btn-secondary {
+  background: var(--ui-surface-glass, rgba(255, 255, 255, 0.95));
+  color: var(--ui-accent-text, #006ce4);
+  border: 1.5px solid #006ce4;
+  box-shadow: 0 2px 8px rgba(0, 108, 228, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.btn-secondary:hover {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-accent-text, #004bb0);
+  border-color: #004bb0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 108, 228, 0.15);
+}
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.btn-success:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.btn-danger:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+}
+
+.btn-sm {
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  min-height: 38px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   BADGES & CHIPS
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-brand {
+  background: rgba(0, 82, 255, 0.12);
+  color: var(--ui-accent-text, #0052ff);
+  border: 1px solid rgba(0, 82, 255, 0.3);
+}
+
+/* Utility Helpers */
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+
+/* Tabular Figures (Emil Kowalski / Impeccable Typography Standard) */
+.tabular-nums,
+.price-value,
+.stat-number,
+.badge-price,
+.room-price,
+.detail-price,
+[class*="price"],
+[class*="precio"] {
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet creates marker and popup nodes outside Angular's template. */
+app-leaflet-map .roomigo-map-dot { display: grid; place-items: center; touch-action: none; }
+app-leaflet-map .roomigo-map-dot::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ui-on-primary, #fff);
+  border-radius: 50%;
+  background: var(--primary, #0052ff);
+  box-shadow: 0 2px 5px var(--ui-shadow-soft, rgba(15, 23, 42, .28));
+}
+app-leaflet-map .roomigo-map-price > span {
+  position: absolute;
+  inset: auto auto 0 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border-accent, #dbeafe);
+  background: var(--ui-surface, #fff);
+  color: var(--ui-accent-text, #1264e8);
+  box-shadow: 0 1px 4px var(--ui-shadow-soft, rgba(15, 23, 42, .15));
+  font: 700 12px/1.4 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+app-leaflet-map .roomigo-map-price:focus-visible > span { outline: 2px solid var(--ui-accent-text, #1264e8); }
+app-leaflet-map .leaflet-popup-content-wrapper,
+app-leaflet-map .leaflet-popup-tip { background: var(--ui-surface, #fff); color: var(--ui-text-strong, #142b49); }
+app-leaflet-map .roomigo-map-links { display: grid; gap: 4px; }
+app-leaflet-map .roomigo-map-links button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ui-accent-text, #1264e8);
+  background: var(--ui-surface-muted, #f1f5f9);
+  text-align: left;
+  cursor: pointer;
+}

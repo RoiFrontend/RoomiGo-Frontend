@@ -1,0 +1,98 @@
+<!-- =========================================================================
+     MODAL: CONFIGURACIONES (SETTINGS MODAL - INSPIRADO EN IMAGEN DE REFERENCIA)
+     Tema (claro, oscuro o según el sistema), modo de uso (inquilino o propietario) y notificaciones.
+     Cada opción se aplica y se guarda al instante: no hay botón de «Guardar».
+     ========================================================================= -->
+@if (app.showSettingsModal(); as isOpen) {
+<div class="modal-backdrop">
+  <div class="modal-dialog settings-modal-card animate-scale-up" (click)="$event.stopPropagation()">
+
+    <!-- Header Superior: Configuraciones + Cerrar (X) -->
+    <div class="settings-modal-header">
+      <div class="settings-header-title-wrap">
+        <h3 class="settings-modal-title">Configuración</h3>
+      </div>
+      <button type="button" class="settings-close-btn" (click)="app.closeSettingsModal()" aria-label="Cerrar modal" title="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Contenido de Opciones en Español -->
+    <div class="settings-modal-body">
+      
+      <!-- Fila 1: Tema (Claro / Oscuro / Sistema) -->
+      <div class="settings-option-row">
+        <div class="settings-option-label-wrap">
+          <span class="settings-option-label">Tema de Pantalla</span>
+        </div>
+        <div class="settings-option-action-wrap">
+          <div class="theme-toggle-segmented" role="radiogroup" aria-label="Tema de pantalla">
+            @for (opt of themeOptions; track opt.value) {
+              <button type="button" class="theme-seg-btn" role="radio"
+                      [class.active]="theme.preference() === opt.value"
+                      [attr.aria-checked]="theme.preference() === opt.value"
+                      (click)="chooseTheme(opt.value)" [title]="opt.title">
+                <i [class]="opt.icon" aria-hidden="true"></i>
+                <span>{{ opt.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 2: Modo de uso (inquilino ⇄ propietario); no aplica a administración -->
+      @if (app.auth.isTenant() || app.auth.isOwner()) {
+      <div class="settings-option-row">
+        <div class="settings-option-label-wrap">
+          <span class="settings-option-label">Modo de uso</span>
+          <span class="settings-option-hint">Cámbialo cuando quieras. Tus reservas y publicaciones se conservan.</span>
+        </div>
+        <div class="settings-option-action-wrap">
+          <div class="theme-toggle-segmented" role="radiogroup" aria-label="Modo de uso" [attr.aria-busy]="roleSaving()">
+            @for (opt of roleOptions; track opt.value) {
+              <button type="button" class="theme-seg-btn" role="radio"
+                      [class.active]="app.auth.currentUser()?.role === opt.value"
+                      [attr.aria-checked]="app.auth.currentUser()?.role === opt.value"
+                      [disabled]="roleSaving()"
+                      (click)="chooseRole(opt.value)" [title]="opt.title">
+                <i [class]="opt.icon" aria-hidden="true"></i>
+                <span>{{ opt.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Fila 3: Notificaciones -->
+      <div class="settings-option-row">
+        <div class="settings-option-label-wrap">
+          <span class="settings-option-label">Notificaciones</span>
+        </div>
+        <div class="settings-option-action-wrap">
+          <!-- Antes era un texto fijo ("Permitidas") sin función; ahora abre el panel real -->
+          <button type="button" class="settings-select-display" (click)="openNotifications($event)">
+            <span class="settings-select-val">
+              {{ notifications.unreadCount() ? notifications.unreadCount() + ' sin leer' : 'Ver avisos' }}
+            </span>
+            <i class="fa-regular fa-bell settings-select-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pie: los cambios se guardan solos; «Listo» solo cierra -->
+    <div class="settings-modal-footer">
+      <p class="settings-autosave-note" [class.is-saved]="savedFlash()" aria-live="polite">
+        <i [class]="savedFlash() ? 'fa-solid fa-circle-check' : 'fa-regular fa-floppy-disk'" aria-hidden="true"></i>
+        <span>{{ savedFlash() ? 'Guardado' : 'Los cambios se guardan solos' }}</span>
+      </p>
+      <button type="button" class="btn-settings-done" (click)="app.closeSettingsModal()">
+        <span>Listo</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+}

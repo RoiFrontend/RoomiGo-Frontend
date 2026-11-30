@@ -1,0 +1,75 @@
+<!-- ==========================================================================
+     ROOMIX ABANCAY - WEB APP CONTAINER
+     Plataforma modular de alquiler de cuartos en la Provincia de Abancay, Apurímac
+     Arquitectura basada en componentes desacoplados y limpios
+     ========================================================================== -->
+
+<div class="app-layout">
+
+  <!-- ==================== NOTIFICACIONES Y MENSAJES TOAST ==================== -->
+  <app-toast></app-toast>
+
+  <!-- ==================== BARRA DE NAVEGACIÓN SUPERIOR ==================== -->
+  <app-navbar></app-navbar>
+
+  <!-- ==================== MENÚ LATERAL RESPONSIVE (DRAWER) ==================== -->
+  <app-mobile-nav-drawer></app-mobile-nav-drawer>
+
+  <!-- ==================== CONTENEDOR DE VISTAS PRINCIPALES ==================== -->
+  <main class="main-content">
+    @if (activeTab() === 'explore') {
+      <app-landing-page></app-landing-page>
+    }
+
+    @if (activeTab() === 'catalog') {
+      <app-room-catalog></app-room-catalog>
+    }
+
+    @if (activeTab() === 'favorites') {
+      <app-favorites></app-favorites>
+    }
+
+    @if (activeTab() === 'room-detail') {
+      <app-property-detail></app-property-detail>
+    }
+
+    @if (activeTab() === 'sign-in') {
+      <app-signin></app-signin>
+    }
+
+    @if (activeTab() === 'my-bookings') {
+      <app-tenant-dashboard></app-tenant-dashboard>
+    }
+
+    @if (activeTab() === 'owner-panel') {
+      <app-owner-dashboard></app-owner-dashboard>
+    }
+
+    @if (activeTab() === 'account') {
+      <app-account></app-account>
+    }
+
+    @if (activeTab() === 'admin-panel') {
+      <app-admin-dashboard></app-admin-dashboard>
+    }
+  </main>
+
+  <!-- ==================== MODALES Y DIÁLOGOS DE INTERACCIÓN ==================== -->
+  <app-room-detail-modal></app-room-detail-modal>
+  <app-booking-modal></app-booking-modal>
+  <app-visit-modal></app-visit-modal>
+  <app-publish-room-modal></app-publish-room-modal>
+  <app-review-modal></app-review-modal>
+  <app-edit-location-modal></app-edit-location-modal>
+  <app-admin-edit-room-modal></app-admin-edit-room-modal>
+  <app-admin-delete-room-modal></app-admin-delete-room-modal>
+  <app-owner-edit-room-modal></app-owner-edit-room-modal>
+  <app-owner-delete-room-modal></app-owner-delete-room-modal>
+  <app-mp-receipt-modal></app-mp-receipt-modal>
+  <app-settings-modal></app-settings-modal>
+  <app-auth-modal></app-auth-modal>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <app-footer [class.desktop-panel-footer]="activeTab() === 'my-bookings' || activeTab() === 'owner-panel' || activeTab() === 'admin-panel'"></app-footer>
+
+</div>

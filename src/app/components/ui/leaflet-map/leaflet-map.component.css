@@ -1,0 +1,25 @@
+:host { display: block; position: relative; isolation: isolate; min-width: 0; }
+.leaflet-canvas {
+  height: var(--roomigo-map-height, 212px);
+  border: 1px solid var(--ui-border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--ui-surface-muted, #f1f5f9);
+}
+.leaflet-canvas.is-picker { cursor: crosshair; }
+.map-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--ui-text-body, #334155);
+  font-size: 12px;
+  z-index: 450;
+}
+.map-message--tiles {
+  inset: 8px 8px auto auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--ui-surface, #fff);
+}
+@media (pointer: coarse) { .leaflet-canvas { touch-action: pan-y; } }

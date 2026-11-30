@@ -1,0 +1,60 @@
+@if (app.activeTab() === 'owner-panel') {
+<div class="panel-layout-container animate-fade-in">
+  <app-dashboard-sidebar role="owner"></app-dashboard-sidebar>
+  <div class="panel-main-stage">
+    @if (app.ownerTab() === 'explore') {
+    <app-room-catalog></app-room-catalog>
+    } @else {
+    <div class="dashboard-header rg-dashboard-overview__header">
+      <div>
+        <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
+        <h2 class="section-title">Hola, {{ app.auth.currentUser()?.firstName || 'Propietario' }}. Este es tu espacio.</h2>
+        <p class="section-desc">Gestiona tus inmuebles y acompaña cada solicitud de alquiler.</p>
+      </div>
+      <div class="rg-dashboard-actions">
+        <button class="btn btn-secondary btn-sm panel-refresh" aria-label="Actualizar inmuebles y solicitudes" title="Actualizar inmuebles y solicitudes" (click)="app.loadOwnerData()">
+          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> <span>Actualizar</span>
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="app.openNewRoomModal()">
+          <i class="fa-solid fa-plus"></i> Publicar inmueble
+        </button>
+      </div>
+    </div>
+    <div class="rg-dashboard-notice">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <p>La información de publicaciones y solicitudes se muestra según la actividad registrada en tu cuenta.</p>
+    </div>
+    <div class="rg-dashboard-metrics">
+      <article class="rg-dashboard-metric">
+        <span>Mis inmuebles</span>
+        <strong>{{ app.myProperties().length }}</strong>
+        <small>Publicados por tu cuenta</small>
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+      </article>
+      <article class="rg-dashboard-metric">
+        <span>Solicitudes</span>
+        <strong>{{ app.ownerBookings().length }}</strong>
+        <small>De tus inmuebles</small>
+        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+      </article>
+      <article class="rg-dashboard-metric">
+        <span>Pendientes</span>
+        <strong>{{ app.getOwnerStatusCount('PENDING') }}</strong>
+        <small>Requieren respuesta</small>
+        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+      </article>
+      <article class="rg-dashboard-metric">
+        <span>Monto confirmado</span>
+        <strong>S/ {{ app.getOwnerConfirmedBookingTotal() | number:'1.0-0' }}</strong>
+        <small>En reservas aceptadas</small>
+        <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+      </article>
+    </div>
+    <app-owner-requests></app-owner-requests>
+    @if (app.ownerTab() === 'visits') { <app-visit-requests role="owner"></app-visit-requests> }
+    <app-owner-properties></app-owner-properties>
+    <app-owner-stats></app-owner-stats>
+    }
+  </div>
+</div>
+}

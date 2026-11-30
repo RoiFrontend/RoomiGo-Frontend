@@ -1,0 +1,375 @@
+.rg-detail-owner__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  color: var(--ui-accent-text, #1264e8);
+  background: var(--ui-surface, #fff);
+  border: 1px solid var(--ui-border, #dfe6ef);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+.rg-detail-owner__contact:hover {
+  background: var(--ui-surface-muted, #f4f8ff);
+  border-color: var(--ui-border-accent, #b7d0f7);
+}
+}
+.rg-detail-reviews__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rg-detail-reviews__heading > span {
+  color: var(--ui-text-muted, #74849c);
+  font-size: 9px;
+}
+.rg-detail-empty-reviews {
+  margin: 14px 0 0;
+  padding: 14px;
+  color: var(--ui-text-muted, #667995);
+  background: var(--ui-surface-muted, #f7f9fc);
+  border-radius: 9px;
+  font-size: 11px;
+}
+.rg-review-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 14px;
+}
+.rg-review {
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-border, #edf1f6);
+}
+.rg-review__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ui-text-body, #314967);
+  font-size: 11px;
+}
+.rg-review__heading span {
+  font-size: 10px;
+}
+.rg-review > p {
+  margin: 7px 0;
+  color: var(--ui-text-muted, #526782);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.rg-review time {
+  color: var(--ui-text-muted, #8795a8);
+  font-size: 9px;
+}
+.rg-detail-booking {
+  position: sticky;
+  top: 100px;
+  padding: 20px;
+}
+.rg-detail-booking__price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.rg-detail-booking__price strong {
+  color: var(--ui-text-strong, #142b49);
+  font-family: "Outfit", sans-serif;
+  font-size: 28px;
+  font-feature-settings: "tnum";
+}
+.rg-detail-booking__price > span,
+.rg-detail-booking__deposit {
+  color: var(--ui-text-muted, #74849c);
+  font-size: 10px;
+}
+.rg-detail-booking__deposit {
+  margin: 4px 0 14px;
+}
+.rg-detail-booking > button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: #fff;
+  background: #1264e8;
+  border: 1px solid #1264e8;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+.rg-detail-booking > button:hover {
+  background: #0c55c9;
+}
+}
+.rg-detail-booking > button:active {
+  transform: scale(0.98);
+}
+.rg-detail-booking__note {
+  display: flex;
+  gap: 7px;
+  margin: 11px 0 0;
+  color: var(--ui-text-muted, #667995);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.rg-detail-booking__note i {
+  color: var(--ui-accent-text, #1264e8);
+}
+.rg-detail-booking__divider {
+  height: 1px;
+  margin: 16px 0 12px;
+  background: var(--ui-surface-sunken, #edf1f6);
+}
+.rg-detail-booking__facts {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 9px 0 0;
+  color: var(--ui-text-muted, #526782);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.rg-detail-booking__facts i {
+  margin-top: 2px;
+  color: var(--ui-accent-text, #1264e8);
+}
+.rg-detail--missing {
+  display: grid;
+  min-height: 440px;
+  place-items: center;
+  padding: 24px;
+}
+.rg-detail-missing {
+  display: grid;
+  max-width: 420px;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px;
+  text-align: center;
+  background: var(--ui-surface, #fff);
+  border: 1px solid var(--ui-border, #e1e8f1);
+  border-radius: 16px;
+}
+.rg-detail-missing h1 {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  font-size: 22px;
+}
+.rg-detail-missing p {
+  margin: 0;
+  color: var(--ui-text-muted, #667995);
+  font-size: 12px;
+}
+.rg-detail-missing > button {
+  margin-top: 5px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #1264e8;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .rg-detail__container {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .rg-detail-columns {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 14px;
+  }
+
+  .rg-detail-card,
+  .rg-detail-booking {
+    padding: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .rg-detail__container {
+    padding: 16px 16px 30px;
+  }
+
+  .rg-detail-breadcrumb {
+    margin-bottom: 15px;
+  }
+
+  .rg-detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .rg-detail-heading h1 {
+    font-size: 25px;
+  }
+
+  .rg-detail-photo,
+  .rg-detail-photo__empty {
+    min-height: 220px;
+  }
+
+  .rg-detail-photo > img {
+    height: clamp(220px, 64vw, 350px);
+  }
+
+  .rg-detail-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .rg-detail-booking {
+    position: static;
+    grid-row: 1;
+  }
+
+  .rg-detail-card {
+    padding: 16px;
+  }
+
+  .rg-detail-facts {
+    gap: 10px 14px;
+  }
+}
+@media (max-width: 360px) {
+  .rg-detail__container {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .rg-detail-owner {
+    flex-wrap: wrap;
+  }
+
+  .rg-detail-owner__contact {
+    margin-left: 58px;
+  }
+}
+
+/* ---------------------------------------------------------------- Fase 5: galería y venta */
+.rg-detail-gallery {
+  display: grid;
+  gap: 8px;
+}
+.rg-detail-photo__nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: var(--ui-text-strong, #142b49);
+  background: var(--ui-surface-glass, rgba(255, 255, 255, 0.92));
+  border: 1px solid var(--ui-border, rgba(0, 0, 0, 0.07));
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(20, 43, 73, 0.08), 0 4px 12px rgba(20, 43, 73, 0.12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+.rg-detail-photo__nav:hover {
+  background: var(--ui-surface, #fff);
+}
+}
+.rg-detail-photo__nav:active {
+  transform: translateY(-50%) scale(0.97);
+}
+.rg-detail-photo__nav--prev {
+  left: 12px;
+}
+.rg-detail-photo__nav--next {
+  right: 12px;
+}
+.rg-detail-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.rg-detail-thumb {
+  position: relative;
+  flex: 0 0 104px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ui-surface-sunken, #e9eef5);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+.rg-detail-thumb:hover {
+  opacity: 1;
+}
+}
+.rg-detail-thumb:active {
+  transform: scale(0.97);
+}
+.rg-detail-thumb.is-active {
+  border-color: #1264e8;
+  opacity: 1;
+}
+.rg-detail-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rg-detail-thumb span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  overflow: hidden;
+  padding: 2px 5px;
+  color: #fff;
+  background: rgba(15, 35, 62, 0.72);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rg-detail-status--sale {
+  color: var(--ui-warning-text, #8a4b00);
+  background: var(--ui-tint-warning, #fff5e6);
+  border-color: rgba(176, 98, 0, 0.16);
+}
+.rg-detail-status--sale i {
+  background: #e08a00;
+}
+button.rg-detail-owner__contact {
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+button.rg-detail-owner__contact:active {
+  transform: scale(0.97);
+}
+.rg-detail-booking > button {
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .rg-detail-thumb {
+    flex-basis: 84px;
+    height: 60px;
+  }
+}

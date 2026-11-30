@@ -1,0 +1,86 @@
+<aside class="dashboard-sidebar" [attr.aria-label]="panels[role()].title">
+  <button type="button" class="panel-brand" (click)="app.switchTab('explore')" aria-label="RoomiGo, volver al inicio">
+    <span class="panel-brand__mark" aria-hidden="true"><img src="/figma/landing/house.svg" alt="" width="20" height="20"></span>
+    <span>Roomi<span class="panel-brand__accent">Go</span><span class="panel-brand__period">.</span></span>
+  </button>
+  <p class="panel-label"><span class="panel-tablet-only">MI PANEL · </span>{{ panels[role()].role }}</p>
+  <app-panel-mobile-navigation class="panel-mobile-nav" [role]="role()"></app-panel-mobile-navigation>
+  <nav class="panel-desktop-nav" aria-label="Navegación del panel">
+    <button type="button" class="panel-link" (click)="overview()"
+      [attr.aria-current]="(role() === 'tenant' ? app.tenantFilter() === 'ALL' : role() === 'owner' ? app.ownerTab() === 'properties' : app.adminTab() === 'crud') ? 'page' : null">
+      <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> {{ role() === 'tenant' ? tenantSections.ALL : role() === 'owner' ? ownerSections.properties : adminSections.crud }}
+    </button>
+    @if (role() === 'tenant') {
+      <button type="button" class="panel-link" [attr.aria-current]="(app.tenantFilter() === 'BOOKINGS') ? 'page' : null" (click)="app.openTenantSection('BOOKINGS')">
+        <i class="fa-solid fa-house" aria-hidden="true"></i> {{ tenantSections.BOOKINGS }}
+      </button>
+      <button type="button" class="panel-link" (click)="app.switchTab('favorites')">
+        <i class="fa-regular fa-heart" aria-hidden="true"></i> Favoritos
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.tenantFilter() === 'VISITS') ? 'page' : null"
+        (click)="app.openTenantSection('VISITS')">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ tenantSections.VISITS }}
+        <span class="panel-count">{{ app.tenantVisits().length }}</span>
+      </button>
+      @for (filter of bookingFilters; track filter) {
+        <button type="button" class="panel-link" [attr.aria-current]="(app.tenantFilter() === filter) ? 'page' : null"
+          (click)="app.openTenantSection(filter)">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          {{ tenantSections[filter] }}
+          <span class="panel-count">{{ app.getTenantStatusCount(filter) }}</span>
+        </button>
+      }
+    }
+    @if (role() === 'owner') {
+      <button type="button" class="panel-link panel-tablet-only" (click)="app.ownerTab.set('properties')">
+        <i class="fa-solid fa-house" aria-hidden="true"></i> Mis inmuebles
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.ownerTab() === 'requests') ? 'page' : null" (click)="app.ownerTab.set('requests')">
+        <i class="fa-regular fa-clipboard" aria-hidden="true"></i> {{ ownerSections.requests }}
+        <span class="panel-count">{{ app.getOwnerStatusCount('PENDING') }}</span>
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.ownerTab() === 'stats') ? 'page' : null" (click)="app.ownerTab.set('stats')">
+        <i class="fa-solid fa-chart-line" aria-hidden="true"></i> {{ ownerSections.stats }}
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.ownerTab() === 'visits') ? 'page' : null"
+        (click)="app.ownerTab.set('visits'); app.loadVisits()">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ ownerSections.visits }}
+        <span class="panel-count">{{ app.pendingVisitCount() }}</span>
+      </button>
+      <button type="button" class="panel-link panel-tablet-only" (click)="app.openNewRoomModal()">
+        <i class="fa-regular fa-file-lines" aria-hidden="true"></i> Publicar inmueble
+      </button>
+    }
+    @if (role() === 'admin') {
+      <button type="button" class="panel-link" [attr.aria-current]="(app.adminTab() === 'pending') ? 'page' : null" (click)="app.adminTab.set('pending')">
+        <i class="fa-solid fa-house" aria-hidden="true"></i> {{ adminSections.pending }}
+        <span class="panel-count">{{ app.pendingRooms().length }}</span>
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.adminTab() === 'reports') ? 'page' : null" (click)="app.adminTab.set('reports')">
+        <i class="fa-regular fa-clipboard" aria-hidden="true"></i> {{ adminSections.reports }}
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.adminTab() === 'wallets') ? 'page' : null" (click)="app.adminTab.set('wallets')">
+        <i class="fa-solid fa-qrcode" aria-hidden="true"></i> {{ adminSections.wallets }}
+      </button>
+      <button type="button" class="panel-link" [attr.aria-current]="(app.adminTab() === 'users') ? 'page' : null"
+        (click)="app.adminTab.set('users'); app.loadAdminUsers()">
+        <i class="fa-solid fa-users" aria-hidden="true"></i> {{ adminSections.users }}
+        <span class="panel-count">{{ app.adminUsers().length }}</span>
+      </button>
+    }
+    <button type="button" class="panel-link panel-tablet-only" (click)="app.onSearchRoomsClick()">
+      <i class="fa-regular fa-compass" aria-hidden="true"></i> Explorar inmuebles
+    </button>
+  </nav>
+  <div class="panel-account panel-tablet-only">
+    <p>¿Quieres cambiar de modo? Hazlo en Configuraciones.</p>
+    <button type="button" (click)="app.openAccountPage()">Mi perfil</button>
+    <button type="button" (click)="app.openSettingsModal()">Configuraciones</button>
+    <button type="button" (click)="app.logout()">Cerrar sesión</button>
+  </div>
+  <div class="panel-site-link">
+    <button type="button" class="panel-link" (click)="app.switchTab('explore')">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver al sitio
+    </button>
+  </div>
+</aside>

@@ -1,0 +1,99 @@
+app-owner-dashboard .prop-price-number {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-feature-settings: 'tnum';
+  font-size: 15px;
+  color: var(--ui-accent-text, #1264e8);
+}
+app-owner-dashboard .prop-price-freq {
+  font-size: 10px;
+  color: var(--ui-text-muted, #66768d);
+}
+app-owner-dashboard .prop-room-features-pills {
+  display: flex;
+  gap: 4px;
+}
+app-owner-dashboard .prop-feat-pill {
+  font-size: 10px;
+  color: var(--ui-text-muted, #66768d);
+  background: var(--ui-surface, #ffffff);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border, #dfe6ef);
+}
+app-owner-dashboard .prop-room-footer-actions {
+  display: flex;
+  border-top: 1px solid var(--ui-border, #dfe6ef);
+  background: var(--ui-surface, #ffffff);
+}
+app-owner-dashboard .btn-prop-action {
+  flex: 1;
+  padding: 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 180ms ease;
+  text-align: center;
+}
+app-owner-dashboard .btn-prop-action:active {
+  transform: scale(0.97);
+}
+app-owner-dashboard .btn-prop-view {
+  color: var(--ui-accent-text, #1264e8);
+}
+@media (hover: hover) and (pointer: fine) {
+app-owner-dashboard .btn-prop-view:hover {
+  background: var(--ui-tint-accent, #eaf2ff);
+}
+}
+app-owner-dashboard .btn-prop-edit {
+  color: var(--ui-text-strong, #092c61);
+  border-left: 1px solid var(--ui-border, #dfe6ef);
+  border-right: 1px solid var(--ui-border, #dfe6ef);
+}
+@media (hover: hover) and (pointer: fine) {
+app-owner-dashboard .btn-prop-edit:hover {
+  background: var(--ui-surface-sunken, #f1f6fd);
+}
+}
+app-owner-dashboard .btn-prop-delete {
+  color: var(--ui-danger-text, #e11d48);
+}
+@media (hover: hover) and (pointer: fine) {
+app-owner-dashboard .btn-prop-delete:hover {
+  background: var(--ui-tint-danger, #fff1f2);
+}
+}
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1080px) {
+  app-owner-dashboard .rg-dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  app-owner-dashboard .panel-layout-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 61px);
+    overflow-y: visible;
+  }
+  app-owner-dashboard .dashboard-vertical-sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--ui-border, #dfe6ef);
+    padding: 16px;
+  }
+  app-owner-dashboard .sidebar-buttons-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 6px;
+  }
+  app-owner-dashboard .panel-main-stage {
+    padding: 20px 16px 36px;
+    height: auto;
+    overflow: visible;
+  }
+}

@@ -1,0 +1,65 @@
+@if (app.mobileMenuOpen()) {
+  <div class="mobile-drawer-backdrop" animate.enter="drawer-backdrop-enter" animate.leave="drawer-backdrop-leave" (click)="app.closeMobileMenu()"></div>
+  <aside #drawer class="mobile-drawer-menu" [class.mobile-drawer-menu--panel]="app.activeTab() === 'my-bookings' || app.activeTab() === 'owner-panel' || app.activeTab() === 'admin-panel'" role="dialog" aria-modal="true" aria-label="Menú de navegación"
+    animate.enter="drawer-panel-enter" animate.leave="drawer-panel-leave" (keydown.escape)="close()" (keydown.tab)="trapFocus($event)">
+    <div class="mobile-drawer-header">
+      <div class="mobile-drawer-brand">
+        <span class="mobile-logo-mark" aria-hidden="true"><img src="roomigo-mark.svg" alt="" class="mobile-logo-img"></span>
+        <span class="mobile-brand-title">Roomi<span class="mobile-brand-accent">Go</span><span class="mobile-brand-period">.</span></span>
+      </div>
+      <button type="button" class="mobile-drawer-close" (click)="close()" aria-label="Cerrar menú"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    @if (app.auth.isLoggedIn()) {
+      <div class="mobile-drawer-user-card">
+        @if (app.auth.currentUser()?.profileImage; as photo) {
+          <img [src]="photo" alt="" class="mobile-user-pic">
+        } @else {
+          <span class="mobile-user-initial" aria-hidden="true">{{ app.auth.currentUser()?.firstName?.charAt(0) }}</span>
+        }
+        <div class="mobile-user-details">
+          <h4 class="mobile-user-fullname">{{ app.auth.currentUser()?.firstName }} {{ app.auth.currentUser()?.lastName }}</h4>
+          <span class="mobile-role-pill">{{ panelRole() === 'admin' ? 'Administrador' : panelRole() === 'owner' ? 'Dueño' : 'Inquilino' }}</span>
+        </div>
+      </div>
+    }
+    <div class="drawer-scroll">
+      @if (app.auth.isLoggedIn()) {
+        <section class="drawer-section" aria-labelledby="drawer-management">
+          <h2 id="drawer-management" class="mobile-section-label">MI PANEL / GESTIÓN</h2>
+          <app-panel-mobile-navigation [role]="panelRole()" variant="drawer"></app-panel-mobile-navigation>
+          @if (app.auth.isOwner()) {
+            <button type="button" class="drawer-link" (click)="app.openNewRoomModal(); app.closeMobileMenu()"><i class="fa-solid fa-plus" aria-hidden="true"></i>Publicar inmueble</button>
+          }
+        </section>
+      } @else {
+        <div class="mobile-drawer-auth-box">
+          <p class="mobile-auth-intro">Encuentra tu hogar o gestiona tus inmuebles en Abancay.</p>
+          <div class="mobile-auth-btn-row">
+            <button type="button" class="btn btn-secondary btn-block" (click)="app.openSignInPage(); app.closeMobileMenu()">Iniciar sesión</button>
+            <button type="button" class="btn btn-primary btn-block" (click)="app.openRegistration(); app.closeMobileMenu()">Registrarse</button>
+          </div>
+        </div>
+      }
+      <section class="drawer-section" aria-labelledby="drawer-platform">
+        <h2 id="drawer-platform" class="mobile-section-label">EXPLORAR / PLATAFORMA</h2>
+        <button type="button" class="drawer-link" [class.active]="app.activeTab() === 'explore'" (click)="app.switchTab('explore'); app.closeMobileMenu()"><i class="fa-solid fa-compass" aria-hidden="true"></i>Inicio</button>
+        <button type="button" class="drawer-link" [class.active]="app.activeTab() === 'catalog'" (click)="app.onSearchRoomsClick(); app.closeMobileMenu()"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Buscar inmuebles</button>
+        <button type="button" class="drawer-link" (click)="app.scrollToSection('zonas-section')"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Zonas de Abancay</button>
+        <button type="button" class="drawer-link" (click)="app.scrollToSection('faq-section')"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Ayuda</button>
+        @if (app.auth.isLoggedIn() && !app.auth.isTenant()) {
+          <button type="button" class="drawer-link" [class.active]="app.activeTab() === 'favorites'" (click)="app.switchTab('favorites'); app.closeMobileMenu()"><i class="fa-solid fa-heart" aria-hidden="true"></i>Favoritos<span class="drawer-count">{{ app.favorites.count() }}</span></button>
+        }
+      </section>
+      @if (app.auth.isLoggedIn()) {
+        <section class="drawer-section" aria-labelledby="drawer-account">
+          <h2 id="drawer-account" class="mobile-section-label">CUENTA</h2>
+          <button type="button" class="drawer-link" [class.active]="app.activeTab() === 'account'" (click)="app.openAccountPage(); app.closeMobileMenu()"><i class="fa-solid fa-user" aria-hidden="true"></i>Mi perfil</button>
+          <button type="button" class="drawer-link" (click)="app.openSettingsModal(); app.closeMobileMenu()"><i class="fa-solid fa-gear" aria-hidden="true"></i>Configuraciones</button>
+        </section>
+      }
+    </div>
+    @if (app.auth.isLoggedIn()) {
+      <div class="mobile-drawer-footer"><button type="button" class="drawer-link drawer-logout" (click)="app.logout(); app.closeMobileMenu()"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Cerrar sesión</button></div>
+    }
+  </aside>
+}

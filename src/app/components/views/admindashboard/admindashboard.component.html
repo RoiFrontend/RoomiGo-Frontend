@@ -1,0 +1,50 @@
+﻿@if (app.activeTab() === 'admin-panel') {
+  <div class="panel-layout-container animate-fade-in">
+    <app-dashboard-sidebar role="admin"></app-dashboard-sidebar>
+    <div class="panel-main-stage">
+      @if (app.adminTab() === 'explore') {
+        <app-room-catalog></app-room-catalog>
+      } @else {
+        <header class="dashboard-header rg-dashboard-overview__header">
+          <div>
+            <p class="rg-dashboard-eyebrow">CUENTA AUTORIZADA · {{ app.auth.currentUser()?.firstName }}</p>
+            <h2 class="section-title">Una comunidad bien cuidada.</h2>
+            <p class="section-desc">Resumen de RoomiGo y tareas de moderación en Abancay.</p>
+          </div>
+          <button type="button" class="btn btn-secondary panel-desktop-action" (click)="app.adminTab.set('reports')">Ver reportes →</button>
+          <div class="rg-dashboard-actions admin-mobile-actions">
+            <button type="button" class="btn btn-secondary panel-refresh" aria-label="Actualizar panel" title="Actualizar panel" (click)="app.loadAdminData()"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Actualizar</span></button>
+            <button type="button" class="btn btn-primary" (click)="app.adminTab.set('pending')"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Revisar publicaciones</button>
+          </div>
+        </header>
+        <div class="rg-dashboard-metrics">
+          <article class="rg-dashboard-metric">
+            <span>Publicaciones</span><strong>{{ app.adminAllRooms().length }}</strong>
+            <small>{{ app.adminReportStats.available }} disponibles</small>
+            <i class="fa-regular fa-building" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>Usuarios registrados</span><strong>{{ app.adminStats()?.totalUsers || 0 }}</strong>
+            <small>Comunidad de RoomiGo</small>
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>En moderación</span><strong>{{ app.pendingRooms().length }}</strong>
+            <small>Publicaciones por revisar</small>
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>Tarifas recaudadas</span><strong>S/ {{ app.adminReportStats.feesCollected | number:'1.0-2' }}</strong>
+            <small>Tarifas de publicación</small>
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+          </article>
+        </div>
+        <app-admin-crud></app-admin-crud>
+        <app-admin-pending></app-admin-pending>
+        <app-admin-reports></app-admin-reports>
+        <app-admin-wallets></app-admin-wallets>
+        <app-admin-users></app-admin-users>
+      }
+    </div>
+  </div>
+}

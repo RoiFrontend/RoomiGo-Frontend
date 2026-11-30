@@ -1,0 +1,148 @@
+/* ---------- Revisión de cambios ---------- */
+.rg-account-review {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(18, 100, 232, 0.18);
+  border-radius: 12px;
+  background: rgba(18, 100, 232, 0.04);
+  animation: rg-account-reveal 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.rg-account-review h3 {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rg-account-review ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rg-account-review li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ui-border, rgba(15, 23, 42, 0.06));
+  font-size: 13px;
+}
+
+.rg-account-review li > span:first-child {
+  color: var(--ui-text-body, #475569);
+  font-weight: 600;
+}
+
+.rg-account-review__values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rg-account-review__values s {
+  color: var(--ui-text-muted, #64748b);
+}
+
+.rg-account-review__values i {
+  color: var(--ui-accent-text, #1264e8);
+  font-size: 11px;
+}
+
+@keyframes rg-account-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Botones ---------- */
+.rg-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rg-account-btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #1264e8;
+  border-radius: 10px;
+  background: #1264e8;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.rg-account-btn:hover:not(:disabled):not(.is-disabled) {
+  background: #0f56c9;
+  box-shadow: 0 4px 12px rgba(18, 100, 232, 0.22);
+  transform: translateY(-1px);
+}
+}
+
+.rg-account-btn--ghost {
+  border-color: var(--ui-border, rgba(15, 23, 42, 0.12));
+  background: var(--ui-surface, #fff);
+  color: var(--ui-text-strong, #0f172a);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+.rg-account-btn--ghost:hover:not(:disabled):not(.is-disabled) {
+  background: var(--ui-surface-muted, #f8fafc);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+}
+
+.rg-account-btn:active:not(:disabled),
+.rg-account-link:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rg-account-btn:disabled,
+.rg-account-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.rg-account-btn:focus-within,
+.rg-account-btn:focus-visible,
+.rg-account-link:focus-visible {
+  outline: 2px solid #1264e8;
+  outline-offset: 2px;
+}
+
+.rg-account-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ui-danger-text, #b91c1c);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rg-account-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

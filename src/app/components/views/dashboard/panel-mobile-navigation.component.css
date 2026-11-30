@@ -1,0 +1,39 @@
+:host { display: block; min-width: 0; }
+.panel-mobile-links {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  scroll-behavior: smooth; scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain; padding: 4px 16px;
+}
+.panel-mobile-links::-webkit-scrollbar { display: none; }
+button {
+  display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 999px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--ui-text-muted, #64748b); cursor: pointer;
+  font: 600 12px/1.5 'Plus Jakarta Sans', sans-serif;
+  white-space: nowrap; scroll-snap-align: start;
+  transition: background-color 160ms cubic-bezier(.16,1,.3,1), transform 160ms cubic-bezier(.16,1,.3,1);
+}
+button.is-active { color: var(--ui-accent-text, #1264e8); background: var(--ui-tint-accent, #eff6ff); }
+i { width: 20px; text-align: center; font-size: 15px; flex: 0 0 20px; }
+.panel-mobile-count { font-variant-numeric: tabular-nums; font-size: 10px; padding: 0 4px; min-width: 16px; text-align: center; background: var(--ui-surface-sunken, #e8edf5); border-radius: 8px; }
+.panel-mobile-links--drawer { flex-direction: column; overflow: visible; padding: 0; gap: 4px; }
+.panel-mobile-links--drawer button { justify-content: flex-start; white-space: normal; text-align: left; border-radius: 12px; min-height: 44px; }
+.panel-mobile-links--drawer .panel-mobile-count { margin-left: auto; }
+button:active { transform: scale(.97); }
+button:focus-visible { outline: 2px solid var(--ui-accent-text, #1264e8); outline-offset: -2px; transform: none; }
+@media (hover: hover) and (pointer: fine) { button:hover { background: var(--ui-hover, #f1f5f9); } }
+@media (prefers-reduced-motion: reduce) { .panel-mobile-links { scroll-behavior: auto; } button { transition: none; } }
+
+button { touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+@media (width < 768px) {
+  .panel-mobile-links:not(.panel-mobile-links--drawer) { padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)); gap: 4px; }
+  .panel-mobile-links:not(.panel-mobile-links--drawer) button {
+    position: relative; flex: 1 0 88px; flex-direction: column; gap: 4px;
+    min-height: 60px; padding: 8px; border-radius: 12px; font-size: 11px;
+    color: var(--ui-text-body, #475569);
+  }
+  .panel-mobile-links:not(.panel-mobile-links--drawer) button.is-active { background: var(--ui-tint-accent, #eaf2ff); color: var(--ui-accent-text, #1264e8); box-shadow: inset 0 -3px var(--ui-accent-text, #1264e8); }
+  .panel-mobile-links:not(.panel-mobile-links--drawer) i { font-size: 18px; }
+  .panel-mobile-links:not(.panel-mobile-links--drawer) .panel-mobile-count { position: absolute; top: 4px; inset-inline-end: 8px; color: var(--ui-accent-text, #1264e8); background: var(--ui-tint-accent, #eaf2ff); }
+}

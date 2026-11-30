@@ -1,0 +1,54 @@
+/* One mobile information hierarchy for all roles. Desktop rules are untouched. */
+.tenant-mobile-filters, .admin-mobile-actions { display: none; }
+@media (width < 768px) {
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .panel-main-stage {
+    padding: 16px; gap: 16px; min-width: 0;
+  }
+  app-root .panel-main-stage .rg-dashboard-overview__header {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  }
+  app-root .rg-dashboard-overview__header > div:first-child { padding-right: 52px; }
+  app-root .panel-main-stage .section-title { font-size: 22px; line-height: 1.2; }
+  app-root .panel-main-stage .section-desc { font-size: 12px; margin-top: 8px; line-height: 1.5; }
+  app-root .panel-main-stage .rg-dashboard-eyebrow { font-size: 10px; margin-bottom: 8px; }
+  app-root .rg-dashboard-overview__header .rg-dashboard-actions { display: flex; width: 100%; gap: 0; }
+  app-root .rg-dashboard-actions > .btn-primary { flex: 1; min-height: 44px !important; }
+  app-root .panel-main-stage .rg-dashboard-overview__header .rg-dashboard-actions > .btn.panel-refresh {
+    position: absolute; top: 0; right: 0; width: 44px !important; max-width: 44px; height: 44px !important;
+    min-height: 44px !important; min-width: 44px; padding: 0 !important;
+    border-radius: 12px; margin: 0;
+  }
+  .panel-refresh span, app-root .panel-main-stage .panel-desktop-action { display: none !important; }
+  app-root .panel-main-stage .rg-dashboard-notice { padding: 8px 12px; gap: 8px; border-radius: 12px; }
+  app-root .panel-main-stage .rg-dashboard-notice p { font-size: 11px; line-height: 1.5; }
+  app-root .panel-main-stage .rg-dashboard-notice > i { font-size: 16px; }
+  app-root .panel-main-stage .rg-dashboard-metrics {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; grid-auto-rows: 1fr;
+  }
+  app-root .panel-main-stage .rg-dashboard-metric {
+    display: grid; grid-template-rows: minmax(32px, auto) 1fr minmax(32px, auto);
+    gap: 4px; min-width: 0; min-height: 116px; padding: 12px; border-radius: 16px;
+  }
+  app-root .panel-main-stage .rg-dashboard-metric > span { font-size: 11px; line-height: 1.5; padding-right: 20px; }
+  app-root .panel-main-stage .rg-dashboard-metric > strong { align-self: center; font-size: clamp(22px, 6vw, 28px); line-height: 1.2; }
+  app-root .panel-main-stage .rg-dashboard-metric > small { font-size: 10px; line-height: 1.5; }
+  app-root .panel-main-stage .rg-dashboard-metric > i { top: 12px; right: 12px; font-size: 14px; }
+  .tenant-mobile-filters, app-root .panel-main-stage .panel-filter-pills {
+    display: flex; flex-wrap: nowrap; gap: 8px; max-width: 100%; overflow-x: auto;
+    scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    padding: 4px 0; margin: 0;
+  }
+  .tenant-mobile-filters::-webkit-scrollbar, .panel-filter-pills::-webkit-scrollbar { display: none; }
+  .tenant-mobile-filters button, app-root .panel-main-stage .panel-filter-pill {
+    flex: 0 0 auto; min-height: 44px; padding: 8px 12px; border-radius: 999px;
+    border: 1px solid var(--ui-border, #e2e8f0); background: var(--ui-surface, #fff);
+    color: var(--ui-text-muted, #64748b); font: 600 11px/1.5 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap; scroll-snap-align: start; cursor: pointer;
+  }
+  .tenant-mobile-filters button.active { color: var(--ui-accent-text, #1264e8); background: var(--ui-tint-accent, #eff6ff); border-color: var(--ui-border-accent, #bfdbfe); }
+  .tenant-mobile-filters button span { margin-left: 4px; font-variant-numeric: tabular-nums; }
+  /* Avoid a second competing primary action in the empty-list guidance. */
+  app-root .panel-main-stage .empty-state-buttons .btn-primary { background: var(--ui-surface, #fff) !important; color: var(--ui-accent-text, #1264e8) !important; border-color: var(--ui-border-accent, #bfdbfe) !important; }
+  app-root :is(.moderation-heading, .admin-users-heading) > .btn { display: none; } /* shared header owns refresh on mobile */
+  #inventory-title, .admin-crud-block, .rg-dashboard-overview__header { scroll-margin-top: 88px; }
+}

@@ -1,0 +1,129 @@
+<header class="navbar" [class.navbar--panel]="currentPanel()">
+  <div class="nav-container">
+    <a class="nav-brand" href="/" (click)="goHome($event)" aria-label="RoomiGo, inicio">
+      <span class="rg-brand-mark"><img src="/figma/landing/house.svg" alt=""></span>
+      <span class="rg-brand-wordmark">Roomi<span>Go</span><i>.</i></span>
+    </a>
+
+    <nav class="nav-tabs" aria-label="Navegación principal">
+      @if (currentPanel(); as panel) {
+        <span class="rg-dashboard-nav-title">{{ panel.title }}</span>
+        <span class="rg-dashboard-breadcrumb" aria-current="page"><span aria-hidden="true">/</span> {{ sectionTitle() }}</span>
+      } @else {
+        <button class="rg-nav-link" [class.active]="app.activeTab() === 'explore'" [attr.aria-current]="app.activeTab() === 'explore' ? 'page' : null" type="button" (click)="app.switchTab('explore')">Inicio</button>
+        <button class="rg-nav-link" [class.active]="app.activeTab() === 'catalog'" [attr.aria-current]="app.activeTab() === 'catalog' ? 'page' : null" type="button" (click)="app.onSearchRoomsClick()">Buscar inmuebles</button>
+        <button class="rg-nav-link" type="button" (click)="app.scrollToSection('zonas-section')">Zonas de Abancay</button>
+        <button class="rg-nav-link" type="button" (click)="app.scrollToSection('faq-section')">Ayuda</button>
+
+        @if (app.auth.isLoggedIn()) {
+          <button class="rg-nav-link rg-tablet-only" [class.active]="app.activeTab() === 'favorites'" type="button" (click)="app.switchTab('favorites')">
+            Mis Favoritos
+            @if (app.favorites.count() > 0) {
+              <span class="rg-favorites-pill">{{ app.favorites.count() }}</span>
+            }
+          </button>
+        }
+
+        @if (app.auth.isTenant()) {
+          <button class="rg-nav-link rg-nav-link--account rg-tablet-only" [class.active]="app.activeTab() === 'my-bookings'" type="button" (click)="app.openTenantSection('BOOKINGS')">Mis reservas</button>
+        }
+
+        @if (app.auth.isOwner()) {
+          <button class="rg-nav-link rg-nav-link--account rg-tablet-only" [class.active]="app.activeTab() === 'owner-panel'" type="button" (click)="app.switchTab('owner-panel')">Panel propietario</button>
+        }
+
+        @if (app.auth.isAdmin()) {
+          <button class="rg-nav-link rg-nav-link--account rg-tablet-only" [class.active]="app.activeTab() === 'admin-panel'" type="button" (click)="app.switchTab('admin-panel')">Administración</button>
+        }
+      }
+    </nav>
+
+    <div class="nav-actions">
+      @if (currentPanel()) {
+        <button class="rg-nav-link rg-desktop-only" type="button" (click)="app.onSearchRoomsClick()">Explorar inmuebles</button>
+      } @else {
+        @if (accountPanel(); as panel) {
+          <button class="rg-nav-button rg-panel-shortcut rg-desktop-only" type="button" (click)="openPanel()">{{ panel.shortcut }}</button>
+        }
+        <button class="rg-nav-button rg-nav-button--outline rg-publish-button" [class.rg-tablet-only]="app.auth.isLoggedIn() && !app.auth.isOwner()" type="button" (click)="app.onPublishPropertyClick()">Publicar inmueble</button>
+        @if (!app.auth.isLoggedIn()) {
+          <button class="rg-nav-button rg-nav-button--primary" type="button" (click)="app.openSignInPage()">Iniciar sesión</button>
+        } @else {
+          <button class="rg-nav-icon rg-desktop-only" type="button" aria-label="Favoritos" title="Favoritos"
+            [attr.aria-current]="app.activeTab() === 'favorites' ? 'page' : null" (click)="app.switchTab('favorites')">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            @if (app.favorites.count() > 0) { <span class="rg-favorite-dot" aria-hidden="true"></span> }
+          </button>
+        }
+      }
+    </div>
+
+    @if (app.auth.isLoggedIn()) {
+      <app-notification-bell class="rg-nav-bell"></app-notification-bell>
+      <div class="rg-account-slot" [class.rg-desktop-only]="currentPanel()">
+        <div #profileMenu class="rg-profile-menu" [class.is-open]="profileMenuOpen()">
+          <button class="rg-nav-user-trigger" type="button" #profileTrigger (click)="toggleProfileMenu()"
+            [attr.aria-expanded]="profileMenuOpen()" [attr.aria-controls]="profileMenuOpen() ? 'navbar-account-options' : null"
+            [title]="'Abrir perfil de ' + (app.auth.currentUser()?.firstName || 'Usuario')">
+            <span class="rg-user-avatar-mini">
+              @if (app.auth.currentUser()?.profileImage) {
+                <img [src]="app.auth.currentUser()?.profileImage" alt="">
+              } @else {
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              }
+            </span>
+            <span class="rg-profile-trigger-copy">
+              <strong>{{ app.auth.currentUser()?.firstName }}</strong>
+              <small>{{ accountPanel()?.role }}</small>
+            </span>
+            <i class="fa-solid fa-chevron-down rg-profile-chevron" aria-hidden="true"></i>
+          </button>
+
+          @if (profileMenuOpen()) {
+            <div class="rg-profile-dropdown" id="navbar-account-options" role="group" aria-label="Opciones de perfil">
+              <div class="rg-profile-dropdown__intro">
+                <strong>{{ app.auth.currentUser()?.firstName }} {{ app.auth.currentUser()?.lastName }}</strong>
+                <span>{{ app.auth.currentUser()?.email }}</span>
+              </div>
+              <div class="rg-profile-dropdown__divider" aria-hidden="true"></div>
+              @if (accountPanel(); as panel) {
+                <button type="button" (click)="openPanel()">
+                  <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                  <span>{{ panel.title }}</span>
+                </button>
+              }
+              <button type="button" (click)="openProfile()">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Mi perfil</span>
+                <i class="fa-solid fa-chevron-right rg-profile-menu-arrow" aria-hidden="true"></i>
+              </button>
+              <button type="button" (click)="openSettings()">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                <span>Configuraciones</span>
+                <i class="fa-solid fa-chevron-right rg-profile-menu-arrow" aria-hidden="true"></i>
+              </button>
+              <div class="rg-profile-dropdown__divider" aria-hidden="true"></div>
+              <button class="rg-profile-logout" type="button" (click)="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Cerrar sesión</span>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <button
+      class="mobile-hamburger-btn"
+      [class.is-active]="app.mobileMenuOpen()"
+      [attr.aria-expanded]="app.mobileMenuOpen()"
+      aria-label="Menú de navegación"
+      type="button"
+      (click)="app.toggleMobileMenu()">
+      <i class="fa-solid" [class.fa-bars]="!app.mobileMenuOpen()" [class.fa-xmark]="app.mobileMenuOpen()"></i>
+    </button>
+  </div>
+</header>

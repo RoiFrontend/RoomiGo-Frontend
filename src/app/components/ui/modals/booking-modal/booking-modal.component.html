@@ -1,0 +1,109 @@
+<!-- =========================================================================
+     MODAL: SOLICITAR RESERVA CON PASARELA DE MERCADO PAGO
+     ========================================================================= -->
+@if (app.showBookingModal(); as isOpen) {
+@if (app.selectedRoom(); as r) {
+<div class="modal-backdrop">
+  <div class="modal-dialog modal-booking-dialog animate-scale-up" (click)="$event.stopPropagation()">
+    <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeBookingModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+    <div class="modal-header modal-booking-header">
+      <div class="booking-header-icon-box"><i class="fa-solid fa-cash-register text-emerald"></i></div>
+      <div class="booking-header-text">
+        <h3 class="booking-modal-title">Solicitar reserva</h3>
+        <p class="booking-modal-sub">{{ r.title }} • <span class="bm-num">S/ {{ r.pricePerMonth | number:'1.0-2' }}</span>/mes</p>
+      </div>
+    </div>
+
+    <div class="modal-body modal-booking-body">
+      <div class="bm-period">
+        <div class="bm-field">
+          <label class="bm-label" for="bm-start">Fecha de inicio</label>
+          <input id="bm-start" type="date" class="form-input form-input-compact bm-date"
+            [min]="app.bookingMinStartDate" [(ngModel)]="app.bookingStartDate">
+        </div>
+
+        <div class="bm-field">
+          <span class="bm-label" id="bm-months-label">Duración del alquiler</span>
+          <div class="bm-stepper" role="group" aria-labelledby="bm-months-label">
+            <button type="button" class="bm-step-btn" aria-label="Quitar un mes"
+              [disabled]="app.bookingMonths <= app.bookingMinMonths"
+              (click)="app.setBookingMonths(app.bookingMonths - 1)">
+              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+            </button>
+            <output class="bm-step-value" aria-live="polite">
+              <strong>{{ app.bookingMonths }}</strong> {{ app.bookingMonths === 1 ? 'mes' : 'meses' }}
+            </output>
+            <button type="button" class="bm-step-btn" aria-label="Agregar un mes"
+              [disabled]="app.bookingMonths >= app.bookingMaxMonths"
+              (click)="app.setBookingMonths(app.bookingMonths + 1)">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bm-presets" role="group" aria-label="Duraciones frecuentes">
+        @for (m of app.bookingMonthPresets; track m) {
+        <button type="button" class="bm-preset" [class.is-active]="app.bookingMonths === m"
+          [attr.aria-pressed]="app.bookingMonths === m" (click)="app.setBookingMonths(m)">
+          {{ m === 12 ? '1 año' : (m === 1 ? '1 mes' : m + ' meses') }}
+        </button>
+        }
+      </div>
+
+      @if (app.bookingEndDate) {
+      <p class="bm-end-date">
+        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+        Del <strong>{{ app.bookingStartDate | date:'d MMM y':'':'es-PE' }}</strong>
+        al <strong>{{ app.bookingEndDate | date:'d MMM y':'':'es-PE' }}</strong>
+      </p>
+      }
+
+      <!-- Desglose: renta mensual × meses + depósito único -->
+      <div class="breakdown-box breakdown-box-compact glass-card">
+        <div class="breakdown-line">
+          <span>Renta (S/ {{ r.pricePerMonth | number:'1.2-2' }} × {{ app.bookingMonths }} {{ app.bookingMonths === 1 ? 'mes' : 'meses' }}):</span>
+          <span class="bm-num">S/ {{ app.calculateBookingRent() | number:'1.2-2' }}</span>
+        </div>
+        <div class="breakdown-line">
+          <span>Depósito de garantía (una sola vez):</span>
+          <span class="bm-num">S/ {{ r.depositPrice | number:'1.2-2' }}</span>
+        </div>
+        <div class="breakdown-line">
+          <span>Total del contrato:</span>
+          <span class="bm-num">S/ {{ app.calculateBookingTotal() | number:'1.2-2' }}</span>
+        </div>
+        <div class="breakdown-divider"></div>
+        <div class="breakdown-line total-line">
+          <span>Pago inicial (1.er mes + depósito):</span>
+          <span class="total-val text-emerald bm-num">S/ {{ app.calculateBookingInitialPayment() | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <p class="bm-note">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span>Enviar la solicitud no cobra nada. Cuando el propietario la apruebe, pagarás el pago inicial con
+          Mercado Pago (Yape, tarjeta o PagoEfectivo); los meses siguientes se pagan al propietario.</span>
+      </p>
+      <div class="form-group" style="margin-top: 0.6rem; margin-bottom: 0.6rem;">
+        <label class="form-label form-label-compact">Mensaje adicional para el propietario (opcional)</label>
+        <textarea class="form-textarea form-textarea-compact" rows="2" [(ngModel)]="app.bookingNotes"
+          placeholder="Indica hora aproximada de mudanza o detalles..."></textarea>
+      </div>
+
+      <div class="modal-actions modal-actions-compact">
+        <button class="btn btn-secondary btn-sm" (click)="app.closeBookingModal()">Cancelar</button>
+        <button class="btn btn-primary btn-sm" [disabled]="app.bookingSubmitting" (click)="app.submitBookingRequest()">
+          @if (app.bookingSubmitting) {
+          <i class="fa-solid fa-spinner fa-spin"></i> Registrando reserva...
+          } @else {
+          <i class="fa-solid fa-circle-check"></i> Enviar solicitud
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}
+}

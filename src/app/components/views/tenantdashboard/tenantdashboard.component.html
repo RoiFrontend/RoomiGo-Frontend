@@ -1,0 +1,158 @@
+@if (app.activeTab() === 'my-bookings') {
+    <div class="panel-layout-container animate-fade-in">
+      <app-dashboard-sidebar role="tenant"></app-dashboard-sidebar>
+      <div class="panel-main-stage">
+        @if (app.tenantFilter() === 'EXPLORE') {
+        <app-room-catalog></app-room-catalog>
+        } @else {
+        <div class="dashboard-header rg-dashboard-overview__header">
+          <div>
+            <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
+            <h2 class="section-title">Hola, {{ app.auth.currentUser()?.firstName || 'Inquilino' }}. Este es tu espacio.</h2>
+            <p class="section-desc">Consulta el estado de tus solicitudes y organiza tus próximos pasos.</p>
+          </div>
+          <div class="rg-dashboard-actions">
+            <button class="btn btn-secondary btn-sm panel-refresh" aria-label="Actualizar reservas" title="Actualizar reservas" (click)="app.loadTenantBookings()">
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> <span>Actualizar</span>
+            </button>
+            <button class="btn btn-primary btn-sm" (click)="app.onSearchRoomsClick()">
+              <i class="fa-solid fa-magnifying-glass"></i> Buscar inmueble
+            </button>
+          </div>
+        </div>
+        @if (app.tenantFilter() === 'ALL') {
+        <div class="rg-dashboard-notice">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <p>Tu actividad y el estado de tus solicitudes se actualizan con la información de RoomiGo.</p>
+        </div>
+        <div class="rg-dashboard-metrics">
+          <article class="rg-dashboard-metric">
+            <span>Solicitudes</span>
+            <strong>{{ app.tenantBookings().length }}</strong>
+            <small>Todas tus reservas</small>
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>Confirmadas</span>
+            <strong>{{ app.getTenantStatusCount('CONFIRMED') }}</strong>
+            <small>Reservas aceptadas</small>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>Pendientes</span>
+            <strong>{{ app.getTenantStatusCount('PENDING') }}</strong>
+            <small>Esperando respuesta</small>
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          </article>
+          <article class="rg-dashboard-metric">
+            <span>Monto confirmado</span>
+            <strong>S/ {{ app.getTenantConfirmedBookingTotal() | number:'1.0-0' }}</strong>
+            <small>En reservas aceptadas</small>
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+          </article>
+        </div>
+        } @else if (app.tenantFilter() !== 'VISITS') {
+        <header class="rg-tenant-section-head">
+          <h3>{{ app.tenantSectionTitle() }}</h3>
+          <p>{{ app.filteredTenantBookings.length }} {{ app.filteredTenantBookings.length === 1 ? 'reserva' : 'reservas' }}</p>
+        </header>
+        }
+        @if (app.tenantFilter() === 'VISITS') {
+        <app-visit-requests role="tenant"></app-visit-requests>
+        } @else {
+        <app-tenant-home></app-tenant-home>
+        <nav class="tenant-mobile-filters" aria-label="Estado de las reservas">
+          <button type="button" [class.active]="app.tenantFilter() === 'ALL' || app.tenantFilter() === 'BOOKINGS'" [attr.aria-pressed]="app.tenantFilter() === 'ALL' || app.tenantFilter() === 'BOOKINGS'" (click)="app.openTenantSection('BOOKINGS')">Todas <span>{{ app.tenantBookings().length }}</span></button>
+          @for (status of bookingFilters; track status.value) {
+            <button type="button" [class.active]="app.tenantFilter() === status.value" [attr.aria-pressed]="app.tenantFilter() === status.value" (click)="app.openTenantSection(status.value)">{{ status.label }} <span>{{ app.getTenantStatusCount(status.value) }}</span></button>
+          }
+        </nav>
+        @if (app.filteredTenantBookings.length === 0) {
+        <div class="empty-state-card glass-panel animate-fade-in">
+          <div class="empty-state-icon-box">
+            <i class="fa-solid fa-calendar-xmark"></i>
+          </div>
+          <h3 class="empty-state-heading">No tienes solicitudes de alquiler activas</h3>
+          <p class="empty-state-text">
+            @if (app.tenantFilter() === 'ALL' || app.tenantFilter() === 'BOOKINGS') {
+            Explora las habitaciones en Abancay y Tamburco para solicitar tu primer cuarto cerca a UNAMBA o UTEA.
+            } @else {
+            No se encontraron reservas con el filtro seleccionado en este momento.
+            }
+          </p>
+          <div class="empty-state-buttons">
+            @if (app.tenantFilter() !== 'ALL' && app.tenantFilter() !== 'BOOKINGS') {
+            <button class="btn btn-secondary btn-sm" (click)="app.tenantFilter.set('ALL')">
+              Ver Todas las Solicitudes
+            </button>
+            }
+            <button class="btn btn-primary" (click)="app.switchTab('explore')">
+              Explorar Habitaciones
+            </button>
+          </div>
+        </div>
+        } @else {
+        <div class="bookings-grid-uniform">
+          @for (b of app.visibleTenantBookings; track b.id) {
+          <div class="booking-card-uniform glass-panel animate-slide-up">
+            <div class="booking-card-header">
+              <div class="booking-room-meta">
+                <span class="booking-id-tag">Reserva #{{ b.id }}</span>
+                <h4 class="booking-room-title" (click)="app.openRoomDetails(b.room)" title="{{ b.room.title }}">
+                  {{ b.room.title }}
+                </h4>
+                <p class="booking-room-addr">
+                  {{ b.room.propertyAddress || 'Abancay' }}
+                </p>
+              </div>
+              <span class="badge" [class.badge-pending]="b.status === 'PENDING'"
+                [class.badge-confirmed]="b.status === 'CONFIRMED'" [class.badge-rejected]="b.status === 'REJECTED'">
+                {{ b.status === 'PENDING' ? 'En Espera' : (b.status === 'CONFIRMED' ? 'Confirmada' : 'Rechazada') }}
+              </span>
+            </div>
+            <div class="booking-meta-grid">
+              <div class="meta-col">
+                <span class="meta-col-label">Estadía</span>
+                <strong class="meta-col-value">{{ b.startDate }} al {{ b.endDate }}</strong>@if (b.months) {<span class="meta-col-label">{{ b.months }} {{ b.months === 1 ? 'mes' : 'meses' }}</span>}
+              </div>
+              <div class="meta-col meta-col-price">
+                <span class="meta-col-label">Total del contrato</span>
+                <strong class="meta-col-value text-emerald">S/ {{ b.totalPrice | number:'1.2-2' }}</strong>@if (b.initialPayment) {<span class="meta-col-label">Inicial S/ {{ b.initialPayment | number:'1.2-2' }}</span>}
+              </div>
+            </div>
+            <div class="booking-notes-uniform-box">
+              <div class="notes-box-header">
+                <span>Comprobante & Observaciones:</span>
+              </div>
+              <div class="notes-box-body">
+                <p class="notes-text">
+                  {{ b.notes || 'Comprobante digital registrado en plataforma para validación del propietario.' }}
+                </p>
+              </div>
+            </div>
+            <div class="booking-pay-row">@if (app.canPayBooking(b)) {<button class="btn btn-primary btn-pay-mp" [disabled]="app.isPaying('booking', b.id)" (click)="app.payBooking(b)" title="Pagar primer mes y depósito con Mercado Pago">@if (app.isPaying('booking', b.id)) {<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>} @else {<i class="fa-solid fa-lock" aria-hidden="true"></i>} <span>Pagar S/ {{ (b.initialPayment ?? b.totalPrice) | number:'1.2-2' }}</span></button>} @else if (b.paymentStatus === 'COMPLETED') {<span class="badge badge-confirmed"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pago inicial acreditado</span>}</div><div class="booking-card-footer">
+              <button class="btn btn-whatsapp" (click)="app.contactOwnerWhatsApp(b.room.ownerPhone, b.room.title)"
+                title="Coordinar entrega de llaves y mudanza por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+              </button>
+              <button class="btn btn-warning" (click)="app.openReviewModal(b.id)" title="Calificar habitación">
+                <i class="fa-solid fa-star"></i> <span>Calificar</span>
+              </button>
+              <button class="btn btn-secondary" (click)="app.openRoomDetails(b.room)" title="Ver detalles completos de la habitación">
+                <i class="fa-solid fa-eye"></i> <span>Ver Habitación</span>
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+        @if (app.tenantFilter() === 'ALL' && app.filteredTenantBookings.length > app.visibleTenantBookings.length) {
+        <button type="button" class="btn btn-secondary btn-sm rg-tenant-see-all" (click)="app.openTenantSection('BOOKINGS')">
+          Ver todas mis reservas ({{ app.filteredTenantBookings.length }}) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        }
+        }
+        }
+        }
+      </div>
+    </div>
+    }

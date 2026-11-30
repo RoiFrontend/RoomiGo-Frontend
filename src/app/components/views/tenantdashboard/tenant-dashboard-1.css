@@ -1,0 +1,264 @@
+app-tenant-dashboard .sidebar-info-card {
+  background: var(--ui-surface-muted, #f8fafc);
+  border-radius: 12px;
+  border: 1px solid var(--ui-border, #dfe6ef);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+app-tenant-dashboard .sidebar-group-title {
+  color: var(--ui-text-strong, #092c61);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+app-tenant-dashboard .sidebar-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+app-tenant-dashboard .sidebar-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ui-text-muted, #66768d);
+}
+app-tenant-dashboard .sidebar-stat-item .stat-lbl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+app-tenant-dashboard .sidebar-stat-item strong,
+app-tenant-dashboard .sidebar-stat-item .stat-val {
+  font-family: 'Outfit', sans-serif;
+  font-feature-settings: 'tnum';
+  font-weight: 700;
+  color: var(--ui-text-strong, #092c61);
+}
+/* Insignia de soporte */
+app-tenant-dashboard .sidebar-security-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ui-tint-success, #f0fdf4);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+app-tenant-dashboard .sidebar-security-badge i {
+  color: var(--ui-success-text, #10b981);
+  font-size: 16px;
+  margin-top: 2px;
+}
+app-tenant-dashboard .sidebar-security-badge h5 {
+  margin: 0 0 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ui-success-text, #065f46);
+}
+app-tenant-dashboard .sidebar-security-badge p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ui-success-text, #047857);
+  line-height: 1.4;
+}
+app-tenant-dashboard .sidebar-spacer {
+  flex-grow: 1;
+}
+/* Botón cerrar sesión */
+app-tenant-dashboard .sidebar-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-danger-text, #e11d48);
+  background: var(--ui-tint-danger, #fff1f2);
+  border: 1px solid rgba(225, 29, 72, 0.2);
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+app-tenant-dashboard .sidebar-logout-btn:hover {
+  background: var(--ui-tint-danger, #ffe4e6);
+  border-color: rgba(225, 29, 72, 0.35);
+  transform: translateY(-1px);
+}
+}
+app-tenant-dashboard .sidebar-logout-btn:active {
+  transform: scale(0.97);
+}
+/* ==================== STAGE PRINCIPAL (MAIN STAGE) ==================== */
+app-tenant-dashboard .panel-main-stage {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--ui-surface-muted, #f8fafc);
+  padding: 28px 36px 40px;
+  height: 100%;
+  overflow-y: auto;
+}
+/* Header del dashboard */
+app-tenant-dashboard .rg-dashboard-overview__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+app-tenant-dashboard .rg-dashboard-eyebrow {
+  margin: 0 0 6px;
+  color: var(--ui-accent-text, #1264e8);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+app-tenant-dashboard .section-title {
+  margin: 0;
+  color: var(--ui-text-strong, #092c61);
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+app-tenant-dashboard .section-desc {
+  margin: 6px 0 0;
+  color: var(--ui-text-muted, #66768d);
+  font-size: 13px;
+  line-height: 1.45;
+}
+app-tenant-dashboard .rg-dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+app-tenant-dashboard .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+app-tenant-dashboard .btn:active {
+  transform: scale(0.97);
+}
+app-tenant-dashboard .btn-primary {
+  background: #1264e8;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(18, 100, 232, 0.2);
+}
+@media (hover: hover) and (pointer: fine) {
+app-tenant-dashboard .btn-primary:hover {
+  background: #0c57cf;
+  box-shadow: 0 6px 16px rgba(18, 100, 232, 0.28);
+  transform: translateY(-1px);
+}
+}
+app-tenant-dashboard .btn-secondary {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-text-strong, #142b49);
+  border-color: var(--ui-border, #dfe6ef);
+  box-shadow: 0 1px 3px rgba(9, 44, 97, 0.03);
+}
+@media (hover: hover) and (pointer: fine) {
+app-tenant-dashboard .btn-secondary:hover {
+  background: var(--ui-surface-muted, #f8fafc);
+  border-color: var(--ui-border-strong, #cbd5e1);
+  color: var(--ui-text-strong, #092c61);
+}
+}
+app-tenant-dashboard .btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+app-tenant-dashboard .btn-whatsapp:hover {
+  background: #1ebe57;
+  transform: translateY(-1px);
+}
+}
+app-tenant-dashboard .btn-warning {
+  background: var(--ui-tint-warning, #fef3c7);
+  color: var(--ui-warning-text, #b45309);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+@media (hover: hover) and (pointer: fine) {
+app-tenant-dashboard .btn-warning:hover {
+  background: var(--ui-tint-warning, #fde68a);
+}
+}
+/* Banner de aviso */
+app-tenant-dashboard .rg-dashboard-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--ui-tint-accent, #eaf2ff);
+  border: 1px solid rgba(18, 100, 232, 0.15);
+  border-radius: 12px;
+  color: var(--ui-text-strong, #092c61);
+}
+app-tenant-dashboard .rg-dashboard-notice i {
+  color: var(--ui-accent-text, #1264e8);
+  font-size: 15px;
+  margin-top: 2px;
+}
+app-tenant-dashboard .rg-dashboard-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ui-text-strong, #142b49);
+}
+/* Métricas del dashboard */
+app-tenant-dashboard .rg-dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+app-tenant-dashboard .rg-dashboard-metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-border, #dfe6ef);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(9, 44, 97, 0.02), 0 8px 20px rgba(9, 44, 97, 0.03);
+  overflow: hidden;
+}
+app-tenant-dashboard .rg-dashboard-metric > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-text-muted, #66768d);
+}
+app-tenant-dashboard .rg-dashboard-metric > strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ui-text-strong, #092c61);
+  font-feature-settings: 'tnum';
+  line-height: 1.15;
+}
+app-tenant-dashboard .rg-dashboard-metric > small {
+  font-size: 11px;
+  color: var(--ui-text-muted, #66768d);
+}

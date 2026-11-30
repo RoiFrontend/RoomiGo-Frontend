@@ -1,0 +1,10 @@
+<nav class="panel-mobile-links" [class.panel-mobile-links--drawer]="variant() === 'drawer'" aria-label="Secciones de mi panel">
+  @for (link of links; track link.id) {
+    <button type="button" [class.is-active]="active(link.id)" [attr.aria-current]="active(link.id) ? 'page' : null"
+      (click)="navigate(link.id, $event)">
+      <i class="fa-solid" [class]="'fa-solid ' + link.icon" aria-hidden="true"></i>
+      <span>{{ link.label }}</span>
+      @if (link.count !== undefined) { <span class="panel-mobile-count">{{ link.count }}</span> }
+    </button>
+  }
+</nav>
