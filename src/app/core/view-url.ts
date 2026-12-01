@@ -11,7 +11,7 @@ export type AppTab =
   | 'my-bookings' | 'owner-panel' | 'admin-panel' | 'account';
 
 /** `ALL` = resumen; `BOOKINGS` = todas las reservas; el resto filtra por estado o muestra visitas. */
-export type TenantSection = 'ALL' | 'BOOKINGS' | 'PENDING' | 'CONFIRMED' | 'REJECTED' | 'EXPLORE' | 'VISITS';
+export type TenantSection = 'ALL' | 'BOOKINGS' | 'PENDING' | 'CONFIRMED' | 'REJECTED' | 'EXPLORE' | 'VISITS' | 'FAVORITES';
 export type OwnerSection = 'requests' | 'properties' | 'stats' | 'explore' | 'visits';
 export type AdminSection = 'crud' | 'pending' | 'reports' | 'explore' | 'wallets' | 'users';
 
@@ -34,6 +34,7 @@ const TENANT_PATHS: Record<TenantSection, string> = {
   PENDING: 'reservas/en-espera',
   REJECTED: 'reservas/rechazadas',
   VISITS: 'visitas',
+  FAVORITES: 'favoritos',
   EXPLORE: 'explorar'
 };
 

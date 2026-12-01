@@ -44,8 +44,8 @@ export class PanelMobileNavigationComponent {
 
   active(id: Destination): boolean {
     if (this.role() === 'tenant') {
-      if (id === 'favorites') return this.app.activeTab() === 'favorites';
       if (this.app.activeTab() !== 'my-bookings') return false;
+      if (id === 'favorites') return this.app.tenantFilter() === 'FAVORITES';
       if (id === 'summary') return this.app.tenantFilter() === 'ALL';
       if (id === 'visits') return this.app.tenantFilter() === 'VISITS';
       return id === 'bookings' && ['BOOKINGS', 'CONFIRMED', 'PENDING', 'REJECTED'].includes(this.app.tenantFilter());
@@ -64,7 +64,10 @@ export class PanelMobileNavigationComponent {
     const keyboard = event.detail === 0;
     const trigger = event.currentTarget as HTMLElement | null;
     let anchor = '.rg-dashboard-overview__header';
-    if (id === 'favorites') this.app.switchTab('favorites');
+    if (id === 'favorites' && this.role() === 'tenant') {
+      anchor = '.rg-favorites';
+      this.app.openTenantSection('FAVORITES');
+    }
     else if (this.role() === 'tenant') {
       this.app.openTenantSection(id === 'summary' ? 'ALL' : id === 'visits' ? 'VISITS' : 'BOOKINGS');
     } else if (this.role() === 'owner') {

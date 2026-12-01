@@ -4,6 +4,8 @@
       <div class="panel-main-stage">
         @if (app.tenantFilter() === 'EXPLORE') {
         <app-room-catalog></app-room-catalog>
+        } @else if (app.tenantFilter() === 'FAVORITES') {
+        <app-favorites [embedded]="true"></app-favorites>
         } @else {
         <div class="dashboard-header rg-dashboard-overview__header">
           <div>

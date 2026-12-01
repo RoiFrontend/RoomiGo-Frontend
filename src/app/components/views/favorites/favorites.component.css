@@ -5,6 +5,19 @@
   color: var(--ui-text-strong, #142b49);
   font-family: "Plus Jakarta Sans", sans-serif;
 }
+:host(.panel-embedded) {
+  min-height: 0;
+  background: transparent;
+}
+:host(.panel-embedded) .rg-favorites__header {
+  padding: 0 0 20px;
+  background: transparent;
+  text-align: left;
+}
+:host(.panel-embedded) .rg-favorites__content {
+  width: 100%;
+  padding: 24px 0 32px;
+}
 .rg-favorites__header {
   padding: 38px 24px 32px;
   background: var(--ui-tint-accent, #eaf2ff);
