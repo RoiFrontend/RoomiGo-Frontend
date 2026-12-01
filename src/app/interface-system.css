@@ -278,3 +278,4 @@ app-root button:focus-visible:not(:disabled) { transform: none !important; }
     border-color: var(--desktop-primary-hover) !important;
   }
 }
+

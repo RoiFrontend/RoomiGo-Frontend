@@ -9,9 +9,17 @@ import { GoogleButtonComponent } from '../../google-button/google-button.compone
   standalone: true,
   imports: [CommonModule, FormsModule, GoogleButtonComponent],
   templateUrl: './auth-register.component.html',
-  styleUrls: ['./auth-register.component.css'],
   host: { style: 'display: contents' }
 })
 export class AuthRegisterComponent {
   constructor(@Inject(forwardRef(() => App)) public app: App) {}
+
+  passwordRequirementsMet(): number {
+    return [
+      this.app.authPasswordHasMinLength(),
+      this.app.authPasswordHasUppercase(),
+      this.app.authPasswordHasNumber(),
+      this.app.authPasswordHasSpecialCharacter()
+    ].filter(Boolean).length;
+  }
 }

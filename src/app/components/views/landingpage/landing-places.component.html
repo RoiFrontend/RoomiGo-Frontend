@@ -59,16 +59,7 @@
         <button class="rg-map-tag" [class.active]="app.activeMapZone() === 'patibamba'" [attr.aria-pressed]="app.activeMapZone() === 'patibamba'" type="button" (click)="app.exploreMapZone('patibamba')">Patibamba</button>
       </div>
       <div class="rg-map-canvas">
-        <!-- Google Maps pesa ~480 KiB de JavaScript: se monta solo cuando el mapa entra en pantalla
-             (loading="lazy" no basta: el navegador lo descarga con mucha anticipación en móvil). -->
-        @defer (on viewport) {
-          <iframe [src]="app.safeMapUrl" title="Mapa interactivo de Abancay en Google Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        } @placeholder {
-          <div class="rg-map-placeholder" aria-hidden="true">
-            <i class="fa-solid fa-map-location-dot"></i>
-            <span>Cargando mapa de Abancay…</span>
-          </div>
-        }
+        <iframe [src]="app.safeMapUrl" title="Mapa interactivo de Abancay en Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <p class="rg-map-note">Mapa interactivo de Google · Referencias aproximadas</p>
     </div>

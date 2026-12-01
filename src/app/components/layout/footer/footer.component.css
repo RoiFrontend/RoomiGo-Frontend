@@ -7,7 +7,7 @@
 .rg-footer {
   background: #092c61;
   color: #fff;
-  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .rg-footer-inner {
@@ -60,7 +60,7 @@
 }
 
 .rg-footer-logo strong {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -93,7 +93,7 @@
 .rg-footer-column h2 {
   margin: 0 0 4px;
   color: #fff;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -107,7 +107,7 @@
   border: 0;
   background: transparent;
   color: #edf4ff;
-  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   line-height: 1.55;
   text-align: left;

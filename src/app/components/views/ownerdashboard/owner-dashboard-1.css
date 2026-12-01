@@ -64,7 +64,7 @@ app-owner-dashboard .rg-dashboard-eyebrow {
 app-owner-dashboard .section-title {
   margin: 0;
   color: var(--ui-text-strong, #092c61);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(22px, 2.5vw, 28px);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -72,7 +72,7 @@ app-owner-dashboard .section-title {
 }
 app-owner-dashboard .section-desc {
   margin: 6px 0 0;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -193,10 +193,10 @@ app-owner-dashboard .rg-dashboard-metric {
 app-owner-dashboard .rg-dashboard-metric > span {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
 }
 app-owner-dashboard .rg-dashboard-metric > strong {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 26px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -205,7 +205,7 @@ app-owner-dashboard .rg-dashboard-metric > strong {
 }
 app-owner-dashboard .rg-dashboard-metric > small {
   font-size: 11px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
 }
 app-owner-dashboard .rg-dashboard-metric > i {
   position: absolute;
@@ -227,7 +227,7 @@ app-owner-dashboard .panel-filter-pill {
   font-size: 12px;
   font-weight: 600;
   background: var(--ui-surface, #ffffff);
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   border: 1px solid var(--ui-border, #dfe6ef);
   cursor: pointer;
   transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -255,7 +255,7 @@ app-owner-dashboard .requests-block {
   box-shadow: 0 4px 18px rgba(9, 44, 97, 0.03);
 }
 app-owner-dashboard .block-header h3 {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -263,7 +263,7 @@ app-owner-dashboard .block-header h3 {
 }
 app-owner-dashboard .block-header .sub-text {
   font-size: 13px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   margin: 0 0 16px 0;
 }
 app-owner-dashboard .table-responsive {

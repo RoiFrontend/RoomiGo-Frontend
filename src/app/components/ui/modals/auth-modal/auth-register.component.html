@@ -1,178 +1,346 @@
-@if (app.authMode() === 'register') {
-        <!-- Social Register Shortcut (Solo Google) -->
-        @if (app.googleAuth.enabled()) {
-        <div class="social-auth-container auth-google-panel animate-fade-in">
-          <app-google-button text="signup_with"></app-google-button>
+@if (app.googleAuth.enabled()) {
+  <app-google-button appearance="auth" text="signup_with" intent="register"></app-google-button>
+  <p class="auth-divider">o completa tus datos</p>
+}
 
-          <div class="social-separator auth-google-separator">
-            <span class="social-separator-line"></span>
-            <span class="social-separator-text">o completa tus datos</span>
-            <span class="social-separator-line"></span>
-          </div>
+<form class="auth-fields" (ngSubmit)="app.submitAuth('register')">
+  <fieldset class="auth-field auth-role-field" id="register-role">
+    <legend>¿Cómo usarás RoomiGo?</legend>
+    <div class="auth-roles">
+      <label class="auth-role" [class.selected]="app.authRole === 'ROLE_TENANT'">
+        <input
+          type="radio"
+          name="userRole"
+          value="ROLE_TENANT"
+          [(ngModel)]="app.authRole"
+          (ngModelChange)="app.clearAuthFieldError('role')"
+        />
+        <div class="auth-role-icon">
+          <i class="fa-solid fa-person-shelter"></i>
         </div>
+        <span class="auth-role-title">Inquilino</span>
+        <small class="auth-role-description">Busco alquilar</small>
+        @if (app.authRole === 'ROLE_TENANT') {
+          <span class="auth-role-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
         }
+      </label>
 
-        <form class="auth-register-form" (ngSubmit)="app.submitAuth()">
-          <div class="form-row auth-names-grid">
-          <div class="form-group auth-field-group" id="register-firstName">
-            <label class="form-label" for="register-first-name">
-              <span>Nombre</span>
-            </label>
-            <input type="text" class="form-input auth-modern-input" [(ngModel)]="app.authFirstName"
-              id="register-first-name" name="firstName" required minlength="2" maxlength="50"
-              autocomplete="given-name" placeholder="Tu nombre" [class.auth-input-error]="app.authFieldErrors.firstName"
-              (ngModelChange)="app.clearAuthFieldError('firstName')">
-            @if (app.authFieldErrors.firstName) { <span class="auth-field-error">{{ app.authFieldErrors.firstName }}</span> }
-          </div>
-          <div class="form-group auth-field-group" id="register-lastName">
-            <label class="form-label" for="register-last-name">
-              <span>Apellido</span>
-            </label>
-            <input type="text" class="form-input auth-modern-input" [(ngModel)]="app.authLastName"
-              id="register-last-name" name="lastName" required minlength="2" maxlength="50"
-              autocomplete="family-name" placeholder="Tu apellido" [class.auth-input-error]="app.authFieldErrors.lastName"
-              (ngModelChange)="app.clearAuthFieldError('lastName')">
-            @if (app.authFieldErrors.lastName) { <span class="auth-field-error">{{ app.authFieldErrors.lastName }}</span> }
-          </div>
+      <label class="auth-role" [class.selected]="app.authRole === 'ROLE_OWNER'">
+        <input
+          type="radio"
+          name="userRole"
+          value="ROLE_OWNER"
+          [(ngModel)]="app.authRole"
+          (ngModelChange)="app.clearAuthFieldError('role')"
+        />
+        <div class="auth-role-icon">
+          <i class="fa-solid fa-key"></i>
         </div>
-
-        <div class="form-group auth-field-group">
-          <label class="form-label">
-            <span>¿Cómo usarás RoomiGo?</span>
-          </label>
-          <div class="role-selector-cards role-selector-2">
-            <label class="role-card" [class.selected]="app.authRole === 'ROLE_TENANT'">
-              <input type="radio" name="userRole" value="ROLE_TENANT" [(ngModel)]="app.authRole">
-              <div class="role-card-icon-wrap">
-                <i class="fa-solid fa-person-shelter"></i>
-              </div>
-              <span class="role-card-title">Inquilino</span>
-              <small class="role-card-sub">Busco Cuarto</small>
-              @if (app.authRole === 'ROLE_TENANT') {
-              <span class="role-card-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
-              }
-            </label>
-
-            <label class="role-card" [class.selected]="app.authRole === 'ROLE_OWNER'">
-              <input type="radio" name="userRole" value="ROLE_OWNER" [(ngModel)]="app.authRole">
-              <div class="role-card-icon-wrap">
-                <i class="fa-solid fa-key"></i>
-              </div>
-              <span class="role-card-title">Propietario</span>
-              <small class="role-card-sub">Tengo Cuartos</small>
-              @if (app.authRole === 'ROLE_OWNER') {
-              <span class="role-card-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
-              }
-            </label>
-
-          </div>
-        </div>
-
-        <div class="form-group auth-field-group">
-          <label class="form-label" for="register-phone">
-            <span>Teléfono móvil (opcional)</span>
-          </label>
-          <input type="tel" class="form-input auth-modern-input" [class.auth-input-error]="app.authFieldErrors.phone" [(ngModel)]="app.authPhone"
-            (ngModelChange)="app.authPhone = app.sanitizeAuthPhone($event); app.clearAuthFieldError('phone')" id="register-phone" name="phone"
-            autocomplete="tel" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" placeholder="987 654 321">
-          <span class="auth-field-hint">9 dígitos · solo números · opcional</span>
-          @if (app.authFieldErrors.phone) { <span class="auth-field-error">{{ app.authFieldErrors.phone }}</span> }
-        </div>
-
-        <div class="form-group auth-field-group">
-          <label class="form-label" for="register-email">
-            <span>Correo Electrónico</span>
-          </label>
-          <input type="email" class="form-input auth-modern-input" [(ngModel)]="app.authEmail"
-            id="register-email" name="registerEmail" maxlength="254" required autocomplete="email" placeholder="correo@ejemplo.com"
-            [class.auth-input-error]="app.authFieldErrors.email" (ngModelChange)="app.clearAuthFieldError('email')">
-          @if (app.authFieldErrors.email) { <span class="auth-field-error">{{ app.authFieldErrors.email }}</span> }
-        </div>
-
-        <div class="form-group auth-field-group">
-          <div class="label-with-hint">
-            <label class="form-label" for="register-password">
-              <span>Contraseña</span>
-            </label>
-            <span class="field-hint">Mínimo 8 caracteres</span>
-          </div>
-          <div class="auth-input-password-wrap">
-            <input [type]="app.showAuthPassword() ? 'text' : 'password'" class="form-input auth-modern-input"
-              id="register-password" [(ngModel)]="app.authPassword" name="registerPassword" required minlength="8"
-              autocomplete="new-password" placeholder="Crea una contraseña segura"
-              [class.password-valid]="app.authPasswordIsValid()" [class.auth-input-error]="app.authFieldErrors.password"
-              (ngModelChange)="app.clearAuthFieldError('password')">
-            <button type="button" class="auth-eye-btn" (click)="app.showAuthPassword.set(!app.showAuthPassword())"
-              [attr.aria-label]="app.showAuthPassword() ? 'Ocultar contraseña' : 'Ver contraseña'">
-              <i [class]="app.showAuthPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-            </button>
-          </div>
-          @if (app.authFieldErrors.password) { <span class="auth-field-error">{{ app.authFieldErrors.password }}</span> }
-        </div>
-
-        <div class="auth-password-guide" aria-live="polite">
-          <div class="auth-password-guide__header">
-            <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Requisitos de seguridad</span>
-            <strong>{{ app.authPasswordIsValid() ? 'Contraseña segura' : 'Completa los requisitos' }}</strong>
-          </div>
-          <div class="auth-password-rules">
-            <span [class.is-valid]="app.authPasswordHasMinLength()">
-              <i [class]="app.authPasswordHasMinLength() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'" aria-hidden="true"></i>
-              8 caracteres mínimo
-            </span>
-            <span [class.is-valid]="app.authPasswordHasUppercase()">
-              <i [class]="app.authPasswordHasUppercase() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'" aria-hidden="true"></i>
-              Una letra mayúscula
-            </span>
-            <span [class.is-valid]="app.authPasswordHasNumber()">
-              <i [class]="app.authPasswordHasNumber() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'" aria-hidden="true"></i>
-              Un número
-            </span>
-            <span [class.is-valid]="app.authPasswordHasSpecialCharacter()">
-              <i [class]="app.authPasswordHasSpecialCharacter() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'" aria-hidden="true"></i>
-              Un símbolo especial
-            </span>
-          </div>
-        </div>
-
-        <div class="form-group auth-field-group" id="register-confirmPassword">
-          <div class="label-with-hint">
-            <label class="form-label" for="register-confirm-password">
-              <span>Confirmar Contraseña</span>
-            </label>
-            @if (app.authConfirmPassword && app.authPassword !== app.authConfirmPassword) {
-            <span class="field-hint text-rose-500 font-semibold animate-fade-in"><i class="fa-solid fa-circle-xmark"></i> No coinciden</span>
-            } @else if (app.authConfirmPassword && app.authPassword === app.authConfirmPassword) {
-            <span class="field-hint text-emerald-500 font-semibold animate-fade-in"><i class="fa-solid fa-circle-check"></i> Coinciden</span>
-            }
-          </div>
-          <div class="auth-input-password-wrap">
-            <input [type]="app.showAuthConfirmPassword() ? 'text' : 'password'" class="form-input auth-modern-input"
-              id="register-confirm-password" [(ngModel)]="app.authConfirmPassword" name="registerConfirmPassword"
-              required minlength="8" autocomplete="new-password" placeholder="Repite tu contraseña"
-              [class.password-valid]="app.authPasswordsMatch()" [class.auth-input-error]="app.authFieldErrors.confirmPassword"
-              (ngModelChange)="app.clearAuthFieldError('confirmPassword')">
-            <button type="button" class="auth-eye-btn" (click)="app.showAuthConfirmPassword.set(!app.showAuthConfirmPassword())"
-              [attr.aria-label]="app.showAuthConfirmPassword() ? 'Ocultar contraseña' : 'Ver contraseña'">
-              <i [class]="app.showAuthConfirmPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-            </button>
-          </div>
-          @if (app.authFieldErrors.confirmPassword) { <span class="auth-field-error">{{ app.authFieldErrors.confirmPassword }}</span> }
-        </div>
-
-        <div class="auth-submit-wrapper">
-          <button type="submit" class="btn btn-primary btn-block btn-auth-submit" [disabled]="app.authLoading">
-            @if (app.authLoading) {
-            <i class="fa-solid fa-spinner fa-spin"></i> Registrando...
-            } @else {
-            <i class="fa-solid fa-user-plus"></i> Crear mi Cuenta en RoomiGo
-            }
-          </button>
-        </div>
-
-        <p class="auth-terms-note">
-          Al registrarte aceptas los <a href="javascript:void(0)">Términos del Servicio</a> y la <a
-            href="javascript:void(0)">Política de Privacidad</a> de RoomiGo Abancay.
-        </p>
-        </form>
+        <span class="auth-role-title">Propietario</span>
+        <small class="auth-role-description">Quiero publicar</small>
+        @if (app.authRole === 'ROLE_OWNER') {
+          <span class="auth-role-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
         }
+      </label>
+    </div>
+    @if (app.authFieldErrors.role) {
+      <span class="auth-field-error">{{ app.authFieldErrors.role }}</span>
+    }
+  </fieldset>
+  <div class="auth-names">
+    <div class="auth-field" id="register-firstName">
+      <label for="register-first-name">
+        <span>Nombre</span>
+      </label>
+      <input
+        type="text"
+        [(ngModel)]="app.authFirstName"
+        id="register-first-name"
+        name="firstName"
+        required
+        minlength="2"
+        maxlength="50"
+        autocomplete="given-name"
+        placeholder="Tu nombre"
+        [attr.aria-invalid]="app.authFieldErrors.firstName ? true : null"
+        [attr.aria-describedby]="
+          app.authFieldErrors.firstName ? 'modal-register-firstName-error' : null
+        "
+        (ngModelChange)="app.clearAuthFieldError('firstName')"
+      />
+      @if (app.authFieldErrors.firstName) {
+        <span id="modal-register-firstName-error" class="auth-field-error">{{
+          app.authFieldErrors.firstName
+        }}</span>
+      }
+    </div>
+    <div class="auth-field" id="register-lastName">
+      <label for="register-last-name">
+        <span>Apellido</span>
+      </label>
+      <input
+        type="text"
+        [(ngModel)]="app.authLastName"
+        id="register-last-name"
+        name="lastName"
+        required
+        minlength="2"
+        maxlength="50"
+        autocomplete="family-name"
+        placeholder="Tu apellido"
+        [attr.aria-invalid]="app.authFieldErrors.lastName ? true : null"
+        [attr.aria-describedby]="
+          app.authFieldErrors.lastName ? 'modal-register-lastName-error' : null
+        "
+        (ngModelChange)="app.clearAuthFieldError('lastName')"
+      />
+      @if (app.authFieldErrors.lastName) {
+        <span id="modal-register-lastName-error" class="auth-field-error">{{
+          app.authFieldErrors.lastName
+        }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="auth-field">
+    <label for="register-phone">
+      <span>Teléfono móvil</span>
+    </label>
+    <div class="auth-control auth-phone-control">
+      <span class="auth-phone-prefix" aria-hidden="true"
+        ><svg class="auth-phone-flag" viewBox="0 0 24 16" aria-hidden="true">
+          <path fill="#d91023" d="M0 0h24v16H0z" />
+          <path fill="#fff" d="M8 0h8v16H8z" /></svg
+        ><span>+51</span></span
+      >
+      <input
+        type="tel"
+        [attr.aria-invalid]="app.authFieldErrors.phone ? true : null"
+        [attr.aria-describedby]="app.authFieldErrors.phone ? 'modal-register-phone-error' : null"
+        [(ngModel)]="app.authPhone"
+        (ngModelChange)="
+          app.authPhone = app.sanitizeAuthPhone($event); app.clearAuthFieldError('phone')
+        "
+        id="register-phone"
+        name="phone"
+        autocomplete="tel-national"
+        inputmode="numeric"
+        maxlength="9"
+        pattern="[0-9]{9}"
+        placeholder="987 654 321"
+        aria-label="Teléfono móvil, Perú +51"
+      />
+    </div>
+    @if (app.authFieldErrors.phone) {
+      <span id="modal-register-phone-error" class="auth-field-error">{{
+        app.authFieldErrors.phone
+      }}</span>
+    }
+  </div>
+
+  <div class="auth-field">
+    <label for="register-email">
+      <span>Correo electrónico</span>
+    </label>
+    <div class="auth-control">
+      <img class="auth-control-icon" src="/figma/auth/mail.svg" alt="" />
+      <input
+        type="email"
+        [(ngModel)]="app.authEmail"
+        id="register-email"
+        name="registerEmail"
+        maxlength="254"
+        pattern="[^\\s@]+@((gmail|hotmail|outlook)\\.com|([a-z0-9-]+\\.)+edu\\.pe)"
+        required
+        autocomplete="email"
+        placeholder="correo@ejemplo.com"
+        [readonly]="app.authEmailVerifiedByGoogle"
+        [attr.aria-invalid]="app.authFieldErrors.email ? true : null"
+        [attr.aria-describedby]="app.authFieldErrors.email ? 'modal-register-email-error' : null"
+        (ngModelChange)="app.clearAuthFieldError('email')"
+      />
+    </div>
+    @if (app.authEmailVerifiedByGoogle) {
+      <span class="auth-field-hint auth-valid"
+        ><i class="fa-solid fa-circle-check"></i> Correo verificado con Google</span
+      >
+    }
+    @if (!app.authEmailVerifiedByGoogle) {
+      <span class="auth-field-hint">Aquí recibirás tu código de confirmación.</span>
+    }
+    @if (app.authFieldErrors.email) {
+      <span id="modal-register-email-error" class="auth-field-error">{{
+        app.authFieldErrors.email
+      }}</span>
+    }
+  </div>
+
+  <div class="auth-field">
+    <label for="register-password">Contraseña</label>
+    <div class="auth-control">
+      <img class="auth-control-icon" src="/figma/auth/lock-keyhole.svg" alt="" />
+      <input
+        [type]="app.showAuthPassword() ? 'text' : 'password'"
+        id="register-password"
+        [(ngModel)]="app.authPassword"
+        name="registerPassword"
+        required
+        minlength="8"
+        [attr.aria-describedby]="
+          app.authFieldErrors.password
+            ? 'modal-password-guide modal-register-password-error'
+            : 'modal-password-guide'
+        "
+        autocomplete="new-password"
+        placeholder="Crea una contraseña segura"
+        [attr.aria-invalid]="app.authFieldErrors.password ? true : null"
+        (ngModelChange)="app.clearAuthFieldError('password')"
+      />
+      <button
+        type="button"
+        class="auth-eye"
+        (click)="app.showAuthPassword.set(!app.showAuthPassword())"
+        [attr.aria-label]="app.showAuthPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+      >
+        <i [class]="app.showAuthPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+      </button>
+    </div>
+    @if (app.authFieldErrors.password) {
+      <span id="modal-register-password-error" class="auth-field-error">{{
+        app.authFieldErrors.password
+      }}</span>
+    }
+    <div
+      class="auth-password-guide"
+      id="modal-password-guide"
+      [class.has-password]="app.authPassword"
+    >
+      @let met = passwordRequirementsMet();
+      <div
+        class="auth-strength"
+        role="meter"
+        aria-label="Requisitos de contraseña cumplidos"
+        aria-valuemin="0"
+        aria-valuemax="4"
+        [attr.aria-valuenow]="met"
+      >
+        @for (step of [1, 2, 3, 4]; track step) {
+          <span [class.is-met]="step <= met"></span>
+        }
+      </div>
+      <div class="auth-password-rules">
+        <span [class.is-valid]="app.authPasswordHasMinLength()">
+          <i
+            [class]="
+              app.authPasswordHasMinLength() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
+            "
+            aria-hidden="true"
+          ></i>
+          8 caracteres mínimo
+        </span>
+        <span [class.is-valid]="app.authPasswordHasUppercase()">
+          <i
+            [class]="
+              app.authPasswordHasUppercase() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
+            "
+            aria-hidden="true"
+          ></i>
+          Una mayúscula
+        </span>
+        <span [class.is-valid]="app.authPasswordHasNumber()">
+          <i
+            [class]="
+              app.authPasswordHasNumber() ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'
+            "
+            aria-hidden="true"
+          ></i>
+          Un número
+        </span>
+        <span [class.is-valid]="app.authPasswordHasSpecialCharacter()">
+          <i
+            [class]="
+              app.authPasswordHasSpecialCharacter()
+                ? 'fa-solid fa-circle-check'
+                : 'fa-regular fa-circle'
+            "
+            aria-hidden="true"
+          ></i>
+          Un símbolo
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-field" id="register-confirmPassword">
+    <div class="auth-label-row">
+      <label for="register-confirm-password">
+        <span>Confirmar Contraseña</span>
+      </label>
+      @if (app.authConfirmPassword && app.authPassword !== app.authConfirmPassword) {
+        <span class="auth-field-error"><i class="fa-solid fa-circle-xmark"></i> No coinciden</span>
+      } @else if (app.authConfirmPassword && app.authPassword === app.authConfirmPassword) {
+        <span class="auth-field-hint auth-valid"
+          ><i class="fa-solid fa-circle-check"></i> Coinciden</span
+        >
+      }
+    </div>
+    <div class="auth-control">
+      <img class="auth-control-icon" src="/figma/auth/lock-keyhole.svg" alt="" />
+      <input
+        [type]="app.showAuthConfirmPassword() ? 'text' : 'password'"
+        id="register-confirm-password"
+        [(ngModel)]="app.authConfirmPassword"
+        name="registerConfirmPassword"
+        required
+        minlength="8"
+        autocomplete="new-password"
+        placeholder="Repite tu contraseña"
+        [attr.aria-invalid]="app.authFieldErrors.confirmPassword ? true : null"
+        [attr.aria-describedby]="
+          app.authFieldErrors.confirmPassword ? 'modal-register-confirmPassword-error' : null
+        "
+        (ngModelChange)="app.clearAuthFieldError('confirmPassword')"
+      />
+      <button
+        type="button"
+        class="auth-eye"
+        (click)="app.showAuthConfirmPassword.set(!app.showAuthConfirmPassword())"
+        [attr.aria-label]="
+          app.showAuthConfirmPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'
+        "
+      >
+        <i
+          [class]="app.showAuthConfirmPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"
+        ></i>
+      </button>
+    </div>
+    @if (app.authFieldErrors.confirmPassword) {
+      <span id="modal-register-confirmPassword-error" class="auth-field-error">{{
+        app.authFieldErrors.confirmPassword
+      }}</span>
+    }
+  </div>
+
+  <div class="auth-register-footer">
+    <button
+      type="submit"
+      class="auth-primary"
+      [disabled]="app.authLoading"
+      [attr.aria-busy]="app.authLoading"
+    >
+      @if (app.authLoading) {
+        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Registrando…
+      } @else {
+        Crear mi Cuenta en RoomiGo <img src="/figma/auth/arrow-right.svg" alt="" />
+      }
+    </button>
+    <p class="auth-legal">
+      Al registrarte aceptas los Términos del Servicio y la Política de Privacidad de RoomiGo
+      Abancay.
+    </p>
+    <p class="auth-legal auth-existing-account">
+      ¿Ya tienes una cuenta?
+      <button type="button" class="auth-text-button" (click)="app.openSignInPage()">Inicia sesión</button>
+    </p>
+  </div>
+</form>
