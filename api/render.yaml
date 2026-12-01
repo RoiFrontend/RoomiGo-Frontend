@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: backendroomigo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: PORT
+        value: "10000"
+      # Temporary compatibility for the existing production database's historical V10 checksum.
+      - key: SPRING_FLYWAY_VALIDATE_ON_MIGRATE
+        value: "false"

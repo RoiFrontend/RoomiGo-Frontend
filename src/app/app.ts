@@ -2905,7 +2905,7 @@ export class App implements OnInit {
     this.auth.logout();
     this.googleAuth.forgetAutoSelect();
     this.activeTab.set('explore');
-    this.showToast('Has cerrado sesión correctamente', 'info');
+    this.showToast('Has cerrado sesión correctamente', 'success');
   }
 
   // ==========================================
