@@ -158,11 +158,12 @@ app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .pa
   box-shadow: inset 0 1px 0 var(--ui-panel-highlight, rgba(255,255,255,.9)), 0 1px 2px var(--ui-panel-shadow, rgba(15,35,70,.045));
 }
 app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice {
-  padding: 12px 16px; gap: 12px; border: 1px solid var(--ui-panel-line, rgba(15,23,42,.06));
-  border-inline-start: 3px solid var(--ui-accent-text, #1264e8);
-  background: var(--ui-tint-accent, #eaf2ff); border-radius: 12px;
+  padding: 0; margin-top: 12px; gap: 8px; border: 0;
+  background: transparent; border-radius: 0; box-shadow: none;
 }
-app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice p { font-size: 12px; color: var(--ui-text-body, #475569); line-height: 1.6; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice :is(p, i) { font-size: 13px; color: var(--ui-text-muted, #64748b); line-height: 1.6; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice p { margin: 0; }
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice i { flex: 0 0 auto; margin-top: 1px; }
 app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) :is(.panel-filter-pill, .tenant-mobile-filters button) { min-height: 44px; touch-action: manipulation; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -184,7 +185,7 @@ app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) :is
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > span { min-height: 40px; padding-inline-end: 40px; font-size: 12px; }
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i { top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 12px; font-size: 15px; }
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > small { font-size: 11px; }
-  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice { padding: 8px 12px; }
+  app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-notice { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { transition: none; transform: none; }

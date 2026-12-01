@@ -19,9 +19,9 @@
     border-radius: 12px; margin: 0;
   }
   .panel-refresh span, app-root .panel-main-stage .panel-desktop-action { display: none !important; }
-  app-root .panel-main-stage .rg-dashboard-notice { padding: 8px 12px; gap: 8px; border-radius: 12px; }
-  app-root .panel-main-stage .rg-dashboard-notice p { font-size: 11px; line-height: 1.5; }
-  app-root .panel-main-stage .rg-dashboard-notice > i { font-size: 16px; }
+  app-root .panel-main-stage .rg-dashboard-notice { padding: 0; gap: 8px; border-radius: 0; }
+  app-root .panel-main-stage .rg-dashboard-notice p { font-size: 13px; line-height: 1.6; }
+  app-root .panel-main-stage .rg-dashboard-notice > i { font-size: 13px; }
   app-root .panel-main-stage .rg-dashboard-metrics {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; grid-auto-rows: 1fr;
   }
@@ -52,3 +52,4 @@
   app-root :is(.moderation-heading, .admin-users-heading) > .btn { display: none; } /* shared header owns refresh on mobile */
   #inventory-title, .admin-crud-block, .rg-dashboard-overview__header { scroll-margin-top: 88px; }
 }
+
