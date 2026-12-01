@@ -10,6 +10,12 @@
             <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
             <h2 class="section-title">Hola, {{ app.auth.currentUser()?.firstName || 'Inquilino' }}. Este es tu espacio.</h2>
             <p class="section-desc">Consulta el estado de tus solicitudes y organiza tus próximos pasos.</p>
+            @if (app.tenantFilter() === 'ALL') {
+            <div class="rg-dashboard-notice">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <p>Tu actividad y el estado de tus solicitudes se actualizan con la información de RoomiGo.</p>
+            </div>
+            }
           </div>
           <div class="rg-dashboard-actions">
             <button class="btn btn-secondary btn-sm panel-refresh" aria-label="Actualizar reservas" title="Actualizar reservas" (click)="app.loadTenantBookings()">
@@ -21,10 +27,6 @@
           </div>
         </div>
         @if (app.tenantFilter() === 'ALL') {
-        <div class="rg-dashboard-notice">
-          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-          <p>Tu actividad y el estado de tus solicitudes se actualizan con la información de RoomiGo.</p>
-        </div>
         <div class="rg-dashboard-metrics">
           <article class="rg-dashboard-metric">
             <span>Solicitudes</span>
@@ -156,3 +158,4 @@
       </div>
     </div>
     }
+

@@ -226,20 +226,21 @@
   display: block;
 }
 .rg-signin-permissions {
-  padding: 13px 14px;
-  background: var(--ui-tint-accent, #eaf2ff);
-  border: 1px solid rgba(18, 100, 232, 0.08);
-  border-radius: 10px;
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ui-border-soft, #f1f5f9);
+  border-radius: 0;
 }
 .rg-signin-permissions strong {
   color: var(--ui-text-strong, #142b49);
-  font-size: 11px;
+  font-size: 12px;
 }
 .rg-signin-permissions p {
-  margin: 5px 0 0;
-  color: var(--ui-text-muted, #66768d);
-  font-size: 10px;
-  line-height: 1.5;
+  margin: 8px 0 0;
+  color: var(--ui-text-muted, #5b6b82);
+  font-size: 13px;
+  line-height: 1.6;
 }
 .rg-signin-register {
   margin: 0;

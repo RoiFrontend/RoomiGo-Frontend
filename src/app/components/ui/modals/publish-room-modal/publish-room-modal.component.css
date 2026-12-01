@@ -378,4 +378,12 @@
   }
 }
 
-.pr-location { margin-top: 12px; }
+.pr-location { margin-top: 24px; }
+
+/* Keep property selection and map headings in separate visual groups. */
+.property-mode-section > .form-select { display: block; width: 100%; }
+.manual-property-card { padding: 0; border: 0; background: transparent; margin-top: 16px; }
+.manual-property-card > app-location-picker { margin-top: 24px; }
+.no-props-alert { padding: 12px 0; border: 0; border-radius: 0; background: transparent; }
+.no-props-alert p { color: var(--ui-text-muted, #64748b); font-size: 13px; line-height: 1.6; }
+

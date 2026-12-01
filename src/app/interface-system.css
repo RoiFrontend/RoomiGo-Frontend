@@ -13,9 +13,42 @@ app-root :is(button, a, input[type='checkbox'], input[type='radio']) { touch-act
 app-root button { user-select: none; }
 app-root button:active:not(:disabled) { transform: scale(.97); }
 app-root button:focus-visible { transform: none; }
-app-root :is(button, a, input, select, textarea):focus-visible {
+app-root :is(button, a, input[type='checkbox'], input[type='radio'], input[type='range'], input[type='file'],
+  input[type='color'], input[type='button'], input[type='submit'], input[type='reset']):focus-visible {
   outline: 2px solid var(--ui-accent-text, #1264e8);
   outline-offset: 4px;
+}
+/* Text fields own their focus. Compound controls put it on the outer border only.
+   Important declarations bridge legacy component rules, including lazy panels. */
+app-root :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'],
+  [type='button'], [type='submit'], [type='reset'], [type='hidden'], [type='color']), select, textarea):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: var(--ui-accent-text, #1264e8) !important;
+  box-shadow: 0 0 0 3px var(--ui-focus-glow, rgba(37, 99, 235, .12)) !important;
+}
+app-root :is(.rg-signin-field__input, .rg-catalog-search__input, .rg-price-input,
+  .rg-input-wrap, .crud-search-box, .admin-users-search, .bm-stepper):has(input:focus, select:focus) {
+  outline: none !important;
+  border-color: var(--ui-accent-text, #1264e8) !important;
+  box-shadow: 0 0 0 3px var(--ui-focus-glow, rgba(37, 99, 235, .12)) !important;
+}
+app-root :is(.rg-signin-field__input, .rg-catalog-search__input, .rg-price-input,
+  .rg-input-wrap, .crud-search-box, .admin-users-search, .bm-stepper) :is(input, select):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  app-root :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'],
+    [type='button'], [type='submit'], [type='reset'], [type='hidden'], [type='color']), select, textarea) {
+    font-size: 16px !important;
+  }
+}
+@media (forced-colors: active) {
+  app-root :is(input, select, textarea):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
 app-root :is(h1, h2, h3) { font-family: var(--font-heading); text-wrap: balance; }
 app-root :is(p, label) { text-wrap: pretty; }
@@ -83,7 +116,8 @@ app-root :is(.form-input, .form-select, .form-textarea, .form-input-compact) {
 }
 app-root :is(.form-input, .form-select, .form-textarea, .form-input-compact):focus {
   border-color: var(--ui-accent-text, #1264e8) !important;
-  box-shadow: 0 0 0 3px var(--ui-tint-accent, #eaf2ff) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-focus-glow, rgba(37, 99, 235, .12)) !important;
 }
 app-root .input-with-icon .form-input { padding-left: 44px; }
 app-root .auth-input-password-wrap .auth-modern-input { padding-right: 48px; }
@@ -129,7 +163,31 @@ app-root .rg-property-card__price p span { font-size: 11px; }
 app-root .rg-catalog-hero__inner { padding-block: 24px 32px; }
 app-root .rg-dashboard-overview__header { gap: 24px; align-items: flex-start; }
 app-root .rg-dashboard-overview__header .section-desc { max-width: 64ch; line-height: 1.65; }
-app-root .rg-dashboard-notice { border-color: var(--ui-border-accent, #dbeafe); box-shadow: none; }
+/* Informational copy stays readable without adding nested colored cards. */
+app-root :is(.owner-info-notice, .auth-security-notice, .reset-code-alert) {
+  padding: 12px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--ui-text-muted, #64748b);
+}
+app-root .modal-detail-dialog .wallets-banner {
+  padding: 16px 0 !important;
+  border: 0 !important;
+  border-block: 1px solid var(--ui-border-soft, #f1f5f9) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+app-root .modal-detail-dialog .wallets-banner-left { min-width: 0; flex: 1 1 240px; gap: 8px !important; }
+app-root .modal-detail-dialog .wallets-banner-left > i { font-size: 14px !important; color: var(--ui-text-muted, #64748b) !important; }
+app-root .modal-detail-dialog .wallets-banner-left > div { line-height: 1.6; }
+app-root .modal-detail-dialog .wallets-banner-left strong { display: inline !important; font-size: 13px !important; color: var(--ui-text-body, #334155) !important; }
+app-root .modal-detail-dialog .wallets-banner-left p { display: inline; margin: 0 !important; font-size: 13px !important; color: var(--ui-text-muted, #64748b) !important; }
+app-root .modal-detail-dialog .wallets-banner-left p::before { content: ' · '; }
+app-root .modal-detail-dialog .mp-tag-badge { background: transparent; border-color: var(--ui-border, #e2e8f0); color: var(--ui-text-body, #334155); }
+@media (max-width: 767px) {
+  app-root .modal-detail-dialog .wallets-banner-left { flex-basis: auto; }
+}
 app-root .rg-dashboard-metric > small { color: var(--ui-text-muted, #64748b); }
 app-root :is(.rg-account-card__head h2, .crud-title) { letter-spacing: -.02em; }
 app-root :is(.rg-account-btn, .rg-button, .rg-catalog-search__row > button, .rg-segmented button) {
@@ -220,3 +278,4 @@ app-root button:focus-visible:not(:disabled) { transform: none !important; }
     border-color: var(--desktop-primary-hover) !important;
   }
 }
+

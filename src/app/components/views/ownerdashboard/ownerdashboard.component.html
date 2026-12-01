@@ -10,6 +10,10 @@
         <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
         <h2 class="section-title">Hola, {{ app.auth.currentUser()?.firstName || 'Propietario' }}. Este es tu espacio.</h2>
         <p class="section-desc">Gestiona tus inmuebles y acompaña cada solicitud de alquiler.</p>
+        <div class="rg-dashboard-notice">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <p>La información de publicaciones y solicitudes se muestra según la actividad registrada en tu cuenta.</p>
+        </div>
       </div>
       <div class="rg-dashboard-actions">
         <button class="btn btn-secondary btn-sm panel-refresh" aria-label="Actualizar inmuebles y solicitudes" title="Actualizar inmuebles y solicitudes" (click)="app.loadOwnerData()">
@@ -19,10 +23,6 @@
           <i class="fa-solid fa-plus"></i> Publicar inmueble
         </button>
       </div>
-    </div>
-    <div class="rg-dashboard-notice">
-      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-      <p>La información de publicaciones y solicitudes se muestra según la actividad registrada en tu cuenta.</p>
     </div>
     <div class="rg-dashboard-metrics">
       <article class="rg-dashboard-metric">
@@ -58,3 +58,4 @@
   </div>
 </div>
 }
+
