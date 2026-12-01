@@ -138,6 +138,10 @@ app-root app-admin-dashboard .admin-metric-card:nth-child(4) .metric-icon {
   color: var(--ui-warning-text, #a16207);
   background: var(--ui-tint-warning, #fff4df);
 }
+app-root app-admin-dashboard .admin-metric-card:nth-child(n) .metric-icon {
+  color: var(--ui-text-muted, #64748b);
+  background: var(--ui-surface-muted, #f1f5f9);
+}
 app-root app-admin-dashboard .admin-metric-card .metric-icon { border-radius: 12px; }
 app-root .rg-dashboard-metric:has(.fa-circle-check) {
   --metric-ink: var(--ui-success-text, #047857);

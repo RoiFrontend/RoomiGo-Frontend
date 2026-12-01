@@ -8119,10 +8119,10 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 0.85rem 1.15rem;
-  background: linear-gradient(135deg, var(--ui-surface-muted, #f8faff) 0%, var(--ui-tint-accent, #f0f7ff) 100%);
-  border: 1.5px solid rgba(0, 82, 255, 0.16);
-  border-radius: 12px;
+  padding: 0 0 1rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   margin-bottom: 0.85rem;
 }
 
@@ -8131,20 +8131,20 @@
   align-items: center;
   gap: 0.85rem;
   flex: 1;
-  min-width: 280px;
+  min-width: 0;
 }
 
 .reports-header-icon {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #0052ff 0%, #0284c7 100%);
-  color: #ffffff;
+  background: var(--ui-surface-muted, #f1f5f9);
+  color: var(--ui-text-muted, #64748b);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
-  box-shadow: 0 3px 10px rgba(0, 82, 255, 0.24);
+  box-shadow: none;
   flex-shrink: 0;
 }
 
@@ -8185,6 +8185,16 @@
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+
+.admin-reports-block .report-stat-label i,
+.admin-reports-block .report-box h4 i,
+.admin-reports-block .zone-name i,
+.admin-reports-block .table-title-icon i,
+.admin-reports-block .reports-tag-pill i,
+.admin-reports-block .btn-pdf-export i,
+.admin-reports-block .btn-excel-export i {
+  color: var(--ui-text-muted, #64748b);
 }
 
 .btn-pdf-export {
@@ -8267,8 +8277,8 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--ui-tint-accent, #e0f2fe);
-  color: var(--ui-accent-text, #0052ff);
+  background: var(--ui-surface-muted, #f1f5f9);
+  color: var(--ui-text-muted, #64748b);
   display: flex;
   align-items: center;
   justify-content: center;
