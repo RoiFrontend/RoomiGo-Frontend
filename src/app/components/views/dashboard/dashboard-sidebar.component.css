@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: 24px;
   overflow-y: auto;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
 }
 .panel-label {
   margin: 0;

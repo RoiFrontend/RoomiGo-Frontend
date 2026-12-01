@@ -10,8 +10,8 @@
         <span class="rg-dashboard-nav-title">{{ panel.title }}</span>
         <span class="rg-dashboard-breadcrumb" aria-current="page"><span aria-hidden="true">/</span> {{ sectionTitle() }}</span>
       } @else {
-        <button class="rg-nav-link" [class.active]="app.activeTab() === 'explore'" [attr.aria-current]="app.activeTab() === 'explore' ? 'page' : null" type="button" (click)="app.switchTab('explore')">Inicio</button>
-        <button class="rg-nav-link" [class.active]="app.activeTab() === 'catalog'" [attr.aria-current]="app.activeTab() === 'catalog' ? 'page' : null" type="button" (click)="app.onSearchRoomsClick()">Buscar inmuebles</button>
+        <a class="rg-nav-link" href="/" [class.active]="app.activeTab() === 'explore'" [attr.aria-current]="app.activeTab() === 'explore' ? 'page' : null" (click)="$event.preventDefault(); app.switchTab('explore')">Inicio</a>
+        <a class="rg-nav-link" href="/buscar" [class.active]="app.activeTab() === 'catalog'" [attr.aria-current]="app.activeTab() === 'catalog' ? 'page' : null" (click)="$event.preventDefault(); app.onSearchRoomsClick()">Buscar inmuebles</a>
         <button class="rg-nav-link" type="button" (click)="app.scrollToSection('zonas-section')">Zonas de Abancay</button>
         <button class="rg-nav-link" type="button" (click)="app.scrollToSection('faq-section')">Ayuda</button>
 

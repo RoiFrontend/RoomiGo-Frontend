@@ -5,7 +5,7 @@ app-owner-dashboard .custom-table {
 }
 app-owner-dashboard .custom-table th {
   background: var(--ui-surface-muted, #f8fafc);
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -28,7 +28,7 @@ app-owner-dashboard .custom-table tr:hover td {
 }
 app-owner-dashboard .cell-sub-info {
   font-size: 11px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   margin-top: 2px;
 }
 app-owner-dashboard .cell-sub-info i {
@@ -116,7 +116,7 @@ app-owner-dashboard .owner-tag-pill {
   text-transform: uppercase;
 }
 app-owner-dashboard .owner-header-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -124,7 +124,7 @@ app-owner-dashboard .owner-header-title {
 }
 app-owner-dashboard .owner-header-desc {
   font-size: 12px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   margin: 0;
   line-height: 1.45;
 }
@@ -167,7 +167,7 @@ app-owner-dashboard .prop-id-badge {
   border-radius: 4px;
 }
 app-owner-dashboard .prop-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -175,7 +175,7 @@ app-owner-dashboard .prop-title {
 }
 app-owner-dashboard .prop-address {
   font-size: 12px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   margin: 0;
 }
 app-owner-dashboard .prop-description {
@@ -253,7 +253,7 @@ app-owner-dashboard .prop-room-body {
   gap: 8px;
 }
 app-owner-dashboard .prop-room-title-text {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);

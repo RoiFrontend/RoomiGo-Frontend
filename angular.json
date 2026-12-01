@@ -51,6 +51,11 @@
               }
             ],
             "styles": [
+              "node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css",
+              "node_modules/@fortawesome/fontawesome-free/css/solid.min.css",
+              "node_modules/@fortawesome/fontawesome-free/css/regular.min.css",
+              "node_modules/@fortawesome/fontawesome-free/css/brands.min.css",
+              "src/fuentes.css",
               "node_modules/leaflet/dist/leaflet.css",
               "src/styles.css"
             ]
@@ -77,6 +82,11 @@
                   "inlineCritical": false
                 },
                 "fonts": false
+              },
+              "sourceMap": {
+                "scripts": true,
+                "styles": false,
+                "vendor": false
               }
             },
             "development": {
@@ -91,7 +101,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "tsconfig.spec.json",
-            "runner": "vitest"
+            "runner": "vitest",
+            "runnerConfig": "vitest.config.mts"
           }
         },
         "serve": {

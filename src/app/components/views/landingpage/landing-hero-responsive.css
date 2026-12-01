@@ -96,12 +96,12 @@
     gap: 5px;
   }
 
-  .rg-dot-item {
+  .rg-dot-item::before {
     width: 6px;
     height: 6px;
   }
 
-  .rg-dot-item.is-active {
+  .rg-dot-item.is-active::before {
     width: 18px;
   }
 

@@ -1,0 +1,15 @@
+# RoomiGo Abancay — reglas para buscadores.
+# Las vistas privadas (paneles, cuenta, favoritos) también llevan <meta name="robots" content="noindex">.
+# La línea "Sitemap:" la agrega scripts/generar-sitemap.mjs con el dominio publicado.
+# /api/ NO se bloquea: Google renderiza la SPA y necesita leer los datos de cada ficha.
+# Las respuestas de la API llevan X-Robots-Tag: noindex (vercel.json), así que no se indexan.
+User-agent: *
+Allow: /
+Disallow: /inquilino
+Disallow: /propietario
+Disallow: /admin
+Disallow: /cuenta
+Disallow: /favoritos
+Disallow: /ingresar
+
+Sitemap: https://roomigo-abancay-4u1s.vercel.app/sitemap.xml

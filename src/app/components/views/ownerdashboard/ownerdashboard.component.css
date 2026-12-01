@@ -16,7 +16,7 @@ app-owner-dashboard .panel-layout-container {
   height: calc(100vh - 68px);
   background: var(--ui-surface-muted, #f8fafc);
   overflow: hidden;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
 }
 /* ==================== MENÚ VERTICAL LATERAL (SIDEBAR) ==================== */
 app-owner-dashboard .dashboard-vertical-sidebar {
@@ -90,7 +90,7 @@ app-owner-dashboard .sidebar-user-meta {
   min-width: 0;
 }
 app-owner-dashboard .sidebar-user-name {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -102,7 +102,7 @@ app-owner-dashboard .sidebar-user-name {
 }
 app-owner-dashboard .sidebar-user-email {
   font-size: 11px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -139,7 +139,7 @@ app-owner-dashboard .sidebar-nav-btn .btn-icon-label {
 }
 app-owner-dashboard .sidebar-nav-btn .btn-icon-label i {
   font-size: 14px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   width: 18px;
   text-align: center;
   transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -178,7 +178,7 @@ app-owner-dashboard .sidebar-nav-btn.active .btn-icon-label i {
   color: var(--ui-accent-text, #1264e8);
 }
 app-owner-dashboard .sidebar-btn-badge {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-feature-settings: 'tnum';
   font-size: 11px;
   font-weight: 700;
@@ -196,7 +196,7 @@ app-owner-dashboard .sidebar-nav-btn.active .sidebar-btn-badge {
   border-color: #1264e8;
 }
 app-owner-dashboard .sidebar-pill-badge {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-feature-settings: 'tnum';
   font-size: 11px;
   font-weight: 700;
@@ -233,11 +233,11 @@ app-owner-dashboard .sidebar-stat-item {
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
 }
 app-owner-dashboard .sidebar-stat-item strong,
 app-owner-dashboard .sidebar-stat-item .stat-val {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-feature-settings: 'tnum';
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);

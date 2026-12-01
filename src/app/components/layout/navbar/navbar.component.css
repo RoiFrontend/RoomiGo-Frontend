@@ -55,7 +55,7 @@
 }
 .rg-brand-wordmark {
   color: var(--ui-text-strong, #092c61);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -79,20 +79,22 @@
 }
 .rg-dashboard-nav-title {
   color: var(--ui-text-strong, #142b49);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .rg-nav-link {
   position: relative;
+  display: inline-block;
+  text-decoration: none;
   flex: 0 0 auto;
   padding: 10px 0;
   border: 0;
   background: transparent;
   color: var(--ui-text-strong, #142b49);
   cursor: pointer;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
@@ -157,7 +159,7 @@
   border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;

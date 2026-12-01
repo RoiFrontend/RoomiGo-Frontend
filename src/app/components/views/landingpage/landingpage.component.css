@@ -7,12 +7,12 @@ app-landing-page {
   --rg-navy: #092c61;
   --rg-blue: #1264e8;
   --rg-ink: var(--ui-text-strong, #142b49);
-  --rg-muted: var(--ui-text-muted, #66768d);
+  --rg-muted: var(--ui-text-muted, #5b6b82);
   --rg-line: var(--ui-border, #dfe6ef);
   --rg-pale-blue: var(--ui-tint-accent, #eaf2ff);
   --rg-amber: #ffb454;
-  --rg-heading: 'Outfit', sans-serif;
-  --rg-body: 'Plus Jakarta Sans', sans-serif;
+  --rg-heading: 'Outfit', 'Outfit Fallback', sans-serif;
+  --rg-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
   color: var(--rg-ink);
   font-family: var(--rg-body);
   overflow: hidden;

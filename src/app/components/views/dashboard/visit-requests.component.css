@@ -31,7 +31,7 @@
 .vr__header h3 {
   margin: 0;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Outfit Fallback", sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
@@ -39,7 +39,7 @@
 
 .vr__sub {
   margin: 4px 0 0;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   font-size: 13px;
 }
 
@@ -48,7 +48,7 @@
   flex: 0 0 36px;
   height: 36px;
   place-items: center;
-  color: var(--ui-text-muted, #55739b);
+  color: var(--ui-text-muted, #5b6b82);
   background: var(--ui-surface, #fff);
   border: 1px solid var(--ui-border, #dfe6ef);
   border-radius: 10px;
@@ -73,7 +73,7 @@
   align-items: center;
   gap: 12px;
   padding: 32px 16px;
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   text-align: center;
   font-size: 13px;
 }
@@ -170,7 +170,7 @@
 
 .vr-badge[data-status="DECLINED"],
 .vr-badge[data-status="CANCELLED"] {
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   background: var(--ui-surface-sunken, #f3f5f9);
   border-color: var(--ui-border, rgba(0, 0, 0, 0.06));
 }
@@ -314,7 +314,7 @@
 }
 
 .vr__btn--ghost {
-  color: var(--ui-text-muted, #66768d);
+  color: var(--ui-text-muted, #5b6b82);
   background: transparent;
   border-color: transparent;
 }

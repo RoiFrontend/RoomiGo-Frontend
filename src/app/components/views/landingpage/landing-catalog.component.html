@@ -64,7 +64,7 @@
           </div>
           <div class="rg-room-details">
             <p class="rg-room-location">{{ room.propertyAddress || (room.propertyDistrict ? (room.propertyDistrict + ', Abancay') : (room.propertyCity || 'Abancay')) }}</p>
-            <h3>{{ room.title }}</h3>
+            <h3><a class="rg-room-link" [href]="'/inmueble/' + room.id" (click)="$event.preventDefault()">{{ room.title }}</a></h3>
             <p class="rg-room-meta">
               <span>{{ app.getRoomTypeName(room.roomType) }}</span>
               @if (room.privateBathroom) { <span>Baño privado</span> }

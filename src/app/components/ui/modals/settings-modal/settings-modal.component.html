@@ -64,6 +64,30 @@
       </div>
       }
 
+      <!-- Medición de visitas (Google Analytics), solo si está configurado -->
+      @if (analytics.available) {
+      <div class="settings-option-row">
+        <div class="settings-option-label-wrap">
+          <span class="settings-option-label">Medición de visitas</span>
+          <span class="settings-option-hint">Google Analytics, datos agregados y anónimos.</span>
+        </div>
+        <div class="settings-option-action-wrap">
+          <div class="theme-toggle-segmented" role="radiogroup" aria-label="Medición de visitas">
+            <button type="button" class="theme-seg-btn" role="radio"
+                    [class.active]="analytics.consent() === 'granted'" [attr.aria-checked]="analytics.consent() === 'granted'"
+                    (click)="chooseConsent('granted')">
+              <i class="fa-solid fa-check" aria-hidden="true"></i><span>Permitir</span>
+            </button>
+            <button type="button" class="theme-seg-btn" role="radio"
+                    [class.active]="analytics.consent() !== 'granted'" [attr.aria-checked]="analytics.consent() !== 'granted'"
+                    (click)="chooseConsent('denied')">
+              <i class="fa-solid fa-ban" aria-hidden="true"></i><span>No</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+
       <!-- Fila 3: Notificaciones -->
       <div class="settings-option-row">
         <div class="settings-option-label-wrap">

@@ -11,6 +11,7 @@ export interface ProfileUpdate {
   currentPassword?: string;
 }
 import { getApiBaseUrl } from './api-config';
+import { jwtExpiresAt } from './jwt';
 
 @Injectable({
   providedIn: 'root'
@@ -19,14 +20,21 @@ export class AuthService {
   private get baseUrl(): string {
     return `${getApiBaseUrl()}/auth`;
   }
-  private readonly TOKEN_KEY = 'roomix_access_token';
+  /**
+   * La sesión vive en la cookie HttpOnly `roomigo_session`, que el JavaScript no puede leer (ni un script inyectado).
+   * En el navegador solo se guardan los datos del usuario y cuándo vence la sesión, para pintar la interfaz.
+   */
   private readonly USER_KEY = 'roomix_user_data';
+  private readonly EXPIRES_KEY = 'roomix_session_expires';
+  /** Hasta el 30/11/2026 el token se guardaba aquí; esas sesiones se cierran una vez (no tienen cookie). */
+  private readonly LEGACY_TOKEN_KEY = 'roomix_access_token';
 
   // Angular 19+ Signal State
-  readonly currentUser = signal<User | null>(this.getStoredUser());
-  readonly token = signal<string | null>(this.getStoredToken());
+  readonly currentUser = signal<User | null>(null);
+  /** Vencimiento de la sesión (ms desde 1970), o null sin sesión. */
+  readonly sessionExpiresAt = signal<number | null>(null);
 
-  readonly isLoggedIn = computed(() => !!this.token() && !!this.currentUser());
+  readonly isLoggedIn = computed(() => !!this.currentUser() && (this.sessionExpiresAt() ?? 0) > Date.now());
   readonly isAdmin = computed(() => {
     return this.currentUser()?.role === 'ROLE_ADMIN';
   });
@@ -37,18 +45,37 @@ export class AuthService {
     return this.currentUser()?.role === 'ROLE_TENANT';
   });
 
-  constructor(private http: HttpClient) {}
-
-  register(data: { firstName: string; lastName: string; email: string; password: string; phone: string; role: UserRole }): Observable<ApiResponse<null>> {
-    return this.http.post<ApiResponse<null>>(this.baseUrl + '/register', data);
+  constructor(private http: HttpClient) {
+    if (localStorage.getItem(this.LEGACY_TOKEN_KEY)) {
+      this.clearLocalSession();
+      return;
+    }
+    this.currentUser.set(this.getStoredUser());
+    const expiresAt = Number(localStorage.getItem(this.EXPIRES_KEY));
+    this.sessionExpiresAt.set(Number.isFinite(expiresAt) && expiresAt > 0 ? expiresAt : null);
   }
 
-  verifyOtp(email: string, code: string): Observable<ApiResponse<null>> {
-    return this.http.post<ApiResponse<null>>(this.baseUrl + '/verify-otp', { email, code });
+  /** ¿La sesión ya venció (o no hay)? */
+  sessionExpired(nowMs = Date.now()): boolean {
+    const expiresAt = this.sessionExpiresAt();
+    return expiresAt === null || expiresAt <= nowMs;
   }
 
-  resendOtp(email: string): Observable<ApiResponse<null>> {
-    return this.http.post<ApiResponse<null>>(this.baseUrl + '/resend-otp', { email });
+  register(data: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    phone?: string;
+    role: UserRole;
+  }, autoLogin: boolean = false): Observable<ApiResponse<AuthResponse>> {
+    return this.http.post<ApiResponse<AuthResponse>>(`${this.baseUrl}/register`, data).pipe(
+      tap(res => {
+        if (autoLogin && res.success && res.data) {
+          this.setSession(res.data);
+        }
+      })
+    );
   }
 
   login(credentials: { email: string; password: string }): Observable<ApiResponse<AuthResponse>> {
@@ -69,27 +96,13 @@ export class AuthService {
   }
 
   /** Envía el ID token de Google; el rol solo hace falta la primera vez. */
-  googleLogin(credential: string, role: UserRole | null, profile?: {
-    firstName: string; lastName: string; phone: string;
-  }): Observable<ApiResponse<GoogleLoginResponse>> {
-    const body = { credential, ...(role ? { role } : {}), ...(profile ?? {}) };
+  googleLogin(credential: string, role: UserRole | null): Observable<ApiResponse<GoogleLoginResponse>> {
+    const body = role ? { credential, role } : { credential };
     return this.http.post<ApiResponse<GoogleLoginResponse>>(`${this.baseUrl}/google`, body).pipe(
       tap(res => {
         if (res.success && res.data?.session) {
           this.setSession(res.data.session);
         }
-      })
-    );
-  }
-
-  /** Intercambia el JWT verificado de Supabase por el JWT propio de RoomiGo. */
-  supabaseLogin(credential: string, role: UserRole | null, profile?: {
-    firstName: string; lastName: string; phone: string;
-  }): Observable<ApiResponse<GoogleLoginResponse>> {
-    const body = { credential, ...(role ? { role } : {}), ...(profile ?? {}) };
-    return this.http.post<ApiResponse<GoogleLoginResponse>>(`${this.baseUrl}/supabase`, body).pipe(
-      tap(res => {
-        if (res.success && res.data?.session) this.setSession(res.data.session);
       })
     );
   }
@@ -135,7 +148,7 @@ export class AuthService {
     );
   }
 
-  /** Cambia la contraseña; el backend devuelve un token nuevo y cierra las demás sesiones. */
+  /** Cambia la contraseña; el backend renueva la cookie de sesión y cierra las demás sesiones. */
   changePassword(currentPassword: string, newPassword: string): Observable<ApiResponse<AuthResponse>> {
     return this.http.put<ApiResponse<AuthResponse>>(`${this.accountUrl}/password`, { currentPassword, newPassword },
       { headers: this.getAuthHeaders() }).pipe(
@@ -148,36 +161,31 @@ export class AuthService {
     this.currentUser.set(user);
   }
 
-  /** Adapta una sesión externa (por ejemplo Supabase) al estado de RoomiGo. */
-  setExternalSession(user: User, accessToken: string): void {
-    this.setSession({ accessToken, tokenType: 'Bearer', user });
-  }
-
+  /** Cierra la sesión aquí y pide al backend borrar la cookie (el JavaScript no puede borrarla: es HttpOnly). */
   logout(): void {
-    localStorage.removeItem(this.TOKEN_KEY);
-    localStorage.removeItem(this.USER_KEY);
-    this.token.set(null);
-    this.currentUser.set(null);
+    this.clearLocalSession();
+    this.http.post(`${this.baseUrl}/logout`, null).subscribe({ error: () => {} });
   }
 
+  /** La sesión viaja en la cookie (ver `authInterceptor`); aquí solo queda el tipo de contenido. */
   getAuthHeaders(): HttpHeaders {
-    const t = this.token();
-    let headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    if (t) {
-      headers = headers.set('Authorization', `Bearer ${t}`);
-    }
-    return headers;
+    return new HttpHeaders({ 'Content-Type': 'application/json' });
   }
 
   private setSession(authData: AuthResponse): void {
-    localStorage.setItem(this.TOKEN_KEY, authData.accessToken);
+    const expiresAt = jwtExpiresAt(authData.accessToken);
     localStorage.setItem(this.USER_KEY, JSON.stringify(authData.user));
-    this.token.set(authData.accessToken);
+    if (expiresAt) localStorage.setItem(this.EXPIRES_KEY, String(expiresAt));
+    this.sessionExpiresAt.set(expiresAt);
     this.currentUser.set(authData.user);
   }
 
-  private getStoredToken(): string | null {
-    return localStorage.getItem(this.TOKEN_KEY);
+  private clearLocalSession(): void {
+    localStorage.removeItem(this.LEGACY_TOKEN_KEY);
+    localStorage.removeItem(this.USER_KEY);
+    localStorage.removeItem(this.EXPIRES_KEY);
+    this.sessionExpiresAt.set(null);
+    this.currentUser.set(null);
   }
 
   private getStoredUser(): User | null {
