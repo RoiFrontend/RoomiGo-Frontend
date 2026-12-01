@@ -1,144 +1,85 @@
-<!-- ==================== MODAL: DETALLES DE HABITACIÓN ==================== -->
-@if (app.showDetailModal(); as isOpen) {
-@if (app.selectedRoom(); as r) {
-<div class="modal-backdrop">
-  <div class="modal-dialog modal-detail-dialog animate-scale-up" (click)="$event.stopPropagation()">
-    <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeRoomDetails()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-
-    <div class="detail-hero">
-      <img
-        [src]="r.mainImageUrl || 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80'"
-        alt="Room Banner">
-      <div class="detail-hero-gradient"></div>
-      <div class="detail-badge-group">
-        <span class="hero-badge hero-badge-type">
-          <i class="fa-solid fa-door-open"></i> {{ app.getRoomTypeName(r.roomType) }}
-        </span>
-        <span class="hero-badge" [ngClass]="app.getRoomStatusBadgeClass(r.status)">
-          @if (r.status === 'AVAILABLE') {
-          <i class="fa-solid fa-circle-check"></i>
-          } @else if (r.status === 'OCCUPIED' || r.status === 'RENTED') {
-          <i class="fa-solid fa-user-lock"></i>
-          } @else if (r.status === 'PENDING_APPROVAL') {
-          <i class="fa-solid fa-clock"></i>
-          } @else if (r.status === 'MAINTENANCE') {
-          <i class="fa-solid fa-wrench"></i>
-          } @else {
-          <i class="fa-solid fa-circle-xmark"></i>
-          }
-          {{ app.getRoomStatusName(r.status) }}
-        </span>
-        <span class="hero-badge hero-badge-verified">
-          <i class="fa-solid fa-shield-check"></i> Verificado por Administrador
-        </span>
-      </div>
-    </div>
-
-    <div class="detail-body">
-      <div class="detail-header-row">
-        <div>
-          <h2>{{ r.title }}</h2>
-          <p class="detail-location"><i class="fa-solid fa-location-dot"></i> {{ r.propertyAddress }}, {{
-            r.propertyCity || 'Abancay' }}</p>
-        </div>
-
-        <div class="detail-price-box">
-                    <span class="price-lg">{{ app.priceText(r) }}</span>
-          @if (app.isForSale(r)) {
-          <span class="price-sub">precio de venta</span>
-          } @else {
-          <span class="price-sub">mensual (Garantía: {{ app.formatPen(r.depositPrice) }})</span>
-          }
-        </div>
-      </div>
-
-      <!-- Mercado Pago Accepted Badge -->
-      <div class="wallets-banner glass-card mp-wallets-banner">
-        <div class="wallets-banner-left">
-          <i class="fa-solid fa-handshake-angle text-electric-blue"></i>
-          <div>
-            <strong>Pagos Seguros y Verificados en Abancay</strong>
-            <p>Billeteras móviles Yape, Plin y Tarjetas con comprobante directo por WhatsApp.</p>
-          </div>
-        </div>
-        <div class="wallets-banner-badges">
-          <span class="mp-tag-badge"><i class="fa-solid fa-qrcode"></i> Yape</span>
-          <span class="mp-tag-badge"><i class="fa-solid fa-mobile-screen-button"></i> Plin</span>
-          <span class="mp-mini-pill">Tarjetas</span>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-item">
-          <i class="fa-solid fa-bath"></i>
-          <span>{{ r.privateBathroom ? 'Baño Privado en Suite' : 'Baño Compartido' }}</span>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-wifi"></i>
-          <span>{{ r.offersWifi ? 'Internet WiFi Fibra Óptica' : 'Sin WiFi' }}</span>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-paw"></i>
-          <span>{{ r.acceptsPets ? 'Pet Friendly (Admite mascotas)' : 'No se admiten mascotas' }}</span>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-ruler-combined"></i>
-          <span>{{ r.sizeSqm || 18 }} m² de área</span>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-user-group"></i>
-          <span>Capacidad: {{ r.capacity || 1 }} persona(s)</span>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-couch"></i>
-          <span>Habitación Amoblada</span>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h3>Descripción</h3>
-        <p class="description-text">{{ r.description }}</p>
-      </div>
-
-      <!-- Reviews Section -->
-      <div class="detail-section">
-        <div class="reviews-header">
-          <h3>Reseñas de Inquilinos</h3>
-          <span class="rating-badge">★ {{ r.averageRating ? r.averageRating.toFixed(1) : '5.0' }} / 5.0</span>
-        </div>
-
-        @if (app.roomReviews().length === 0) {
-        <p class="no-reviews">Aún no hay reseñas para esta habitación. ¡Sé el primero en hospedarte!</p>
-        } @else {
-        <div class="reviews-list">
-          @for (rev of app.roomReviews(); track rev.id) {
-          <div class="review-bubble">
-            <div class="review-author">
-              <i class="fa-solid fa-circle-user"></i>
-              <strong>{{ rev.authorName }}</strong>
-              <span class="review-stars">
-                @for (s of [1,2,3,4,5]; track s) {
-                <i class="fa-solid fa-star" [class.star-active]="s <= rev.rating"></i>
-                }
-              </span>
-            </div>
-            <p class="review-comment">"{{ rev.comment }}"</p>
-          </div>
-          }
-        </div>
-        }
-      </div>
-
-      <div class="detail-actions">
-        <button class="btn btn-secondary" (click)="app.closeRoomDetails()">Cerrar</button>
-        @if (!app.auth.isAdmin() && !app.auth.isOwner()) {
-        <button class="btn btn-primary" [disabled]="r.status !== 'AVAILABLE'" (click)="app.openBookingModal(r)">
-          <i class="fa-solid fa-key"></i> Reservar Habitación
+@if (app.showDetailModal()) {
+  @if (app.selectedRoom(); as r) {
+    <div class="modal-backdrop detail-modal-backdrop" role="presentation">
+      <section class="modal-dialog modal-detail-dialog animate-scale-up" role="dialog" aria-modal="true"
+        [attr.aria-labelledby]="'detail-title-' + r.id" tabindex="-1"
+        (click)="$event.stopPropagation()" (keydown)="onDialogKeydown($event, r, galleryTrack)">
+        <button class="modal-close detail-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeRoomDetails()">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
+
+        <section class="detail-gallery" aria-label="Galería de fotos del inmueble">
+          <div class="detail-gallery-track" #galleryTrack role="region" tabindex="0" aria-label="Fotos del inmueble" (scroll)="onGalleryScroll($event)">
+            @for (photo of gallery(r); track photo.url; let i = $index) {
+              <figure class="detail-gallery-slide" [attr.aria-label]="photoLabel(photo)">
+                <img [src]="photo.url" [alt]="r.title + ' · ' + photoLabel(photo)" [loading]="i === 0 ? 'eager' : 'lazy'">
+              </figure>
+            } @empty {
+              <div class="detail-gallery-empty"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Sin fotos disponibles</span></div>
+            }
+          </div>
+          @if (gallery(r).length > 1) {
+            <button type="button" class="detail-gallery-nav detail-gallery-nav--prev" aria-label="Foto anterior" (click)="step(r, -1, galleryTrack)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="detail-gallery-nav detail-gallery-nav--next" aria-label="Foto siguiente" (click)="step(r, 1, galleryTrack)"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          }
+          <div class="detail-gallery-overlay">
+            <div class="detail-badge-group"><span class="hero-badge hero-badge-type"><i class="fa-solid fa-door-open" aria-hidden="true"></i>{{ app.getRoomTypeName(r.roomType) }}</span></div>
+            @if (gallery(r).length) { <span class="detail-gallery-counter">{{ currentIndex(r) + 1 }} / {{ gallery(r).length }}<span aria-hidden="true"> · </span>{{ photoLabel(gallery(r)[currentIndex(r)]) }}</span> }
+          </div>
+        </section>
+
+        @if (gallery(r).length > 1) {
+          <nav class="detail-thumbnails" aria-label="Seleccionar foto">
+            @for (photo of gallery(r); track photo.url; let i = $index) {
+              <button type="button" class="detail-thumbnail" [class.is-active]="currentIndex(r) === i" [attr.aria-current]="currentIndex(r) === i ? 'true' : null" [attr.aria-label]="'Ver ' + photoLabel(photo)" (click)="selectPhoto(r, i, galleryTrack)">
+                <img [src]="photo.url" alt="" loading="lazy">
+              </button>
+            }
+          </nav>
         }
-      </div>
+
+        <div class="detail-body">
+          <div class="detail-header-row">
+            <div class="detail-header-info">
+              <div class="detail-meta-row">
+                <span class="detail-type-pill">{{ app.getRoomTypeName(r.roomType) }}</span>
+                <span class="detail-status-pill" [ngClass]="statusClass(r.status)"><i aria-hidden="true"></i>{{ app.getRoomStatusName(r.status) }}</span>
+                @if (r.status === 'AVAILABLE') { <span class="detail-verified"><i class="fa-solid fa-shield-check" aria-hidden="true"></i> Verificado</span> }
+              </div>
+              <h1 [id]="'detail-title-' + r.id">{{ r.title }}</h1>
+              <p class="detail-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ r.propertyAddress || 'Ubicación por confirmar' }}, {{ r.propertyCity || 'Abancay' }}</p>
+            </div>
+            <div class="detail-price-box">
+              <div><span class="price-lg">{{ app.priceText(r) }}</span>@if (!app.isForSale(r)) { <span class="price-sub">/ mes</span> }</div>
+              @if (app.isForSale(r)) { <span class="price-sub">Precio de venta</span> } @else { <span class="price-guarantee">Garantía: {{ app.formatPen(r.depositPrice) }}</span> }
+            </div>
+          </div>
+
+          <div class="wallets-banner mp-wallets-banner">
+            <div class="wallets-banner-left"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong>Pagos seguros en RoomiGo</strong><p>Coordina con comprobante por WhatsApp.</p></div></div>
+            <div class="wallets-banner-badges"><span class="mp-tag-badge"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Yape</span><span class="mp-tag-badge"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Plin</span><span class="mp-tag-badge"><i class="fa-regular fa-credit-card" aria-hidden="true"></i> Tarjetas</span></div>
+          </div>
+
+          <section class="detail-section detail-features-section" aria-labelledby="features-title"><h2 id="features-title">Características</h2><div class="features-grid">
+            <div class="feature-item"><i class="fa-solid fa-bath" aria-hidden="true"></i><span>{{ r.privateBathroom ? 'Baño privado' : 'Baño compartido' }}</span></div>
+            <div class="feature-item"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span>{{ r.offersWifi ? 'WiFi incluido' : 'Sin WiFi' }}</span></div>
+            <div class="feature-item"><i class="fa-solid fa-paw" aria-hidden="true"></i><span>{{ r.acceptsPets ? 'Acepta mascotas' : 'No acepta mascotas' }}</span></div>
+            <div class="feature-item"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i><span>{{ r.sizeSqm || 18 }} m² de área</span></div>
+            <div class="feature-item"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Capacidad: {{ r.capacity || 1 }}</span></div>
+            <div class="feature-item"><i class="fa-solid fa-couch" aria-hidden="true"></i><span>Habitación amoblada</span></div>
+          </div></section>
+
+          <section class="detail-section"><h2>Descripción</h2><p class="description-text">{{ r.description || 'El propietario aún no ha agregado una descripción.' }}</p></section>
+          <section class="detail-section detail-reviews-section"><div class="reviews-header"><h2>Reseñas de inquilinos</h2></div>
+            @if (app.roomReviews().length === 0) { <p class="no-reviews"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Nuevo · Sin reseñas aún</p> }
+            @else { <div class="reviews-list">@for (rev of app.roomReviews(); track rev.id) { <article class="review-bubble"><div class="review-author"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><strong>{{ rev.authorName }}</strong><span class="review-stars">@for (s of [1,2,3,4,5]; track s) { <i class="fa-solid fa-star" [class.star-active]="s <= rev.rating" aria-hidden="true"></i> }</span></div><p class="review-comment">“{{ rev.comment }}”</p></article> }</div> }
+          </section>
+
+          <footer class="detail-actions"><button class="btn btn-secondary" type="button" (click)="app.closeRoomDetails()">Cerrar</button>
+            @if (!app.auth.isAdmin() && !app.auth.isOwner()) { <button class="btn btn-primary" type="button" [disabled]="r.status !== 'AVAILABLE'" (click)="app.openBookingModal(r)"><i class="fa-solid fa-key" aria-hidden="true"></i> Reservar habitación</button> }
+          </footer>
+        </div>
+      </section>
     </div>
-  </div>
-</div>
-}
+  }
 }
