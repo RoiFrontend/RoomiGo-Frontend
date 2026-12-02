@@ -12129,3 +12129,23 @@
     font-size: 12px;
   }
 }
+
+/* Administrative reporting and wallet controls share the neutral panel palette. */
+.admin-reports-block .report-stat-value { color: var(--ui-text-strong, #0f172a); font-variant-numeric: tabular-nums; }
+.admin-reports-block .wallet-breakdown-list .fill-purple { background: var(--ui-accent-text, #0052ff); }
+.admin-reports-block .wallet-breakdown-list .fill-cyan { background: var(--ui-text-muted, #64748b); }
+.admin-reports-block :is(.btn-pdf-export, .btn-excel-export) { color: var(--ui-text-muted, #475569) !important; border-color: var(--ui-border, #cbd5e1) !important; }
+.admin-reports-block :is(.btn-pdf-export, .btn-excel-export) i { color: currentColor; }
+.admin-wallets-manager :is(.section-heading-row h3 i, h4 i, .wallet-card-icon) { color: var(--ui-text-muted, #64748b); }
+.wallets-admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-bottom: 24px; }
+.wallet-admin-card { min-width: 0; background: var(--ui-surface, #fff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 12px; padding: 20px; }
+.wallet-brand-badge { background: var(--ui-surface-muted, #f1f5f9); color: var(--ui-text-strong, #0f172a); font-size: .75rem; font-weight: 700; padding: 4px 12px; border-radius: 6px; }
+.wallet-card-icon { font-size: 1.4rem; }
+.wallet-card-content { display: flex; gap: 16px; align-items: center; }
+.wallet-card-content > div:last-child { min-width: 0; }
+.wallet-qr-preview { width: 140px; height: 140px; background: var(--ui-surface-muted, #f1f5f9); border: 1px dashed var(--ui-border, #cbd5e1); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+.wallet-upload { cursor: pointer; text-align: center; justify-content: center; }
+@media (max-width: 480px) {
+  .wallet-card-content { flex-wrap: wrap; }
+  .wallet-card-content > div:last-child { flex-basis: 100% !important; }
+}

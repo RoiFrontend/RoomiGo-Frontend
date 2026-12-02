@@ -211,7 +211,7 @@ export class App implements OnInit {
     localStorage.getItem('roomix_wallet_phone') || '983 456 789'
   );
   readonly walletBeneficiary = signal<string>(
-    localStorage.getItem('roomix_wallet_beneficiary') || 'Roomix Abancay Oficial'
+    localStorage.getItem('roomix_wallet_beneficiary') || 'RoomiGo Oficial'
   );
 
   // Pagos con Mercado Pago Checkout Pro: comprobante al volver de la pasarela
@@ -338,7 +338,7 @@ export class App implements OnInit {
       return;
     }
     const num = raw.startsWith('51') ? raw : '51' + raw;
-    const msg = encodeURIComponent(`Hola, te contacto desde Roomix Abancay respecto a mi reserva confirmada de la habitación: ${roomTitle || 'en Abancay'}.`);
+    const msg = encodeURIComponent(`Hola, te contacto desde RoomiGo respecto a mi reserva confirmada de la habitación: ${roomTitle || 'en Abancay'}.`);
     window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
   }
 
@@ -349,7 +349,7 @@ export class App implements OnInit {
       return;
     }
     const num = raw.startsWith('51') ? raw : '51' + raw;
-    const msg = encodeURIComponent(`Hola ${tenantName || ''}, te escribo desde Roomix Abancay respecto a tu solicitud de alquiler para ${roomTitle || 'la habitación'}.`);
+    const msg = encodeURIComponent(`Hola ${tenantName || ''}, te escribo desde RoomiGo respecto a tu solicitud de alquiler para ${roomTitle || 'la habitación'}.`);
     window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
   }
 
@@ -2053,7 +2053,7 @@ export class App implements OnInit {
       </head>
       <body>
         <table>
-          <tr><td colspan="8" class="title">ROOMIX ABANCAY - AUDITORÍA DETALLADA DEL INVENTARIO GENERAL</td></tr>
+          <tr><td colspan="8" class="title">ROOMIGO - AUDITORÍA DETALLADA DEL INVENTARIO GENERAL</td></tr>
           <tr><td colspan="8" class="subtitle">Provincia de Abancay, Región Apurímac • Fecha de emisión: ${dateStr} ${timeStr} • Total registros: ${rooms.length} cuartos</td></tr>
           <tr><td colspan="8"></td></tr>
           <thead>
@@ -2165,7 +2165,7 @@ export class App implements OnInit {
       <html lang="es">
       <head>
         <meta charset="utf-8">
-        <title>Auditoría del Inventario General - Roomix Abancay</title>
+        <title>Auditoría del Inventario General - RoomiGo</title>
         <style>
           @page {
             size: A4 landscape;
@@ -2296,7 +2296,7 @@ export class App implements OnInit {
       <body>
         <div class="header-bar">
           <div>
-            <div class="brand-title">ROOMIX ABANCAY • APURÍMAC</div>
+            <div class="brand-title">ROOMIGO • APURÍMAC</div>
             <div class="brand-subtitle">Auditoría Detallada del Inventario General de Cuartos y Alojamiento</div>
           </div>
           <div class="meta-info">
@@ -2333,7 +2333,7 @@ export class App implements OnInit {
         </table>
 
         <div class="footer-sign">
-          <div>Documento emitido electrónicamente desde la plataforma oficial Roomix Abancay. Válido para control y auditoría general.</div>
+          <div>Documento emitido electrónicamente desde la plataforma oficial RoomiGo. Válido para control y auditoría general.</div>
           <div>Página 1 de 1</div>
         </div>
 

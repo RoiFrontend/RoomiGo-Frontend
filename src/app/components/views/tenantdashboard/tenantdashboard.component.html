@@ -7,6 +7,7 @@
         } @else if (app.tenantFilter() === 'FAVORITES') {
         <app-favorites [embedded]="true"></app-favorites>
         } @else {
+        @if (app.tenantFilter() === 'ALL') {
         <div class="dashboard-header rg-dashboard-overview__header">
           <div>
             <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
@@ -28,6 +29,7 @@
             </button>
           </div>
         </div>
+        }
         @if (app.tenantFilter() === 'ALL') {
         <div class="rg-dashboard-metrics">
           <article class="rg-dashboard-metric">

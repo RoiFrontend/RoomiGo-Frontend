@@ -195,3 +195,11 @@ app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) :is
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { transition: none; transform: none; }
   app-root :is(app-owner-dashboard, app-admin-dashboard) :is(.owner-metric-card, .admin-metric-card) { transition: none; transform: none; }
 }
+
+/* Keep decorative dashboard icons neutral; status labels retain their meaning. */
+app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i,
+app-root app-owner-dashboard .owner-metric-card:nth-child(n) .metric-icon,
+app-root app-admin-dashboard .admin-metric-card:nth-child(n) .metric-icon {
+  color: var(--ui-text-muted, #64748b);
+  background: var(--ui-surface-muted, #f1f5f9);
+}

@@ -1,1 +1,157 @@
-@if (app.adminTab() === 'reports') {    <div class="admin-reports-block glass-card animate-fade-in">      <div class="reports-header-box">        <div class="reports-header-content">          <div class="reports-header-icon">            <i class="fa-solid fa-chart-line"></i>          </div>          <div class="reports-header-text">            <span class="reports-tag-pill">              <i class="fa-solid fa-shield-halved"></i> GESTIÓN Y AUDITORÍA OFICIAL • ABANCAY            </span>            <h3 class="reports-title">Reportes Ejecutivos - Roomix Abancay</h3>            <p class="reports-desc">              Métricas financieras, recaudación de tarifas por billeteras digitales e inventario territorial en              Apurímac.            </p>          </div>        </div>        <div class="reports-action-group">          <button class="btn btn-sm btn-pdf-export" (click)="app.exportInventoryToPdf()"            title="Imprimir solo la Auditoría Detallada en PDF">            <i class="fa-solid fa-file-pdf"></i> Imprimir en PDF          </button>          <button class="btn btn-sm btn-excel-export" (click)="app.exportInventoryToExcel()"            title="Descargar la Auditoría Detallada en formato Excel">            <i class="fa-solid fa-file-excel"></i> Exportar a Excel          </button>        </div>      </div>      <div class="reports-kpi-grid">        <div class="report-stat-card">          <span class="report-stat-label"><i class="fa-solid fa-hand-holding-dollar text-emerald"></i> Recaudación            Tarifas</span>          <span class="report-stat-value text-emerald">S/ {{ app.adminReportStats.feesCollected | number:'1.2-2' }}</span>          <span class="report-stat-sub">Tarifas pagadas por Mercado Pago (S/ {{ app.publicationFee | number:'1.2-2' }} c/u)</span>        </div>        <div class="report-stat-card">          <span class="report-stat-label"><i class="fa-solid fa-building-circle-check text-cyan"></i>            Disponibilidad</span>          <span class="report-stat-value text-cyan">{{ app.adminReportStats.available }} / {{ app.adminReportStats.total            }}</span>          <span class="report-stat-sub">Cuartos listos para habitar</span>        </div>        <div class="report-stat-card">          <span class="report-stat-label"><i class="fa-solid fa-coins text-amber"></i> Renta Mensual Promedio</span>          <span class="report-stat-value text-amber">S/. {{ app.adminReportStats.avgPrice }}</span>          <span class="report-stat-sub">Promedio en la Provincia de Abancay</span>        </div>        <div class="report-stat-card">          <span class="report-stat-label"><i class="fa-solid fa-key text-purple"></i> Cuartos Ocupados</span>          <span class="report-stat-value text-purple">{{ app.adminReportStats.occupied }}</span>          <span class="report-stat-sub">Con contratos y reservas activas</span>        </div>      </div>      <div class="reports-analytics-grid">        <div class="report-box glass-panel">          <h4><i class="fa-solid fa-wallet text-purple"></i> Tarifas de publicación por estado</h4>          <p class="report-box-desc">Publicaciones con la tarifa pagada y pendientes de pago.</p>          <div class="wallet-breakdown-list">            <div class="wallet-stat-item">              <div class="wallet-stat-header">                <span><i class="fa-solid fa-circle-check text-purple"></i> Pagadas</span>                <strong>{{ app.adminReportStats.feePaidCount }} anuncios (S/ {{ app.adminReportStats.feesCollected | number:'1.2-2' }})</strong>              </div>              <div class="progress-bar-bg">                <div class="progress-bar-fill fill-purple"                  [style.width.%]="app.adminReportStats.total > 0 ? (app.adminReportStats.feePaidCount / app.adminReportStats.total * 100) : 50">                </div>              </div>            </div>            <div class="wallet-stat-item">              <div class="wallet-stat-header">                <span><i class="fa-solid fa-clock text-cyan"></i> Pendientes de pago</span>                <strong>{{ app.adminReportStats.feePendingCount }} anuncios</strong>              </div>              <div class="progress-bar-bg">                <div class="progress-bar-fill fill-cyan"                  [style.width.%]="app.adminReportStats.total > 0 ? (app.adminReportStats.feePendingCount / app.adminReportStats.total * 100) : 50">                </div>              </div>            </div>          </div>        </div>        <div class="report-box glass-panel">          <h4><i class="fa-solid fa-map-location-dot text-primary"></i> Distribución Territorial en Abancay</h4>          <p class="report-box-desc">Distribución de cuartos en las principales zonas estudiantiles y urbanas.</p>          <div class="zones-breakdown-list">            <div class="zone-stat-row">              <span class="zone-name"><i class="fa-solid fa-tree text-emerald"></i> Tamburco (Cerca a UNAMBA)</span>              <span class="zone-count-badge">{{ app.adminReportStats.tamburco }} cuartos</span>            </div>            <div class="zone-stat-row">              <span class="zone-name"><i class="fa-solid fa-landmark text-primary"></i> Abancay Centro (Plaza de                Armas / Jr. Lima)</span>              <span class="zone-count-badge">{{ app.adminReportStats.centro }} cuartos</span>            </div>            <div class="zone-stat-row">              <span class="zone-name"><i class="fa-solid fa-book-open text-amber"></i> Las Américas (Cerca a                UTEA)</span>              <span class="zone-count-badge">{{ app.adminReportStats.utea }} cuartos</span>            </div>            <div class="zone-stat-row">              <span class="zone-name"><i class="fa-solid fa-graduation-cap text-cyan"></i> Campus UNAMBA y                Alrededores</span>              <span class="zone-count-badge">{{ app.adminReportStats.unamba }} cuartos</span>            </div>          </div>        </div>      </div>      <div class="report-table-section">        <div class="table-section-header">          <div class="table-section-title-wrap">            <div class="table-title-icon"><i class="fa-solid fa-clipboard-list text-primary"></i></div>            <div>              <h4>Auditoría Detallada del Inventario General</h4>              <p class="table-subtitle">Listado oficial de cuartos, verificación de pagos por billeteras digitales y                disponibilidad</p>            </div>          </div>          <div class="table-export-actions">            <button class="btn btn-sm btn-pdf-export" (click)="app.exportInventoryToPdf()">              <i class="fa-solid fa-file-pdf"></i> Imprimir en PDF            </button>            <button class="btn btn-sm btn-excel-export" (click)="app.exportInventoryToExcel()">              <i class="fa-solid fa-file-excel"></i> Exportar a Excel            </button>          </div>        </div>        <div class="table-responsive">          <table class="custom-table report-audit-table">            <thead>              <tr>                <th>ID</th>                <th>Habitación</th>                <th>Propietario</th>                <th>Dirección</th>                <th>Precio / mes</th>                <th>Tarifa</th>                <th>Código Op.</th>                <th>Estado</th>              </tr>            </thead>            <tbody>              @for (r of app.adminAllRooms(); track r.id) {              <tr>                <td>#{{ r.id }}</td>                <td><strong>{{ r.title }}</strong></td>                <td>{{ r.ownerName || 'Propietario' }}</td>                <td>{{ r.propertyAddress || 'Abancay' }}</td>                <td><strong>{{ app.priceText(r) }}{{ app.priceSuffix(r) }}</strong></td>                <td>                  <span class="badge" [class.badge-available]="r.publicationFeePaid" [class.badge-pending]="!r.publicationFeePaid">{{ r.publicationFeePaid ? 'Pagada' : 'Pendiente' }}                  </span>                </td>                <td><code>{{ r.paymentReference || 'N/A' }}</code></td>                <td>                  <span class="badge" [class.badge-available]="r.status === 'AVAILABLE'"                    [class.badge-rented]="r.status !== 'AVAILABLE'">                    {{ app.getRoomStatusName(r.status) }}                  </span>                </td>              </tr>              }            </tbody>          </table>        </div>      </div>    </div>    }
+@if (app.adminTab() === 'reports') {
+    <div class="admin-reports-block glass-card animate-fade-in">
+      <div class="reports-header-box">
+        <div class="reports-header-content">
+          <div class="reports-header-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="reports-header-text">
+            <span class="reports-tag-pill">
+              <i class="fa-solid fa-shield-halved"></i> GESTIÓN Y AUDITORÍA OFICIAL • ABANCAY
+            </span>
+            <h3 class="reports-title">Reportes ejecutivos - RoomiGo</h3>
+            <p class="reports-desc">
+              Métricas financieras, recaudación de tarifas por billeteras digitales e inventario territorial en
+              Apurímac.
+            </p>
+          </div>
+        </div>
+        <div class="reports-action-group">
+          <button class="btn btn-sm btn-pdf-export" (click)="app.exportInventoryToPdf()"
+            title="Imprimir solo la Auditoría Detallada en PDF">
+            <i class="fa-solid fa-file-pdf"></i> Imprimir en PDF
+          </button>
+          <button class="btn btn-sm btn-excel-export" (click)="app.exportInventoryToExcel()"
+            title="Descargar la Auditoría Detallada en formato Excel">
+            <i class="fa-solid fa-file-excel"></i> Exportar a Excel
+          </button>
+        </div>
+      </div>
+      <div class="reports-kpi-grid">
+        <div class="report-stat-card">
+          <span class="report-stat-label"><i class="fa-solid fa-hand-holding-dollar text-emerald"></i> Recaudación
+            Tarifas</span>
+          <span class="report-stat-value">S/ {{ app.adminReportStats.feesCollected | number:'1.2-2' }}</span>
+        </div>
+        <div class="report-stat-card">
+          <span class="report-stat-label"><i class="fa-solid fa-building-circle-check text-cyan"></i>
+            Disponibilidad</span>
+          <span class="report-stat-value">{{ app.adminReportStats.available }} / {{ app.adminReportStats.total
+            }}</span>
+        </div>
+        <div class="report-stat-card">
+          <span class="report-stat-label"><i class="fa-solid fa-coins text-amber"></i> Renta Mensual Promedio</span>
+          <span class="report-stat-value">S/. {{ app.adminReportStats.avgPrice }}</span>
+        </div>
+        <div class="report-stat-card">
+          <span class="report-stat-label"><i class="fa-solid fa-key text-purple"></i> Cuartos Ocupados</span>
+          <span class="report-stat-value">{{ app.adminReportStats.occupied }}</span>
+        </div>
+      </div>
+      <div class="reports-analytics-grid">
+        <div class="report-box glass-panel">
+          <h4><i class="fa-solid fa-wallet text-purple"></i> Tarifas de publicación por estado</h4>
+          <p class="report-box-desc">Publicaciones con la tarifa pagada y pendientes de pago.</p>
+          <div class="wallet-breakdown-list">
+            <div class="wallet-stat-item">
+              <div class="wallet-stat-header">
+                <span><i class="fa-solid fa-circle-check text-purple"></i> Pagadas</span>
+                <strong>{{ app.adminReportStats.feePaidCount }} anuncios (S/ {{ app.adminReportStats.feesCollected | number:'1.2-2' }})</strong>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill fill-purple"
+                  [style.width.%]="app.adminReportStats.total > 0 ? (app.adminReportStats.feePaidCount / app.adminReportStats.total * 100) : 50">
+                </div>
+              </div>
+            </div>
+            <div class="wallet-stat-item">
+              <div class="wallet-stat-header">
+                <span><i class="fa-solid fa-clock text-cyan"></i> Pendientes de pago</span>
+                <strong>{{ app.adminReportStats.feePendingCount }} anuncios</strong>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill fill-cyan"
+                  [style.width.%]="app.adminReportStats.total > 0 ? (app.adminReportStats.feePendingCount / app.adminReportStats.total * 100) : 50">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="report-box glass-panel">
+          <h4><i class="fa-solid fa-map-location-dot text-primary"></i> Distribución Territorial en Abancay</h4>
+          <p class="report-box-desc">Distribución de cuartos en las principales zonas estudiantiles y urbanas.</p>
+          <div class="zones-breakdown-list">
+            <div class="zone-stat-row">
+              <span class="zone-name"><i class="fa-solid fa-tree text-emerald"></i> Tamburco (Cerca a UNAMBA)</span>
+              <span class="zone-count-badge">{{ app.adminReportStats.tamburco }} cuartos</span>
+            </div>
+            <div class="zone-stat-row">
+              <span class="zone-name"><i class="fa-solid fa-landmark text-primary"></i> Abancay Centro (Plaza de
+                Armas / Jr. Lima)</span>
+              <span class="zone-count-badge">{{ app.adminReportStats.centro }} cuartos</span>
+            </div>
+            <div class="zone-stat-row">
+              <span class="zone-name"><i class="fa-solid fa-book-open text-amber"></i> Las Américas (Cerca a
+                UTEA)</span>
+              <span class="zone-count-badge">{{ app.adminReportStats.utea }} cuartos</span>
+            </div>
+            <div class="zone-stat-row">
+              <span class="zone-name"><i class="fa-solid fa-graduation-cap text-cyan"></i> Campus UNAMBA y
+                Alrededores</span>
+              <span class="zone-count-badge">{{ app.adminReportStats.unamba }} cuartos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="report-table-section">
+        <div class="table-section-header">
+          <div class="table-section-title-wrap">
+            <div class="table-title-icon"><i class="fa-solid fa-clipboard-list text-primary"></i></div>
+            <div>
+              <h4>Auditoría Detallada del Inventario General</h4>
+              <p class="table-subtitle">Listado oficial de cuartos, verificación de pagos por billeteras digitales y
+                disponibilidad</p>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="custom-table report-audit-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Habitación</th>
+                <th>Propietario</th>
+                <th>Dirección</th>
+                <th>Precio / mes</th>
+                <th>Tarifa</th>
+                <th>Código Op.</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of app.adminAllRooms(); track r.id) {
+              <tr>
+                <td>#{{ r.id }}</td>
+                <td><strong>{{ r.title }}</strong></td>
+                <td>{{ r.ownerName || 'Propietario' }}</td>
+                <td>{{ r.propertyAddress || 'Abancay' }}</td>
+                <td><strong>{{ app.priceText(r) }}{{ app.priceSuffix(r) }}</strong></td>
+                <td>
+                  <span class="badge" [class.badge-available]="r.publicationFeePaid" [class.badge-pending]="!r.publicationFeePaid">{{ r.publicationFeePaid ? 'Pagada' : 'Pendiente' }}
+                  </span>
+                </td>
+                <td><code>{{ r.paymentReference || 'N/A' }}</code></td>
+                <td>
+                  <span class="badge" [class.badge-available]="r.status === 'AVAILABLE'"
+                    [class.badge-rented]="r.status !== 'AVAILABLE'">
+                    {{ app.getRoomStatusName(r.status) }}
+                  </span>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    }
