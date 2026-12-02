@@ -57,8 +57,8 @@
   .rg-carousel-arrow {
     opacity: 0.9;
     pointer-events: auto;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
 
   .rg-carousel-arrow--prev {
@@ -78,7 +78,7 @@
 
   .rg-hero-badge {
     padding: 4px 8px;
-    font-size: 10px;
+    font-size: 12px;
     gap: 4px;
   }
 
@@ -91,18 +91,14 @@
   }
 
   .rg-carousel-dots {
-    bottom: 68px;
-    padding: 4px 8px;
-    gap: 5px;
+    bottom: 116px;
+    padding: 0 4px;
+    gap: 0;
   }
 
   .rg-dot-item {
-    width: 6px;
-    height: 6px;
-  }
-
-  .rg-dot-item.is-active {
-    width: 18px;
+    width: 24px;
+    height: 24px;
   }
 
   .rg-carousel-caption {
@@ -115,10 +111,7 @@
   }
 
   .rg-caption-icon {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-    border-radius: 8px;
+    display: none;
   }
 
   .rg-caption-icon img {
@@ -139,9 +132,7 @@
     font-size: 11px;
   }
 
-  .rg-caption-cta span {
-    display: none;
-  }
+  .rg-caption-cta { min-height: 44px; white-space: nowrap; }
 
   .rg-search-panel {
     grid-template-columns: minmax(0, 1fr);
