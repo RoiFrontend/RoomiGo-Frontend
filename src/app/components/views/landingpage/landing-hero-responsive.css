@@ -92,9 +92,7 @@
   }
 
   .rg-carousel-dots {
-    bottom: 116px;
-    padding: 0 4px;
-    gap: 0;
+    display: none;
   }
 
   .rg-dot-item {
@@ -122,14 +120,20 @@
 
   .rg-caption-title {
     font-size: 12px;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
   }
 
   .rg-caption-details {
     font-size: 10.5px;
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow: visible;
   }
 
   .rg-caption-cta {
-    padding: 7px 10px;
+    padding: 8px 12px;
     font-size: 11px;
   }
 
