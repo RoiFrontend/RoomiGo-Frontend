@@ -4,15 +4,18 @@ import { ADMIN_SECTIONS, OWNER_SECTIONS, PANELS, TENANT_SECTIONS } from '../../.
 import { DEFAULT_SECTIONS } from '../../../core/view-url';
 import { App } from '../../../app';
 import { NotificationBellComponent } from '../notification-bell/notification-bell.component';
+import { SEASONAL_THEME } from '../../../seasonal-theme';
+import { ChristmasFlightComponent } from './christmas-flight.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, NotificationBellComponent],
+  imports: [CommonModule, NotificationBellComponent, ChristmasFlightComponent],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css', './navbar-styles-1.css']
 })
 export class NavbarComponent {
+  readonly christmas = SEASONAL_THEME.christmas;
   private readonly profileMenu = viewChild<ElementRef<HTMLElement>>('profileMenu');
   private readonly profileTrigger = viewChild<ElementRef<HTMLButtonElement>>('profileTrigger');
   readonly currentPanel = computed(() => Object.values(PANELS).find(panel => panel.tab === this.app.activeTab()));

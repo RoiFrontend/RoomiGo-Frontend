@@ -12,20 +12,6 @@ interface Flake { x: number; y: number; size: number; speed: number; phase: numb
         <path d="M0 3 Q250 36 500 9 T1000 3" fill="none" stroke="rgba(253,230,138,.35)" stroke-width="1"/>
         <g fill="#fde68a"><circle cx="90" cy="12" r="2"/><circle cx="230" cy="19" r="2"/><circle cx="370" cy="17" r="2"/><circle cx="500" cy="9" r="2"/><circle cx="630" cy="4" r="2"/><circle cx="770" cy="6" r="2"/><circle cx="910" cy="6" r="2"/></g>
       </svg>
-      <div class="christmas-flight" aria-hidden="true"><div class="christmas-flight__bob">
-        <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <g fill="#fde68a" opacity=".55"><circle cx="7" cy="55" r="2"/><circle cx="20" cy="46" r="1.5"/><circle cx="32" cy="58" r="2"/><circle cx="39" cy="41" r="1"/></g>
-          <path d="M44 53Q70 67 105 53M52 59Q76 73 102 60" fill="none" stroke="#f5c861" stroke-width="3" stroke-linecap="round"/>
-          <path d="M45 39h50l-8 18H60Q49 55 45 39Z" fill="#c6283c" stroke="#fde68a" stroke-width="2"/>
-          <circle cx="72" cy="26" r="7" fill="#fff0d9"/><path d="M61 39q1-13 11-13t13 13" fill="#c6283c"/><path d="M65 22q4-10 11-5l3 6" fill="#c6283c" stroke="#fff" stroke-width="2"/><circle cx="80" cy="22" r="2" fill="#fff"/>
-          <path d="M97 42 162 32 217 30" fill="none" stroke="#f5c861" stroke-width="1.5"/>
-          <g fill="#bb8b5a" stroke="#f8d8a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="translate(125 18)"><ellipse cx="22" cy="22" rx="20" ry="10"/><path d="M35 21 44 7l8 2 1 10-10 5z"/><path d="M8 29 1 38m18-9-5 11m14-11 8 9m-4-17-7-6" fill="none"/><path d="M46 8 43 0m3 5 6-5m-6 5-6-3" fill="none"/></g>
-            <g transform="translate(208 9)"><ellipse cx="22" cy="22" rx="20" ry="10"/><path d="M35 21 44 7l8 2 1 10-10 5z"/><path d="M8 29 1 38m18-9-5 11m14-11 8 9m-4-17-7-6" fill="none"/><path d="M46 8 43 0m3 5 6-5m-6 5-6-3" fill="none"/></g>
-          </g>
-          <circle cx="261" cy="27" r="2" fill="#f87171"/>
-        </svg>
-      </div></div>
     </div>
     <button type="button" class="christmas-motion-toggle" (click)="toggle()" [attr.aria-label]="paused() ? 'Activar animaciones navideñas' : 'Pausar animaciones navideñas'">{{ paused() ? 'Activar animaciones' : 'Pausar animaciones' }}</button>
   `

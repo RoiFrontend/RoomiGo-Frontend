@@ -1,4 +1,5 @@
 <header class="navbar" [class.navbar--panel]="currentPanel()">
+  <app-christmas-flight *ngIf="christmas"></app-christmas-flight>
   <div class="nav-container">
     <a class="nav-brand" href="/" (click)="goHome($event)" aria-label="RoomiGo, inicio">
       <span class="rg-brand-mark"><img src="/figma/landing/house.svg" alt=""></span>
