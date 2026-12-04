@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { App } from '../../../app';
 import { Room } from '../../../core/models';
 import { SEASONAL_THEME } from '../../../seasonal-theme';
+import { ChristmasEffectsComponent } from './christmas-effects.component';
 
 @Component({
   selector: 'app-landing-hero',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ChristmasEffectsComponent],
   templateUrl: './landing-hero.component.html',
   styleUrls: ['./landing-hero.component.css', './landing-hero-styles-1.css', './landing-hero-styles-2.css', './landing-hero-responsive.css']
 })
