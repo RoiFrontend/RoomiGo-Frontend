@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { App } from '../../../app';
 import { Room } from '../../../core/models';
+import { SEASONAL_THEME } from '../../../seasonal-theme';
 
 @Component({
   selector: 'app-landing-hero',
@@ -12,6 +13,7 @@ import { Room } from '../../../core/models';
   styleUrls: ['./landing-hero.component.css', './landing-hero-styles-1.css', './landing-hero-styles-2.css', './landing-hero-responsive.css']
 })
 export class LandingHeroComponent implements OnInit, OnDestroy {
+  readonly christmas = SEASONAL_THEME.christmas;
   // Índice actual de diapositiva en el Hero Showcase
   readonly currentIndex = signal<number>(0);
   

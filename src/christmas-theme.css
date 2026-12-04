@@ -1,0 +1,61 @@
+/* Todos los adornos se activan únicamente con .theme-christmas. */
+body.theme-christmas .rg-hero-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+body.theme-christmas .rg-hero-grid::before,
+body.theme-christmas .rg-hero-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .4;
+  background-image: radial-gradient(circle, #fff 1px, transparent 2px);
+  background-size: 112px 104px;
+  background-position: 20px 14px;
+}
+
+body.theme-christmas .rg-hero-grid::after {
+  background-size: 156px 144px;
+  background-position: 72px 48px;
+  opacity: .25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.theme-christmas .rg-hero-grid::before,
+  body.theme-christmas .rg-hero-grid::after {
+    animation: christmas-drift 5s cubic-bezier(.32, .72, 0, 1) both;
+  }
+}
+
+@keyframes christmas-drift {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  body.theme-christmas .rg-hero-grid::after { display: none; }
+}
+
+body.theme-christmas .rg-hero .rg-eyebrow--warm { color: #fde68a; }
+body.theme-christmas .rg-hero-image {
+  box-shadow: 0 0 32px rgba(245, 158, 11, .16), 0 24px 50px -12px rgba(9, 44, 97, .4);
+}
+
+body.theme-christmas .nav-brand { position: relative; }
+body.theme-christmas .nav-brand::after {
+  content: '✦';
+  position: absolute;
+  top: -7px;
+  left: 27px;
+  color: #b77906;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+body.theme-christmas .dashboard-sidebar .panel-link[aria-current='page'] {
+  box-shadow: inset 2px 0 0 rgba(253, 230, 138, .8);
+}
