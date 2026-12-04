@@ -18,6 +18,7 @@
 }
 
 @media (max-width: 760px) {
+  .rg-carousel-timer-bar { display: none; }
   .rg-hero-shell {
     padding-top: 32px;
     padding-bottom: 32px;
