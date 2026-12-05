@@ -1,0 +1,11 @@
+# RoomiGo Abancay
+User-agent: *
+Allow: /
+Disallow: /inquilino
+Disallow: /propietario
+Disallow: /admin
+Disallow: /cuenta
+Disallow: /favoritos
+Disallow: /ingresar
+
+Sitemap: https://roomigo-frontend.vercel.app/sitemap.xml
