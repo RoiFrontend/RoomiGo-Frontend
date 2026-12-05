@@ -88,10 +88,12 @@ interface AuthFieldErrors {
 }
 
 import { ViewEncapsulation } from '@angular/core';
+import { AnalyticsConsentComponent } from './analytics-consent.component';
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    AnalyticsConsentComponent,
     CommonModule,
     FormsModule,
     ToastComponent,
