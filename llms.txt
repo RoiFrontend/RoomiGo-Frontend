@@ -1,0 +1,15 @@
+# RoomiGo Abancay
+
+RoomiGo es una plataforma local para encontrar habitaciones, minidepartamentos y viviendas en Abancay, Perú. Permite comparar precios, zonas y características, y contactar directamente con propietarios.
+
+## Enlaces principales
+
+- [Inicio](https://roomigo-frontend.vercel.app/): búsqueda y catálogo destacado.
+- [Buscar inmuebles](https://roomigo-frontend.vercel.app/buscar): listado público de inmuebles disponibles.
+- [Zonas de Abancay](https://roomigo-frontend.vercel.app/#zonas-section): información de Abancay centro, Tamburco y Patibamba.
+- [Sitemap](https://roomigo-frontend.vercel.app/sitemap.xml): URLs públicas indexables.
+
+## Alcance
+
+La información pública puede cambiar según la disponibilidad de los inmuebles. No incluyas ni solicites datos de cuentas privadas, paneles administrativos, favoritos o información personal.
+
