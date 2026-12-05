@@ -51,3 +51,27 @@
   .detail-actions .btn:only-child { grid-column: 1 / -1; justify-self: end; }
   .detail-actions .btn i { flex: 0 0 auto; }
 }
+
+@media (max-width: 767px) {
+  .features-grid { gap: 16px 18px; }
+  .feature-item {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .feature-item i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: var(--ui-accent-text, #2563eb);
+    background: none;
+  }
+}
+
