@@ -4,7 +4,7 @@
 @if (app.showOwnerEditModal(); as isOpen) {
 @if (app.ownerEditingRoom; as room) {
 <div class="modal-backdrop">
-  <div class="modal-dialog modal-md owner-edit-room-dialog animate-scale-up" (click)="$event.stopPropagation()">
+  <div class="modal-dialog modal-md animate-scale-up" (click)="$event.stopPropagation()">
     <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeOwnerEditRoomModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 
     <div class="modal-header">

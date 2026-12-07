@@ -1,26 +1,14 @@
 <!-- ==================== TOAST NOTIFICATION ==================== -->
-<div class="toast-region" role="region" aria-label="Avisos del sistema">
+<div role="region" aria-label="Avisos del sistema" aria-live="polite">
   @if (app.toast(); as t) {
-  <div class="toast-banner" [class]="'toast-banner toast-' + t.type"
-       [attr.role]="t.type === 'error' ? 'alert' : 'status'"
-       [attr.aria-live]="t.type === 'error' ? 'assertive' : 'polite'">
+  <div class="toast-banner" [class]="'toast-banner toast-' + t.type">
     <div class="toast-icon" aria-hidden="true">
       @if (t.type === 'success') { <i class="fa-solid fa-check"></i> }
       @else if (t.type === 'error') { <i class="fa-solid fa-exclamation"></i> }
       @else { <i class="fa-solid fa-info"></i> }
     </div>
-    <div class="toast-copy">
-      <span class="toast-label">
-        @if (t.type === 'success') { Listo }
-        @else if (t.type === 'error') { No se pudo completar }
-        @else { Aviso }
-      </span>
-      <p class="toast-text">{{ t.message }}</p>
-    </div>
-    <button class="toast-close" type="button" aria-label="Cerrar aviso" title="Cerrar aviso"
-            (click)="app.toast.set(null)">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
+    <div class="toast-text">{{ t.message }}</div>
+    <button type="button" class="toast-close" aria-label="Cerrar aviso" (click)="app.toast.set(null)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
   </div>
   }
 </div>

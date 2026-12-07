@@ -14,7 +14,7 @@
       <button type="button" class="panel-link" [attr.aria-current]="(app.tenantFilter() === 'BOOKINGS') ? 'page' : null" (click)="app.openTenantSection('BOOKINGS')">
         <i class="fa-solid fa-house" aria-hidden="true"></i> {{ tenantSections.BOOKINGS }}
       </button>
-      <button type="button" class="panel-link" (click)="app.switchTab('favorites')">
+      <button type="button" class="panel-link" [attr.aria-current]="app.tenantFilter() === 'FAVORITES' ? 'page' : null" (click)="app.openTenantSection('FAVORITES')">
         <i class="fa-regular fa-heart" aria-hidden="true"></i> Favoritos
       </button>
       <button type="button" class="panel-link" [attr.aria-current]="(app.tenantFilter() === 'VISITS') ? 'page' : null"

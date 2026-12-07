@@ -52,3 +52,4 @@
   app-root :is(.moderation-heading, .admin-users-heading) > .btn { display: none; } /* shared header owns refresh on mobile */
   #inventory-title, .admin-crud-block, .rg-dashboard-overview__header { scroll-margin-top: 88px; }
 }
+

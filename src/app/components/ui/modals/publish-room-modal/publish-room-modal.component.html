@@ -3,7 +3,7 @@
      ========================================================================= -->
 @if (app.showNewRoomModal(); as isOpen) {
 <div class="modal-backdrop">
-  <div class="modal-dialog modal-lg publish-room-dialog animate-scale-up" (click)="$event.stopPropagation()">
+  <div class="modal-dialog modal-lg animate-scale-up" (click)="$event.stopPropagation()">
     <button class="modal-close" type="button" aria-label="Cerrar ventana" title="Cerrar" (click)="app.closeNewRoomModal()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 
     <div class="modal-header">
@@ -143,21 +143,15 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="pr-price">Renta mensual (S/)</label>
-            <input id="pr-price" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomPrice"
-              placeholder="Ej. 320" inputmode="decimal" aria-describedby="pr-price-hint">
-            <span id="pr-price-hint" class="form-hint">Ejemplo de referencia; ingresa tu propia renta.</span>
+            <input id="pr-price" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomPrice">
           </div>
           <div class="form-group">
             <label class="form-label" for="pr-deposit">Depósito de garantía (S/)</label>
-            <input id="pr-deposit" type="number" min="0" class="form-input pr-num" [(ngModel)]="app.newRoomDeposit"
-              placeholder="Ej. 150" inputmode="decimal" aria-describedby="pr-deposit-hint">
-            <span id="pr-deposit-hint" class="form-hint">Ejemplo de referencia; ingresa tu propia garantía.</span>
+            <input id="pr-deposit" type="number" min="0" class="form-input pr-num" [(ngModel)]="app.newRoomDeposit">
           </div>
           <div class="form-group">
             <label class="form-label" for="pr-capacity">Capacidad (personas)</label>
-            <input id="pr-capacity" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomCapacity"
-              placeholder="Ej. 1" inputmode="numeric" aria-describedby="pr-capacity-hint">
-            <span id="pr-capacity-hint" class="form-hint">Ejemplo de referencia; indica la capacidad real.</span>
+            <input id="pr-capacity" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomCapacity">
           </div>
         </div>
       } @else {
@@ -179,9 +173,7 @@
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="pr-size">{{ app.newRoomOperation === 'SALE' ? 'Área construida (m²)' : 'Área (m²)' }}</label>
-          <input id="pr-size" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomSize"
-            placeholder="Ej. 18" inputmode="decimal" aria-describedby="pr-size-hint">
-          <span id="pr-size-hint" class="form-hint">Ejemplo de referencia; indica el área real en m².</span>
+          <input id="pr-size" type="number" min="1" class="form-input pr-num" [(ngModel)]="app.newRoomSize">
         </div>
         @if (app.newRoomType !== 'ROOM') {
           <div class="form-group">

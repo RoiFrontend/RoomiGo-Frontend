@@ -79,7 +79,7 @@
 
   .rg-hero-badge {
     padding: 4px 8px;
-    font-size: 10px;
+    font-size: 12px;
     gap: 4px;
   }
 
@@ -95,13 +95,9 @@
     display: none;
   }
 
-  .rg-dot-item::before {
-    width: 6px;
-    height: 6px;
-  }
-
-  .rg-dot-item.is-active::before {
-    width: 18px;
+  .rg-dot-item {
+    width: 24px;
+    height: 24px;
   }
 
   .rg-carousel-caption {
@@ -114,10 +110,7 @@
   }
 
   .rg-caption-icon {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-    border-radius: 8px;
+    display: none;
   }
 
   .rg-caption-icon img {
@@ -140,14 +133,11 @@
   }
 
   .rg-caption-cta {
-    min-height: 44px;
     padding: 8px 12px;
     font-size: 11px;
   }
 
-  .rg-caption-cta span {
-    display: inline;
-  }
+  .rg-caption-cta { min-height: 44px; white-space: nowrap; }
 
   .rg-search-panel {
     grid-template-columns: minmax(0, 1fr);

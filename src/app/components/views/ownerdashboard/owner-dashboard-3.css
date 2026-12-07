@@ -1,5 +1,5 @@
 app-owner-dashboard .prop-price-number {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-weight: 800;
   font-feature-settings: 'tnum';
   font-size: 15px;
@@ -7,7 +7,7 @@ app-owner-dashboard .prop-price-number {
 }
 app-owner-dashboard .prop-price-freq {
   font-size: 10px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
 }
 app-owner-dashboard .prop-room-features-pills {
   display: flex;
@@ -15,7 +15,7 @@ app-owner-dashboard .prop-room-features-pills {
 }
 app-owner-dashboard .prop-feat-pill {
   font-size: 10px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   background: var(--ui-surface, #ffffff);
   padding: 2px 6px;
   border-radius: 4px;

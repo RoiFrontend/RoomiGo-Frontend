@@ -21,7 +21,7 @@
   justify-content: center;
   gap: 8px;
   height: 40px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #55739b);
   background: transparent;
   border: 0;
   border-radius: 8px;
@@ -81,7 +81,7 @@
 }
 
 .pr-type span {
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 11px;
   line-height: 1.3;
 }
@@ -125,7 +125,7 @@
 
 .pr-photos__hint {
   margin: 4px 0 0;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 12px;
 }
 
@@ -386,3 +386,4 @@
 .manual-property-card > app-location-picker { margin-top: 24px; }
 .no-props-alert { padding: 12px 0; border: 0; border-radius: 0; background: transparent; }
 .no-props-alert p { color: var(--ui-text-muted, #64748b); font-size: 13px; line-height: 1.6; }
+

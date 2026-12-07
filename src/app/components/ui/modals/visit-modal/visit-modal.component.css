@@ -28,7 +28,7 @@
 .vm-header h3 {
   margin: 0;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Outfit", "Outfit Fallback", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
@@ -37,7 +37,7 @@
 
 .vm-header p {
   margin: 4px 0 0;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 13px;
 }
 

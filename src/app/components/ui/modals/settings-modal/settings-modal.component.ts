@@ -5,7 +5,6 @@ import { App } from '../../../../app';
 import { NotificationService } from '../../../../core/notification.service';
 import { ThemePreference, ThemeService } from '../../../../core/theme.service';
 import { apiErrorMessage } from '../../../../core/api-errors';
-import { AnalyticsService } from '../../../../core/analytics.service';
 
 type SwitchableRole = 'ROLE_TENANT' | 'ROLE_OWNER';
 
@@ -32,7 +31,6 @@ interface ThemeOption {
 export class SettingsModalComponent {
   readonly notifications = inject(NotificationService);
   readonly theme = inject(ThemeService);
-  readonly analytics = inject(AnalyticsService);
 
   readonly themeOptions: readonly ThemeOption[] = [
     { value: 'light', label: 'Claro', title: 'Usar siempre el modo claro', icon: 'fa-solid fa-sun' },
@@ -84,12 +82,6 @@ export class SettingsModalComponent {
         this.app.showToast(apiErrorMessage(err, 'No se pudo cambiar el modo de uso.'), 'error');
       }
     });
-  }
-
-  chooseConsent(value: 'granted' | 'denied'): void {
-    if (this.analytics.consent() === value) return;
-    this.analytics.setConsent(value);
-    this.flashSaved();
   }
 
   openNotifications(event: Event): void {

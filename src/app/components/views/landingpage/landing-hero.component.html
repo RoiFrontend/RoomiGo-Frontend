@@ -35,16 +35,11 @@
                  (click)="onSelectRoom(room)">
               
               <!-- Foto del cuarto -->
-              <!-- Solo la foto visible y la siguiente se descargan al entrar (antes eran las 8 a la vez);
-                   la primera con prioridad alta porque es el contenido principal (LCP) del inicio. -->
               <img [src]="getRoomImage(room, i)"
                    [alt]="room.title"
                    (error)="handleImageError($event, i)"
                    class="rg-slide-img"
-                   width="1200" height="800"
-                   [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-                   [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
-                   decoding="async">
+                   loading="eager">
 
               <!-- Degradado multicapa para óptima legibilidad -->
               <div class="rg-slide-scrim"></div>

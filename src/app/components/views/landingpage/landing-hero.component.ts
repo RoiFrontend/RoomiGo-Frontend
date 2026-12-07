@@ -204,12 +204,8 @@ export class LandingHeroComponent implements OnInit, OnDestroy {
   }
 
   getRoomImage(room: Room, index: number): string {
-    const imageUrl = room.mainImageUrl?.trim() ?? '';
-    // Las respuestas antiguas pueden traer la foto embebida como Base64. Eso
-    // bloquea el LCP y aumenta el HTML inicial; usamos un fallback local para
-    // el hero y dejamos las URLs normales del backend intactas.
-    if (imageUrl !== '' && !imageUrl.startsWith('data:')) {
-      return imageUrl;
+    if (room.mainImageUrl && room.mainImageUrl.trim() !== '') {
+      return room.mainImageUrl;
     }
     const fallbacks = [
       '/images/landing/room-a.jpg',

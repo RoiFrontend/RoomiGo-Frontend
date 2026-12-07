@@ -106,7 +106,7 @@
 
 .nb-head h2 {
   margin: 0;
-  font-family: 'Outfit', 'Outfit Fallback', var(--font-heading, sans-serif);
+  font-family: 'Outfit', var(--font-heading, sans-serif);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;

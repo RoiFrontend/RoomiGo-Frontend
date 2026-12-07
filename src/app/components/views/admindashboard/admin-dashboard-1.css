@@ -24,11 +24,11 @@ app-admin-dashboard .sidebar-stat-item {
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
 }
 app-admin-dashboard .sidebar-stat-item strong,
 app-admin-dashboard .sidebar-stat-item .stat-val {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-feature-settings: 'tnum';
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -144,7 +144,7 @@ app-admin-dashboard .rg-dashboard-eyebrow {
 app-admin-dashboard .section-title {
   margin: 0;
   color: var(--ui-text-strong, #092c61);
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(20px, 2.3vw, 26px);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -152,7 +152,7 @@ app-admin-dashboard .section-title {
 }
 app-admin-dashboard .section-desc {
   margin: 4px 0 0;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -215,7 +215,7 @@ app-admin-dashboard .metric-body {
 app-admin-dashboard .metric-title {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
 }
 app-admin-dashboard .metric-num-wrapper {
   display: flex;
@@ -223,7 +223,7 @@ app-admin-dashboard .metric-num-wrapper {
   gap: 8px;
 }
 app-admin-dashboard .metric-num {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);

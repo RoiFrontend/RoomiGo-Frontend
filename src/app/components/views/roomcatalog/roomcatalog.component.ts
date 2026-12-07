@@ -1,10 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, Inject, computed, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { coordinatesOf } from '../../../core/abancay-location';
 import { LeafletMapComponent } from '../../ui/leaflet-map/leaflet-map.component';
-import type { App } from '../../../app';
-import { APP_REF } from '../../../core/app-ref';
+import { App } from '../../../app';
 import { ListingOperation, Room } from '../../../core/models';
 import { formatPen, mainPrice } from '../../../core/listings';
 
@@ -16,8 +15,6 @@ import { formatPen, mainPrice } from '../../../core/listings';
   styleUrls: ['./roomcatalog.component.css', './roomcatalog-styles-1.css', './roomcatalog-styles-2.css', './roomcatalog-styles-3.css']
 })
 export class RoomCatalogComponent {
-  /** Por token y no por clase: ver `core/app-ref.ts` (evita el ciclo con `App` al dividir el paquete). */
-  readonly app: App = inject(APP_REF);
   readonly pageSize = 8;
   readonly mapListings = computed(() => this.app.rooms().flatMap(room => {
     const point = coordinatesOf(room);
@@ -36,6 +33,8 @@ export class RoomCatalogComponent {
     { value: 'RENT', label: 'Alquiler' },
     { value: 'SALE', label: 'Venta' }
   ];
+
+  constructor(@Inject(forwardRef(() => App)) public app: App) {}
 
   /** Cambia la operación y busca de inmediato; un cuarto no se vende, así que se limpia ese tipo. */
   setOperation(operation: ListingOperation | ''): void {

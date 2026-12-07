@@ -46,7 +46,7 @@ app-tenant-dashboard .booking-id-tag {
   margin-bottom: 4px;
 }
 app-tenant-dashboard .booking-room-title {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -61,7 +61,7 @@ app-tenant-dashboard .booking-room-title:hover {
 }
 app-tenant-dashboard .booking-room-addr {
   font-size: 12px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   margin: 0;
 }
 /* Badges de estado */
@@ -105,14 +105,14 @@ app-tenant-dashboard .meta-col {
 }
 app-tenant-dashboard .meta-col-label {
   font-size: 11px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-weight: 600;
 }
 app-tenant-dashboard .meta-col-value {
   font-size: 13px;
   color: var(--ui-text-strong, #092c61);
   font-weight: 700;
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-feature-settings: 'tnum';
 }
 app-tenant-dashboard .meta-col-price strong {
@@ -171,14 +171,14 @@ app-tenant-dashboard .empty-state-icon-box {
   font-size: 22px;
 }
 app-tenant-dashboard .empty-state-heading {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 20px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
   margin: 0 0 8px;
 }
 app-tenant-dashboard .empty-state-text {
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 13px;
   max-width: 440px;
   margin: 0 auto 20px;

@@ -5,11 +5,12 @@ import { App } from '../../../app';
 import { DashboardSidebarComponent } from '../dashboard/dashboard-sidebar.component';
 import { VisitRequestsComponent } from '../dashboard/visit-requests.component';
 import { TenantHomeComponent } from './tenant-home.component';
+import { FavoritesComponent } from '../favorites/favorites.component';
 
 @Component({
   selector: 'app-tenant-dashboard',
   standalone: true,
-  imports: [CommonModule, RoomCatalogComponent, DashboardSidebarComponent, TenantHomeComponent, VisitRequestsComponent],
+  imports: [CommonModule, RoomCatalogComponent, DashboardSidebarComponent, TenantHomeComponent, VisitRequestsComponent, FavoritesComponent],
   templateUrl: './tenantdashboard.component.html',
   styleUrls: ['./tenantdashboard.component.css', './tenant-dashboard-1.css', './tenant-dashboard-2.css', './tenant-sections.css', '../dashboard/dashboard-theme.css'],
   encapsulation: ViewEncapsulation.None

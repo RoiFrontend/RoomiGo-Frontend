@@ -1,7 +1,7 @@
 :host {
   display: block;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 .rg-catalog {
   min-height: 100%;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #71819a);
   font-size: 11px;
 }
 .rg-breadcrumb button {
@@ -38,7 +38,7 @@
 }
 .rg-eyebrow {
   margin: 0 0 8px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #55739b);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -46,7 +46,7 @@
 .rg-catalog-hero h1 {
   margin: 0;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Outfit", "Outfit Fallback", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -54,7 +54,7 @@
 }
 .rg-catalog-hero__copy {
   margin: 8px 0 18px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #667995);
   font-size: 13px;
 }
 .rg-catalog-search {
@@ -253,7 +253,7 @@
 .rg-results-toolbar h2 {
   margin: 0;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Outfit", "Outfit Fallback", sans-serif;
+  font-family: "Outfit", sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -263,7 +263,7 @@
 }
 .rg-results-toolbar p {
   margin: 4px 0 0;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #74849c);
   font-size: 10px;
 }
 

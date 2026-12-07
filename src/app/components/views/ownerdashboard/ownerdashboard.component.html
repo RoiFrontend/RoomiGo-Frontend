@@ -5,6 +5,7 @@
     @if (app.ownerTab() === 'explore') {
     <app-room-catalog></app-room-catalog>
     } @else {
+    @if (app.ownerTab() === 'properties') {
     <div class="dashboard-header rg-dashboard-overview__header">
       <div>
         <p class="rg-dashboard-eyebrow">RESUMEN DE TU CUENTA</p>
@@ -50,6 +51,7 @@
         <i class="fa-solid fa-wallet" aria-hidden="true"></i>
       </article>
     </div>
+    }
     <app-owner-requests></app-owner-requests>
     @if (app.ownerTab() === 'visits') { <app-visit-requests role="owner"></app-visit-requests> }
     <app-owner-properties></app-owner-properties>
@@ -58,3 +60,4 @@
   </div>
 </div>
 }
+

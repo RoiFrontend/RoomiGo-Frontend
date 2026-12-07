@@ -23,7 +23,7 @@ app-admin-dashboard .crud-tag-pill {
   text-transform: uppercase;
 }
 app-admin-dashboard .crud-title {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--ui-text-strong, #092c61);
@@ -31,7 +31,7 @@ app-admin-dashboard .crud-title {
 }
 app-admin-dashboard .crud-desc {
   font-size: 12px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   margin: 0;
   line-height: 1.45;
 }
@@ -57,7 +57,7 @@ app-admin-dashboard .crud-search-box {
   max-width: 480px;
 }
 app-admin-dashboard .crud-search-box i {
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 14px;
 }
 app-admin-dashboard .crud-search-input {
@@ -73,7 +73,7 @@ app-admin-dashboard .crud-filter-group {
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-weight: 600;
 }
 app-admin-dashboard .crud-select {
@@ -98,7 +98,7 @@ app-admin-dashboard .custom-table {
 }
 app-admin-dashboard .custom-table th {
   background: var(--ui-surface-muted, #f8fafc);
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -120,7 +120,7 @@ app-admin-dashboard .custom-table tr:hover td {
 }
 }
 app-admin-dashboard .cell-id {
-  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-weight: 700;
   color: var(--ui-accent-text, #1264e8);
   font-size: 12px;
@@ -144,7 +144,7 @@ app-admin-dashboard .room-title-link:hover {
 }
 app-admin-dashboard .cell-sub-owner {
   font-size: 11px;
-  color: var(--ui-text-muted, #5b6b82);
+  color: var(--ui-text-muted, #66768d);
   margin-top: 2px;
 }
 app-admin-dashboard .badge-fee-paid {

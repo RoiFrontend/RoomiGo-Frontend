@@ -8,7 +8,6 @@
 
   <!-- ==================== NOTIFICACIONES Y MENSAJES TOAST ==================== -->
   <app-toast></app-toast>
-  <app-consent-banner></app-consent-banner>
 
   <!-- ==================== BARRA DE NAVEGACIÓN SUPERIOR ==================== -->
   <app-navbar></app-navbar>
@@ -27,11 +26,7 @@
     }
 
     @if (activeTab() === 'favorites') {
-      @defer (on immediate) {
-        <app-favorites></app-favorites>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-favorites></app-favorites>
     }
 
     @if (activeTab() === 'room-detail') {
@@ -39,64 +34,40 @@
     }
 
     @if (activeTab() === 'sign-in') {
-      @defer (on immediate) {
-        <app-signin></app-signin>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-signin></app-signin>
     }
 
     @if (activeTab() === 'my-bookings') {
-      @defer (on immediate) {
-        <app-tenant-dashboard></app-tenant-dashboard>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-tenant-dashboard></app-tenant-dashboard>
     }
 
     @if (activeTab() === 'owner-panel') {
-      @defer (on immediate) {
-        <app-owner-dashboard></app-owner-dashboard>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-owner-dashboard></app-owner-dashboard>
     }
 
     @if (activeTab() === 'account') {
-      @defer (on immediate) {
-        <app-account></app-account>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-account></app-account>
     }
 
     @if (activeTab() === 'admin-panel') {
-      @defer (on immediate) {
-        <app-admin-dashboard></app-admin-dashboard>
-      } @placeholder {
-        <div class="view-loading" aria-busy="true"></div>
-      }
+      <app-admin-dashboard></app-admin-dashboard>
     }
   </main>
 
   <!-- ==================== MODALES Y DIÁLOGOS DE INTERACCIÓN ==================== -->
-  <!-- Se descargan aparte, cuando el navegador queda libre tras la primera pintura:
-       no forman parte del paquete inicial (todos empiezan cerrados). -->
-  @defer (on idle) {
-    <app-room-detail-modal></app-room-detail-modal>
-    <app-booking-modal></app-booking-modal>
-    <app-visit-modal></app-visit-modal>
-    <app-publish-room-modal></app-publish-room-modal>
-    <app-review-modal></app-review-modal>
-    <app-edit-location-modal></app-edit-location-modal>
-    <app-admin-edit-room-modal></app-admin-edit-room-modal>
-    <app-admin-delete-room-modal></app-admin-delete-room-modal>
-    <app-owner-edit-room-modal></app-owner-edit-room-modal>
-    <app-owner-delete-room-modal></app-owner-delete-room-modal>
-    <app-mp-receipt-modal></app-mp-receipt-modal>
-    <app-settings-modal></app-settings-modal>
-    <app-auth-modal></app-auth-modal>
-  }
+  <app-room-detail-modal></app-room-detail-modal>
+  <app-booking-modal></app-booking-modal>
+  <app-visit-modal></app-visit-modal>
+  <app-publish-room-modal></app-publish-room-modal>
+  <app-review-modal></app-review-modal>
+  <app-edit-location-modal></app-edit-location-modal>
+  <app-admin-edit-room-modal></app-admin-edit-room-modal>
+  <app-admin-delete-room-modal></app-admin-delete-room-modal>
+  <app-owner-edit-room-modal></app-owner-edit-room-modal>
+  <app-owner-delete-room-modal></app-owner-delete-room-modal>
+  <app-mp-receipt-modal></app-mp-receipt-modal>
+  <app-settings-modal></app-settings-modal>
+  <app-auth-modal></app-auth-modal>
 
   <!-- ==================== PIE DE PÁGINA ==================== -->
   <app-footer [class.desktop-panel-footer]="activeTab() === 'my-bookings' || activeTab() === 'owner-panel' || activeTab() === 'admin-panel'"></app-footer>
