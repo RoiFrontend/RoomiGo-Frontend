@@ -126,10 +126,10 @@ import { ViewEncapsulation } from '@angular/core';
 })
 export class App implements OnInit {
   // Navigation & View
-  /** Acceso con Google: el bot?n aparece solo si el backend tiene GOOGLE_CLIENT_ID. */
+  /** Acceso con Google: el botón aparece solo si el backend tiene GOOGLE_CLIENT_ID. */
   readonly googleAuth = inject(GoogleAuthService);
   readonly activeTab = signal<AppTab>('explore');
-  /** Publicaci?n abierta como p?gina (`/inmueble/:id`); independiente de los modales que usan `selectedRoom`. */
+  /** Publicación abierta como página (`/inmueble/:id`); independiente de los modales que usan `selectedRoom`. */
   readonly detailRoomId = signal<number | null>(null);
 
   // Rooms State
@@ -138,18 +138,18 @@ export class App implements OnInit {
   readonly selectedRoom = signal<Room | null>(null);
   readonly roomReviews = signal<Review[]>([]);
 
-  // Search & Filter State (Orientado a la Provincia de Abancay, Regi?n Apur?mac)
+  // Search & Filter State (Orientado a la Provincia de Abancay, Región Apurímac)
   searchKeyword = '';
   selectedCity = '';
   selectedDistrict = '';
   selectedRoomType: RoomType | '' = '';
   /** Alquiler, venta o ambas (''). */
   selectedOperation: ListingOperation | '' = '';
-  /** M?ximo mensual (solo alquiler). */
+  /** Máximo mensual (solo alquiler). */
   maxPrice: number = 1200;
-  /** Precio m?ximo de venta (null = sin l?mite). */
+  /** Precio máximo de venta (null = sin límite). */
   maxSalePrice: number | null = null;
-  /** M?nimo de dormitorios (0 = cualquiera). */
+  /** Mínimo de dormitorios (0 = cualquiera). */
   minBedrooms = 0;
   filterBathroom = false;
   filterWifi = false;
@@ -190,8 +190,8 @@ export class App implements OnInit {
   authResetLoading = false;
   authResetSuccessMessage = '';
 
-  // Booking Form State con Pasarela Integral de Mercado Pago (Per?)
-  // Reserva por meses: el inquilino elige fecha de inicio + duraci?n; la fecha de fin se calcula.
+  // Booking Form State con Pasarela Integral de Mercado Pago (Perú)
+  // Reserva por meses: el inquilino elige fecha de inicio + duración; la fecha de fin se calcula.
   bookingStartDate = '';
   bookingMonths = 1;
   readonly bookingMonthPresets = [1, 3, 6, 12];
@@ -217,7 +217,7 @@ export class App implements OnInit {
   // Pagos con Mercado Pago Checkout Pro: comprobante al volver de la pasarela
   readonly showMpSuccessReceipt = signal<boolean>(false);
   mpReceiptData: PaymentStatusResult | null = null;
-  /** Checkout que se est? creando ('booking-12' / 'room-5'); evita dobles clics. */
+  /** Checkout que se está creando ('booking-12' / 'room-5'); evita dobles clics. */
   payingTargetId: string | null = null;
   confirmingPayment = false;
 
@@ -256,7 +256,7 @@ export class App implements OnInit {
   readonly ownerTab = signal<OwnerSection>('properties');
   readonly ownerBookingFilter = signal<'ALL' | 'PENDING' | 'CONFIRMED' | 'REJECTED'>('ALL');
 
-  /** Reservas que se muestran en el resumen del inquilino; el resto est? en ?Mi vivienda y reservas?. */
+  /** Reservas que se muestran en el resumen del inquilino; el resto está en «Mi vivienda y reservas». */
   static readonly TENANT_SUMMARY_BOOKINGS = 3;
 
   get filteredTenantBookings(): Booking[] {
@@ -266,13 +266,13 @@ export class App implements OnInit {
     return list.filter(b => b.status === filter);
   }
 
-  /** Lista visible en la secci?n actual: el resumen solo muestra las m?s recientes. */
+  /** Lista visible en la sección actual: el resumen solo muestra las más recientes. */
   get visibleTenantBookings(): Booking[] {
     const list = this.filteredTenantBookings;
     return this.tenantFilter() === 'ALL' ? list.slice(0, App.TENANT_SUMMARY_BOOKINGS) : list;
   }
 
-  /** T?tulo de la secci?n del panel del inquilino que lista reservas. */
+  /** Título de la sección del panel del inquilino que lista reservas. */
   tenantSectionTitle(): string {
     switch (this.tenantFilter()) {
       case 'CONFIRMED': return 'Reservas confirmadas';
@@ -282,7 +282,7 @@ export class App implements OnInit {
     }
   }
 
-  /** Abre una secci?n del panel del inquilino (la direcci?n cambia con ella). */
+  /** Abre una sección del panel del inquilino (la dirección cambia con ella). */
   openTenantSection(section: TenantSection): void {
     this.tenantFilter.set(section);
     this.switchTab('my-bookings');
@@ -320,7 +320,7 @@ export class App implements OnInit {
     this.mobileMenuOpen.set(false);
   }
 
-  // Dashboard Offcanvas Drawer State (Men? de Hamburguesa para Paneles)
+  // Dashboard Offcanvas Drawer State (Menú de Hamburguesa para Paneles)
   readonly dashboardDrawerOpen = signal<boolean>(false);
 
   toggleDashboardDrawer(): void {
@@ -334,27 +334,27 @@ export class App implements OnInit {
   contactOwnerWhatsApp(phone?: string, roomTitle?: string): void {
     const raw = phone ? phone.replace(/[^0-9]/g, '') : '';
     if (!raw) {
-      this.showToast('El propietario no ha registrado un tel?fono de contacto.', 'error');
+      this.showToast('El propietario no ha registrado un teléfono de contacto.', 'error');
       return;
     }
     const num = raw.startsWith('51') ? raw : '51' + raw;
-    const msg = encodeURIComponent(`Hola, te contacto desde RoomiGo respecto a mi reserva confirmada de la habitaci?n: ${roomTitle || 'en Abancay'}.`);
+    const msg = encodeURIComponent(`Hola, te contacto desde RoomiGo respecto a mi reserva confirmada de la habitación: ${roomTitle || 'en Abancay'}.`);
     window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
   }
 
   contactTenantWhatsApp(phone?: string, tenantName?: string, roomTitle?: string): void {
     const raw = phone ? phone.replace(/[^0-9]/g, '') : '';
     if (!raw) {
-      this.showToast('El inquilino no ha registrado un tel?fono de contacto.', 'error');
+      this.showToast('El inquilino no ha registrado un teléfono de contacto.', 'error');
       return;
     }
     const num = raw.startsWith('51') ? raw : '51' + raw;
-    const msg = encodeURIComponent(`Hola ${tenantName || ''}, te escribo desde RoomiGo respecto a tu solicitud de alquiler para ${roomTitle || 'la habitaci?n'}.`);
+    const msg = encodeURIComponent(`Hola ${tenantName || ''}, te escribo desde RoomiGo respecto a tu solicitud de alquiler para ${roomTitle || 'la habitación'}.`);
     window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
   }
 
   // ==========================================
-  // GESTI?N DE C?DIGOS QR Y BILLETERAS DIGITALES
+  // GESTIÓN DE CÓDIGOS QR Y BILLETERAS DIGITALES
   // ==========================================
   uploadYapeQr(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -365,7 +365,7 @@ export class App implements OnInit {
         const base64 = e.target?.result as string;
         this.yapeQrImage.set(base64);
         localStorage.setItem('roomix_yape_qr', base64);
-        this.showToast('?C?digo QR de Yape cargado con ?xito!', 'success');
+        this.showToast('¡Código QR de Yape cargado con éxito!', 'success');
       };
       reader.readAsDataURL(file);
     }
@@ -380,7 +380,7 @@ export class App implements OnInit {
         const base64 = e.target?.result as string;
         this.plinQrImage.set(base64);
         localStorage.setItem('roomix_plin_qr', base64);
-        this.showToast('?C?digo QR de Plin cargado con ?xito!', 'success');
+        this.showToast('¡Código QR de Plin cargado con éxito!', 'success');
       };
       reader.readAsDataURL(file);
     }
@@ -411,10 +411,10 @@ export class App implements OnInit {
   manualPropertyAddress = '';
   manualPropertyDistrict = 'Centro';
 
-  // Fotos de la publicaci?n: 3 obligatorias (fachada, habitaci?n, ba?o) + adicionales.
+  // Fotos de la publicación: 3 obligatorias (fachada, habitación, baño) + adicionales.
   newRoomRequiredPhotos: Record<'FACADE' | 'ROOM' | 'BATHROOM', string | null> = { FACADE: null, ROOM: null, BATHROOM: null };
   newRoomExtraPhotos: RoomPhoto[] = [];
-  /** Fotos que se est?n comprimiendo: bloquea el env?o hasta que terminen. */
+  /** Fotos que se están comprimiendo: bloquea el envío hasta que terminen. */
   newRoomPhotosProcessing = 0;
   readonly requiredPhotoCategories = REQUIRED_PHOTO_CATEGORIES as ('FACADE' | 'ROOM' | 'BATHROOM')[];
 
@@ -433,11 +433,11 @@ export class App implements OnInit {
   newRoomSize: number | null = 18;
   newRoomWifi = true;
   newRoomPets = false;
-  /** Tarifa de publicaci?n por defecto; el backend la cobra por Mercado Pago (Room.publicationFeeAmount). */
+  /** Tarifa de publicación por defecto; el backend la cobra por Mercado Pago (Room.publicationFeeAmount). */
   readonly publicationFee: number = 15.00;
   newRoomSubmitting = false;
 
-  // Billeteras Digitales Publicaci?n Fields (Yape / Plin / Tarjetas)
+  // Billeteras Digitales Publicación Fields (Yape / Plin / Tarjetas)
 
   // General Administrator Mode State (Abancay)
   readonly pendingRooms = signal<Room[]>([]);
@@ -495,7 +495,7 @@ export class App implements OnInit {
   ownerDeletingRoom: Room | null = null;
   ownerDeletingLoading = false;
 
-  // Google Maps State (Abancay, Apur?mac)
+  // Google Maps State (Abancay, Apurímac)
   readonly activeMapZone = signal<string>('all');
   readonly currentMapUrl = signal<string>(
     'https://maps.google.com/maps?q=Abancay,+Apurimac,+Peru&t=&z=14&ie=UTF8&iwloc=&output=embed'
@@ -542,10 +542,10 @@ export class App implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   // Se crea al arrancar para aplicar el tema guardado y seguir al sistema
   private readonly theme = inject(ThemeService);
-  /** ?ltima direcci?n escrita o aplicada; `null` hasta que termina la navegaci?n inicial. */
+  /** Última dirección escrita o aplicada; `null` hasta que termina la navegación inicial. */
   private lastSyncedUrl: string | null = null;
 
-  /** Estado de navegaci?n actual (lo que decide qu? vista se ve). */
+  /** Estado de navegación actual (lo que decide qué vista se ve). */
   private currentView(): ViewState {
     return {
       tab: this.activeTab(),
@@ -557,9 +557,9 @@ export class App implements OnInit {
   }
 
   /**
-   * Mantiene la direcci?n y el estado sincronizados en los dos sentidos:
-   * - Cambia la vista ? se agrega una entrada al historial con su direcci?n.
-   * - Atr?s / Adelante, recarga o enlace directo ? la direcci?n vuelve a aplicar la vista.
+   * Mantiene la dirección y el estado sincronizados en los dos sentidos:
+   * - Cambia la vista → se agrega una entrada al historial con su dirección.
+   * - Atrás / Adelante, recarga o enlace directo → la dirección vuelve a aplicar la vista.
    */
   private setupUrlSync(): void {
     effect(() => {
@@ -602,7 +602,7 @@ export class App implements OnInit {
       window.scrollTo({ top: 0 });
     }
 
-    // Direcci?n inexistente o sin permiso (p. ej. un panel sin sesi?n): se corrige sin agregar historial.
+    // Dirección inexistente o sin permiso (p. ej. un panel sin sesión): se corrige sin agregar historial.
     const canonical = viewToUrl(this.currentView());
     this.lastSyncedUrl = canonical;
     if (canonical !== url.split(/[?#]/)[0]) {
@@ -610,7 +610,7 @@ export class App implements OnInit {
     }
   }
 
-  /** Abre `/inmueble/:id` aunque la publicaci?n no est? en el listado cargado (enlace compartido). */
+  /** Abre `/inmueble/:id` aunque la publicación no esté en el listado cargado (enlace compartido). */
   private openRoomPageById(id: number): void {
     const known = this.selectedRoom()?.id === id ? this.selectedRoom() : this.rooms().find(r => r.id === id);
     if (known) {
@@ -623,7 +623,7 @@ export class App implements OnInit {
     this.api.getRoomById(id).subscribe({
       next: res => {
         if (this.detailRoomId() !== id || this.activeTab() !== 'room-detail') return;
-        // getRoomById devuelve datos simulados si falla: solo vale la publicaci?n pedida.
+        // getRoomById devuelve datos simulados si falla: solo vale la publicación pedida.
         if (res.success && res.data?.id === id) {
           this.openRoomPage(res.data);
         } else {
@@ -635,7 +635,7 @@ export class App implements OnInit {
   }
 
   private showRoomNotFound(): void {
-    this.showToast('Esa publicaci?n no existe o ya no est? disponible.', 'info');
+    this.showToast('Esa publicación no existe o ya no está disponible.', 'info');
     this.activeTab.set('catalog');
     this.detailRoomId.set(null);
     this.lastSyncedUrl = viewToUrl(this.currentView());
@@ -643,19 +643,19 @@ export class App implements OnInit {
   }
 
   ngOnInit(): void {
-    // Reserva por defecto: desde ma?ana, por 1 mes
+    // Reserva por defecto: desde mañana, por 1 mes
     this.bookingStartDate = tomorrowIsoDate();
     this.bookingMonths = BOOKING_MIN_MONTHS;
 
     // Load initial rooms for Abancay
     this.loadRooms();
 
-    // ?Volvemos de Mercado Pago? Confirmar el pago con el backend
+    // ¿Volvemos de Mercado Pago? Confirmar el pago con el backend
     this.handlePaymentReturn();
   }
 
   // ==========================================
-  // ROOM SEARCH & FILTERS (ABANCAY, APUR?MAC)
+  // ROOM SEARCH & FILTERS (ABANCAY, APURÍMAC)
   // ==========================================
   loadRooms(): void {
     this.loadingRooms.set(true);
@@ -663,8 +663,8 @@ export class App implements OnInit {
     const filter: RoomFilter = { city: this.selectedCity.trim() || 'Abancay' };
     if (this.selectedRoomType) filter.roomType = this.selectedRoomType as RoomType;
     if (this.selectedOperation) filter.operation = this.selectedOperation;
-    // El precio m?ximo depende de la operaci?n: mensual en alquiler, de venta en venta.
-    // Con ?Todo? no se filtra por precio (mezclar?a rentas con precios de venta).
+    // El precio máximo depende de la operación: mensual en alquiler, de venta en venta.
+    // Con «Todo» no se filtra por precio (mezclaría rentas con precios de venta).
     if (this.selectedOperation === 'RENT' && this.maxPrice < 1500) filter.maxPrice = this.maxPrice;
     if (this.selectedOperation === 'SALE' && this.maxSalePrice) filter.maxPrice = this.maxSalePrice;
     if (this.minBedrooms > 0) filter.minBedrooms = this.minBedrooms;
@@ -708,9 +708,9 @@ export class App implements OnInit {
       },
       error: () => {
         this.loadingRooms.set(false);
-        // El cat?logo vac?o es un estado v?lido mientras a?n no existan publicaciones.
-        // No interrumpir la navegaci?n con un toast global si la API est? fr?a o temporalmente
-        // indisponible: la vista ya muestra el estado vac?o de forma contextual.
+        // El catálogo vacío es un estado válido mientras aún no existan publicaciones.
+        // No interrumpir la navegación con un toast global si la API está fría o temporalmente
+        // indisponible: la vista ya muestra el estado vacío de forma contextual.
         this.rooms.set([]);
       }
     });
@@ -748,7 +748,7 @@ export class App implements OnInit {
       this.searchKeyword = 'Patibamba';
       this.selectedDistrict = 'Patibamba';
     } else if (chip === 'americas' || chip === 'fonavi') {
-      this.searchKeyword = 'Am?ricas';
+      this.searchKeyword = 'Américas';
       this.selectedDistrict = 'Americas/Fonavi';
     } else if (chip === 'bathroom') {
       this.filterBathroom = true;
@@ -817,7 +817,7 @@ export class App implements OnInit {
     return formatPen(mainPrice(room));
   }
 
-  /** ?/ mes? en alquiler; vac?o en venta. */
+  /** «/ mes» en alquiler; vacío en venta. */
   priceSuffix(room: Room): string {
     return isForSale(room) ? '' : ' / mes';
   }
@@ -836,7 +836,7 @@ export class App implements OnInit {
       this.showToast('No se pudo guardar el favorito en este dispositivo', 'error');
       return;
     }
-    this.showToast(wasFavorite ? 'Habitaci?n eliminada de favoritos' : 'Habitaci?n guardada en favoritos', 'success');
+    this.showToast(wasFavorite ? 'Habitación eliminada de favoritos' : 'Habitación guardada en favoritos', 'success');
   }
 
   getRoomStatusName(status?: string): string {
@@ -844,7 +844,7 @@ export class App implements OnInit {
       case 'AVAILABLE': return 'Disponible';
       case 'OCCUPIED': return 'Ocupado';
       case 'RENTED': return 'Alquilado';
-      case 'PENDING_APPROVAL': return 'Pendiente de Aprobaci?n';
+      case 'PENDING_APPROVAL': return 'Pendiente de Aprobación';
       case 'MAINTENANCE': return 'En Mantenimiento';
       case 'REJECTED': return 'Rechazado';
       case 'SOLD': return 'Vendido';
@@ -886,15 +886,15 @@ export class App implements OnInit {
   }
 
   /**
-   * Los listados no traen las fotos (pesan demasiado); el detalle s?. Se muestra la
-   * publicaci?n de inmediato y se completa con la galer?a cuando llega.
+   * Los listados no traen las fotos (pesan demasiado); el detalle sí. Se muestra la
+   * publicación de inmediato y se completa con la galería cuando llega.
    */
   private loadRoomGallery(room: Room): void {
     if (room.photos?.length) return;
     this.api.getRoomById(room.id).subscribe({
       next: res => {
         const current = this.selectedRoom();
-        // getRoomById tiene datos simulados de respaldo: solo se acepta la misma publicaci?n.
+        // getRoomById tiene datos simulados de respaldo: solo se acepta la misma publicación.
         if (res.success && res.data?.id === room.id && current?.id === room.id) {
           this.selectedRoom.set({ ...current, ...res.data });
         }
@@ -925,7 +925,7 @@ export class App implements OnInit {
       return;
     }
     if (!this.auth.isLoggedIn()) {
-      this.showToast('Inicia sesi?n para reservar esta habitaci?n en Abancay', 'info');
+      this.showToast('Inicia sesión para reservar esta habitación en Abancay', 'info');
       this.openSignInPage();
       return;
     }
@@ -951,11 +951,11 @@ export class App implements OnInit {
     this.bookingStartDate = tomorrowIsoDate();
     this.bookingMonths = BOOKING_MIN_MONTHS;
     this.bookingNotes = '';
-    // En la p?gina de la publicaci?n, la ficha sigue mostrando ese inmueble al cerrar el modal.
+    // En la página de la publicación, la ficha sigue mostrando ese inmueble al cerrar el modal.
     if (this.activeTab() !== 'room-detail') this.selectedRoom.set(null);
   }
 
-  /** Fecha m?nima seleccionable como inicio (el backend exige una fecha futura). */
+  /** Fecha mínima seleccionable como inicio (el backend exige una fecha futura). */
   get bookingMinStartDate(): string {
     return tomorrowIsoDate();
   }
@@ -980,7 +980,7 @@ export class App implements OnInit {
     return Math.round((this.calculateBookingRent() + room.depositPrice) * 100) / 100;
   }
 
-  /** Lo que se cobra por Mercado Pago cuando el propietario aprueba: primer mes + dep?sito. */
+  /** Lo que se cobra por Mercado Pago cuando el propietario aprueba: primer mes + depósito. */
   calculateBookingInitialPayment(): number {
     const room = this.selectedRoom();
     if (!room) return 0;
@@ -989,7 +989,7 @@ export class App implements OnInit {
 
   private validateBookingSelection(): boolean {
     if (!this.bookingStartDate || this.bookingStartDate < this.bookingMinStartDate) {
-      this.showToast('Elige una fecha de inicio a partir de ma?ana.', 'error');
+      this.showToast('Elige una fecha de inicio a partir de mañana.', 'error');
       return false;
     }
     if (this.bookingMonths < BOOKING_MIN_MONTHS || this.bookingMonths > BOOKING_MAX_MONTHS) {
@@ -1019,7 +1019,7 @@ export class App implements OnInit {
       },
       error: err => {
         this.bookingSubmitting = false;
-        this.showToast(err.error?.message || 'No se pudo enviar la solicitud. Verifica la conexi?n.', 'error');
+        this.showToast(err.error?.message || 'No se pudo enviar la solicitud. Verifica la conexión.', 'error');
       }
     });
   }
@@ -1042,7 +1042,7 @@ export class App implements OnInit {
   // ==========================================
   // VISITAS A PUBLICACIONES EN VENTA
   // ==========================================
-  /** Carga los pedidos de visita seg?n el rol: recibidos (propietario) o enviados (inquilino). */
+  /** Carga los pedidos de visita según el rol: recibidos (propietario) o enviados (inquilino). */
   loadVisits(): void {
     if (!this.auth.isLoggedIn()) return;
     if (this.auth.isOwner()) {
@@ -1064,7 +1064,7 @@ export class App implements OnInit {
 
   openVisitModal(room: Room): void {
     if (!this.auth.isLoggedIn()) {
-      this.showToast('Inicia sesi?n para agendar una visita', 'info');
+      this.showToast('Inicia sesión para agendar una visita', 'info');
       this.openSignInPage();
       return;
     }
@@ -1105,7 +1105,7 @@ export class App implements OnInit {
     }
     const phone = this.visitPhone.trim();
     if (phone && !/^\+?[0-9 ]{6,20}$/.test(phone)) {
-      this.showToast('El tel?fono solo puede tener n?meros y espacios.', 'error');
+      this.showToast('El teléfono solo puede tener números y espacios.', 'error');
       return;
     }
     this.visitSubmitting = true;
@@ -1123,7 +1123,7 @@ export class App implements OnInit {
           return;
         }
         this.closeVisitModal();
-        this.showToast('Pedido enviado. El propietario confirmar? la visita.', 'success');
+        this.showToast('Pedido enviado. El propietario confirmará la visita.', 'success');
         this.activeTab.set('my-bookings');
         this.tenantFilter.set('VISITS');
         this.loadVisits();
@@ -1159,7 +1159,7 @@ export class App implements OnInit {
     });
   }
 
-  /** Lleva al cat?logo filtrado por publicaciones en venta. */
+  /** Lleva al catálogo filtrado por publicaciones en venta. */
   browseSales(): void {
     this.applyChipFilter('sale');
     this.switchTab('catalog');
@@ -1190,7 +1190,7 @@ export class App implements OnInit {
   submitReview(): void {
     if (!this.reviewBookingId) return;
     if (!this.reviewComment.trim()) {
-      this.showToast('Escribe una opini?n sobre tu estad?a en el cuarto', 'error');
+      this.showToast('Escribe una opinión sobre tu estadía en el cuarto', 'error');
       return;
     }
 
@@ -1204,20 +1204,20 @@ export class App implements OnInit {
         this.reviewSubmitting = false;
         if (res.success) {
           this.closeReviewModal();
-          this.showToast('?Rese?a publicada exitosamente!', 'success');
+          this.showToast('¡Reseña publicada exitosamente!', 'success');
           this.loadRooms();
         }
       },
       error: err => {
         this.reviewSubmitting = false;
-        const msg = err.error?.message || 'Error al publicar la rese?a';
+        const msg = err.error?.message || 'Error al publicar la reseña';
         this.showToast(msg, 'error');
       }
     });
   }
 
   // ==========================================
-  // OWNER DASHBOARD & PUBLICACI?N CON PAGO POR BILLETERAS DIGITALES
+  // OWNER DASHBOARD & PUBLICACIÓN CON PAGO POR BILLETERAS DIGITALES
   // ==========================================
   loadOwnerData(): void {
     if (!this.auth.isOwner()) return;
@@ -1337,7 +1337,7 @@ export class App implements OnInit {
   setNewRoomType(type: RoomType): void {
     if (this.newRoomOperation === 'SALE' && !roomTypeOption(type).allowsSale) return;
     this.newRoomType = type;
-    // 18 m? es el valor por defecto de un cuarto: en otros tipos se deja vac?o para que lo escriban.
+    // 18 m² es el valor por defecto de un cuarto: en otros tipos se deja vacío para que lo escriban.
     if (type !== 'ROOM' && this.newRoomSize === 18) this.newRoomSize = null;
     if (type === 'ROOM') {
       this.newRoomBedrooms = null;
@@ -1353,7 +1353,7 @@ export class App implements OnInit {
     return this.requiredPhotoCategories.filter(c => !this.newRoomRequiredPhotos[c]).map(c => photoCategoryLabel(c).toLowerCase());
   }
 
-  /** Foto de un espacio obligatorio (fachada, habitaci?n o ba?o). */
+  /** Foto de un espacio obligatorio (fachada, habitación o baño). */
   onSelectRequiredPhoto(category: 'FACADE' | 'ROOM' | 'BATHROOM', event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -1366,18 +1366,18 @@ export class App implements OnInit {
     this.newRoomRequiredPhotos = { ...this.newRoomRequiredPhotos, [category]: null };
   }
 
-  /** Fotos adicionales: hasta completar el m?ximo; por defecto ?Sala o cocina?. */
+  /** Fotos adicionales: hasta completar el máximo; por defecto «Sala o cocina». */
   onSelectExtraPhotos(event: Event): void {
     const input = event.target as HTMLInputElement;
     const files = Array.from(input.files || []);
     input.value = '';
     const slots = MAX_PHOTOS - REQUIRED_PHOTO_CATEGORIES.length - this.newRoomExtraPhotos.length - this.newRoomPhotosProcessing;
     if (slots <= 0) {
-      this.showToast(`Ya tienes el m?ximo de ${MAX_PHOTOS} fotos`, 'info');
+      this.showToast(`Ya tienes el máximo de ${MAX_PHOTOS} fotos`, 'info');
       return;
     }
     if (files.length > slots) {
-      this.showToast(`Solo se agregar?n ${slots} ${slots === 1 ? 'foto' : 'fotos'} m?s (m?ximo ${MAX_PHOTOS})`, 'info');
+      this.showToast(`Solo se agregarán ${slots} ${slots === 1 ? 'foto' : 'fotos'} más (máximo ${MAX_PHOTOS})`, 'info');
     }
     for (const file of files.slice(0, slots)) {
       this.processPhoto(file, url => {
@@ -1395,7 +1395,7 @@ export class App implements OnInit {
     this.newRoomPhotosProcessing++;
     compressImage(file)
       .then(url => this.ngZone.run(() => done(url)))
-      .catch(() => this.ngZone.run(() => this.showToast(`No se pudo leer ?${file.name}?. Prueba con otra foto (JPG o PNG).`, 'error')))
+      .catch(() => this.ngZone.run(() => this.showToast(`No se pudo leer «${file.name}». Prueba con otra foto (JPG o PNG).`, 'error')))
       .finally(() => this.ngZone.run(() => {
         this.newRoomPhotosProcessing--;
         this.cdr.detectChanges();
@@ -1403,7 +1403,7 @@ export class App implements OnInit {
   }
 
   /**
-   * Fotos en el orden en que se mostrar?n. La primera es la portada del cat?logo:
+   * Fotos en el orden en que se mostrarán. La primera es la portada del catálogo:
    * el cuarto para quien busca un cuarto; la fachada para casas y departamentos.
    */
   private buildNewRoomPhotos(): RoomPhoto[] {
@@ -1419,11 +1419,11 @@ export class App implements OnInit {
   submitRoomWithoutPayment(): void {
     if (this.newRoomSubmitting) return;
     if (!this.newRoomTitle.trim()) {
-      this.showToast('El t?tulo de la publicaci?n es obligatorio', 'error');
+      this.showToast('El título de la publicación es obligatorio', 'error');
       return;
     }
     if (this.newRoomPhotosProcessing > 0) {
-      this.showToast('Espera a que terminen de cargar las fotograf?as.', 'info');
+      this.showToast('Espera a que terminen de cargar las fotografías.', 'info');
       return;
     }
     if (this.newRoomMissingRequired.length) {
@@ -1441,7 +1441,7 @@ export class App implements OnInit {
     }
     if (this.newRoomPropertyMode === 'manual') {
       if (!this.manualPropertyTitle.trim() || !this.manualPropertyAddress.trim()) {
-        this.showToast('Ingresa el nombre del inmueble y la direcci?n.', 'error');
+        this.showToast('Ingresa el nombre del inmueble y la dirección.', 'error');
         return;
       }
       this.newRoomSubmitting = true;
@@ -1449,7 +1449,7 @@ export class App implements OnInit {
         title: this.manualPropertyTitle.trim(),
         description: `Inmueble ubicado en ${this.manualPropertyDistrict}, Abancay`,
         address: `${this.manualPropertyAddress.trim()} (${this.manualPropertyDistrict})`,
-        city: 'Abancay', country: 'Per?',
+        city: 'Abancay', country: 'Perú',
         ...(this.manualPropertyPoint ?? {})
       }).subscribe({
         next: res => {
@@ -1507,11 +1507,11 @@ export class App implements OnInit {
         this.newRoomSubmitting = false;
         if (res.success) {
           this.closeNewRoomModal();
-          this.showToast('Publicaci?n enviada para revisi?n del administrador. A?n no aparece en el cat?logo.', 'success');
+          this.showToast('Publicación enviada para revisión del administrador. Aún no aparece en el catálogo.', 'success');
           this.loadRooms();
           this.loadOwnerData();
         } else {
-          this.showToast(res.message || 'No se pudo registrar la publicaci?n.', 'error');
+          this.showToast(res.message || 'No se pudo registrar la publicación.', 'error');
         }
       },
       error: err => {
@@ -1530,10 +1530,10 @@ export class App implements OnInit {
   // ==========================================
   // PAGOS CON MERCADO PAGO (CHECKOUT PRO)
   // El frontend solo redirige a Mercado Pago y pide al backend confirmar el pago;
-  // nunca decide por s? mismo si un pago fue aprobado.
+  // nunca decide por sí mismo si un pago fue aprobado.
   // ==========================================
 
-  /** Una reserva se paga cuando el propietario ya la aprob? y a?n no est? pagada. */
+  /** Una reserva se paga cuando el propietario ya la aprobó y aún no está pagada. */
   canPayBooking(booking: Booking): boolean {
     return booking.status === 'CONFIRMED' && booking.paymentStatus !== 'COMPLETED';
   }
@@ -1573,11 +1573,11 @@ export class App implements OnInit {
     this.mpService.clearReturnParams();
 
     if (!result.paymentId) {
-      this.showToast('No se complet? el pago. Puedes intentarlo de nuevo cuando quieras.', 'info');
+      this.showToast('No se completó el pago. Puedes intentarlo de nuevo cuando quieras.', 'info');
       return;
     }
     if (!this.auth.isLoggedIn()) {
-      this.showToast('Inicia sesi?n para ver el resultado de tu pago.', 'info');
+      this.showToast('Inicia sesión para ver el resultado de tu pago.', 'info');
       return;
     }
 
@@ -1597,8 +1597,8 @@ export class App implements OnInit {
         }
         this.loadRooms();
         const messages: Record<string, [string, 'success' | 'error' | 'info']> = {
-          COMPLETED: ['?Pago acreditado por Mercado Pago!', 'success'],
-          PENDING: ['Tu pago est? pendiente. Te avisaremos cuando Mercado Pago lo acredite.', 'info'],
+          COMPLETED: ['¡Pago acreditado por Mercado Pago!', 'success'],
+          PENDING: ['Tu pago está pendiente. Te avisaremos cuando Mercado Pago lo acredite.', 'info'],
           FAILED: ['El pago no fue aprobado. Puedes intentarlo con otro medio de pago.', 'error'],
           REFUNDED: ['Este pago fue reembolsado.', 'info']
         };
@@ -1613,13 +1613,13 @@ export class App implements OnInit {
   }
 
   private paymentErrorMessage(err: any): string {
-    if (err?.status === 503) return 'Los pagos en l?nea a?n no est?n disponibles. Intenta m?s tarde.';
-    if (err?.status === 502) return 'Mercado Pago no respondi?. Intenta nuevamente en unos minutos.';
-    return err?.error?.message || 'No se pudo procesar el pago. Verifica tu conexi?n.';
+    if (err?.status === 503) return 'Los pagos en línea aún no están disponibles. Intenta más tarde.';
+    if (err?.status === 502) return 'Mercado Pago no respondió. Intenta nuevamente en unos minutos.';
+    return err?.error?.message || 'No se pudo procesar el pago. Verifica tu conexión.';
   }
 
   // ==========================================
-  // GESTI?N DE PUBLICACIONES DEL PROPIETARIO (VER, EDITAR Y QUITAR)
+  // GESTIÓN DE PUBLICACIONES DEL PROPIETARIO (VER, EDITAR Y QUITAR)
   // ==========================================
   openOwnerEditRoomModal(room: Room): void {
     this.ownerEditingRoom = room;
@@ -1653,7 +1653,7 @@ export class App implements OnInit {
   saveOwnerEditRoom(): void {
     if (!this.ownerEditingRoom) return;
     if (!this.ownerEditTitle.trim()) {
-      this.showToast('El t?tulo del cuarto es obligatorio', 'error');
+      this.showToast('El título del cuarto es obligatorio', 'error');
       return;
     }
     const forSale = isForSale(this.ownerEditingRoom);
@@ -1666,7 +1666,7 @@ export class App implements OnInit {
       return;
     }
     if (this.ownerEditPhotosProcessing > 0) {
-      this.showToast('Espera a que terminen de cargar las fotograf?as.', 'info');
+      this.showToast('Espera a que terminen de cargar las fotografías.', 'info');
       return;
     }
     const photos = this.ownerEditPhotos;
@@ -1697,15 +1697,15 @@ export class App implements OnInit {
         this.ownerEditSaving = false;
         if (res.success) {
           const title = this.ownerEditTitle.trim();
-          this.closeOwnerEditRoomModal(); // limpia el formulario, incluido el t?tulo
-          this.showToast(`Publicaci?n ?${title}? actualizada.`, 'success');
+          this.closeOwnerEditRoomModal(); // limpia el formulario, incluido el título
+          this.showToast(`Publicación «${title}» actualizada.`, 'success');
           this.loadOwnerData();
           this.loadRooms();
         }
       },
       error: err => {
         this.ownerEditSaving = false;
-        this.showToast(apiErrorMessage(err, 'No se pudo actualizar la publicaci?n.'), 'error');
+        this.showToast(apiErrorMessage(err, 'No se pudo actualizar la publicación.'), 'error');
       }
     });
   }
@@ -1730,20 +1730,20 @@ export class App implements OnInit {
         this.ownerDeletingLoading = false;
         if (res.success) {
           this.closeOwnerDeleteRoomModal();
-          this.showToast(`Publicaci?n "${roomTitle}" quitada exitosamente del sistema`, 'info');
+          this.showToast(`Publicación "${roomTitle}" quitada exitosamente del sistema`, 'info');
           this.loadOwnerData();
           this.loadRooms();
         }
       },
       error: err => {
         this.ownerDeletingLoading = false;
-        this.showToast(apiErrorMessage(err, 'No se pudo quitar la publicaci?n. Int?ntalo nuevamente.'), 'error');
+        this.showToast(apiErrorMessage(err, 'No se pudo quitar la publicación. Inténtalo nuevamente.'), 'error');
       }
     });
   }
 
   // ==========================================
-  // MODO ADMINISTRADOR GENERAL (ABANCAY, APUR?MAC)
+  // MODO ADMINISTRADOR GENERAL (ABANCAY, APURÍMAC)
   // ==========================================
   loadAdminData(): void {
     if (!this.auth.isAdmin()) return;
@@ -1815,7 +1815,7 @@ export class App implements OnInit {
     this.api.approveRoom(room.id).subscribe({
       next: res => {
         if (res.success) {
-          this.showToast(`?Anuncio "${room.title}" aprobado y publicado en Abancay!`, 'success');
+          this.showToast(`¡Anuncio "${room.title}" aprobado y publicado en Abancay!`, 'success');
           this.loadAdminData();
           this.loadRooms();
         }
@@ -1828,7 +1828,7 @@ export class App implements OnInit {
   }
 
   rejectRoom(room: Room): void {
-    const reason = prompt('Motivo del rechazo de publicaci?n:', 'Comprobante Yape/Plin no verificado o datos incompletos');
+    const reason = prompt('Motivo del rechazo de publicación:', 'Comprobante Yape/Plin no verificado o datos incompletos');
     if (reason === null) return;
 
     this.api.rejectRoom(room.id, reason).subscribe({
@@ -1847,7 +1847,7 @@ export class App implements OnInit {
   }
 
   // ==========================================
-  // GESTI?N CRUD DE ANUNCIOS Y REPORTES (ADMIN GENERAL)
+  // GESTIÓN CRUD DE ANUNCIOS Y REPORTES (ADMIN GENERAL)
   // ==========================================
   get filteredAdminRooms(): Room[] {
     const kw = (this.adminSearchKeyword || '').trim().toLowerCase();
@@ -1893,7 +1893,7 @@ export class App implements OnInit {
 
     const utea = rooms.filter(r => {
       const txt = `${r.propertyAddress || ''} ${r.propertyCity || ''} ${r.title || ''}`.toLowerCase();
-      return txt.includes('utea') || txt.includes('am?rica') || txt.includes('americas');
+      return txt.includes('utea') || txt.includes('américa') || txt.includes('americas');
     }).length;
 
     const unamba = rooms.filter(r => {
@@ -1943,7 +1943,7 @@ export class App implements OnInit {
   saveAdminEditRoom(): void {
     if (!this.adminEditingRoom) return;
     if (!this.adminEditTitle.trim()) {
-      this.showToast('El t?tulo del anuncio es obligatorio', 'error');
+      this.showToast('El título del anuncio es obligatorio', 'error');
       return;
     }
     this.adminEditSaving = true;
@@ -1964,7 +1964,7 @@ export class App implements OnInit {
         this.adminEditSaving = false;
         if (res.success) {
           this.closeAdminEditModal();
-          this.showToast(`?Anuncio #${roomId} actualizado correctamente por el Administrador!`, 'success');
+          this.showToast(`¡Anuncio #${roomId} actualizado correctamente por el Administrador!`, 'success');
           this.loadAdminData();
           this.loadRooms();
         }
@@ -2002,7 +2002,7 @@ export class App implements OnInit {
       },
       error: err => {
         this.adminDeletingLoading = false;
-        this.showToast(apiErrorMessage(err, 'No se pudo eliminar el anuncio. Int?ntalo nuevamente.'), 'error');
+        this.showToast(apiErrorMessage(err, 'No se pudo eliminar el anuncio. Inténtalo nuevamente.'), 'error');
       }
     });
   }
@@ -2012,7 +2012,7 @@ export class App implements OnInit {
   }
 
   // ==========================================
-  // EXPORTACI?N DE AUDITOR?A DETALLADA (PDF & EXCEL)
+  // EXPORTACIÓN DE AUDITORÍA DETALLADA (PDF & EXCEL)
   // ==========================================
   exportInventoryToExcel(): void {
     const rooms = this.adminAllRooms();
@@ -2053,18 +2053,18 @@ export class App implements OnInit {
       </head>
       <body>
         <table>
-          <tr><td colspan="8" class="title">ROOMIGO - AUDITOR?A DETALLADA DEL INVENTARIO GENERAL</td></tr>
-          <tr><td colspan="8" class="subtitle">Provincia de Abancay, Regi?n Apur?mac ? Fecha de emisi?n: ${dateStr} ${timeStr} ? Total registros: ${rooms.length} cuartos</td></tr>
+          <tr><td colspan="8" class="title">ROOMIGO - AUDITORÍA DETALLADA DEL INVENTARIO GENERAL</td></tr>
+          <tr><td colspan="8" class="subtitle">Provincia de Abancay, Región Apurímac • Fecha de emisión: ${dateStr} ${timeStr} • Total registros: ${rooms.length} cuartos</td></tr>
           <tr><td colspan="8"></td></tr>
           <thead>
             <tr>
               <th style="width: 70px; text-align: center;">ID</th>
-              <th style="width: 260px;">Habitaci?n / Inmueble</th>
+              <th style="width: 260px;">Habitación / Inmueble</th>
               <th style="width: 190px;">Propietario</th>
-              <th style="width: 240px;">Direcci?n en Abancay</th>
+              <th style="width: 240px;">Dirección en Abancay</th>
               <th style="width: 130px; text-align: right;">Precio / Mes (PEN)</th>
               <th style="width: 110px; text-align: center;">Billetera</th>
-              <th style="width: 140px; text-align: center;">C?digo Op.</th>
+              <th style="width: 140px; text-align: center;">Código Op.</th>
               <th style="width: 130px; text-align: center;">Estado</th>
             </tr>
           </thead>
@@ -2110,7 +2110,7 @@ export class App implements OnInit {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    this.showToast('Auditor?a del Inventario exportada a Excel exitosamente', 'success');
+    this.showToast('Auditoría del Inventario exportada a Excel exitosamente', 'success');
   }
 
   exportInventoryToPdf(): void {
@@ -2165,7 +2165,7 @@ export class App implements OnInit {
       <html lang="es">
       <head>
         <meta charset="utf-8">
-        <title>Auditor?a del Inventario General - RoomiGo</title>
+        <title>Auditoría del Inventario General - RoomiGo</title>
         <style>
           @page {
             size: A4 landscape;
@@ -2296,13 +2296,13 @@ export class App implements OnInit {
       <body>
         <div class="header-bar">
           <div>
-            <div class="brand-title">ROOMIGO ? APUR?MAC</div>
-            <div class="brand-subtitle">Auditor?a Detallada del Inventario General de Cuartos y Alojamiento</div>
+            <div class="brand-title">ROOMIGO • APURÍMAC</div>
+            <div class="brand-subtitle">Auditoría Detallada del Inventario General de Cuartos y Alojamiento</div>
           </div>
           <div class="meta-info">
             <div>Fecha: <strong>${dateFormatted} - ${timeFormatted}</strong></div>
             <div>Emitido por: <strong>${adminName}</strong></div>
-            <div>Jurisdicci?n: <strong>Provincia de Abancay, Regi?n Apur?mac</strong></div>
+            <div>Jurisdicción: <strong>Provincia de Abancay, Región Apurímac</strong></div>
           </div>
         </div>
 
@@ -2310,7 +2310,7 @@ export class App implements OnInit {
           <div class="summary-item">Total Registros: <strong>${rooms.length} habitaciones</strong></div>
           <div class="summary-item">Disponibles: <strong>${this.adminReportStats.available}</strong></div>
           <div class="summary-item">Ocupados: <strong>${this.adminReportStats.occupied}</strong></div>
-          <div class="summary-item">Recaudaci?n Tarifas (S/. 15): <strong>S/. ${this.adminReportStats.feesCollected}.00</strong></div>
+          <div class="summary-item">Recaudación Tarifas (S/. 15): <strong>S/. ${this.adminReportStats.feesCollected}.00</strong></div>
           <div class="summary-item">Base de Datos: <strong>PostgreSQL</strong></div>
         </div>
 
@@ -2318,12 +2318,12 @@ export class App implements OnInit {
           <thead>
             <tr>
               <th style="width: 5%; text-align: center;">ID</th>
-              <th style="width: 25%;">Habitaci?n / Inmueble</th>
+              <th style="width: 25%;">Habitación / Inmueble</th>
               <th style="width: 18%;">Propietario</th>
-              <th style="width: 20%;">Direcci?n (Abancay)</th>
+              <th style="width: 20%;">Dirección (Abancay)</th>
               <th style="width: 10%; text-align: right;">Precio / Mes</th>
               <th style="width: 7%; text-align: center;">Billetera</th>
-              <th style="width: 8%; text-align: center;">C?digo Op.</th>
+              <th style="width: 8%; text-align: center;">Código Op.</th>
               <th style="width: 7%; text-align: center;">Estado</th>
             </tr>
           </thead>
@@ -2333,8 +2333,8 @@ export class App implements OnInit {
         </table>
 
         <div class="footer-sign">
-          <div>Documento emitido electr?nicamente desde la plataforma oficial RoomiGo. V?lido para control y auditor?a general.</div>
-          <div>P?gina 1 de 1</div>
+          <div>Documento emitido electrónicamente desde la plataforma oficial RoomiGo. Válido para control y auditoría general.</div>
+          <div>Página 1 de 1</div>
         </div>
 
         <script>
@@ -2354,7 +2354,7 @@ export class App implements OnInit {
   }
 
   // ==========================================
-  // CONFIGURACI?N MANUAL DE UBICACI?N (ADMIN GENERAL)
+  // CONFIGURACIÓN MANUAL DE UBICACIÓN (ADMIN GENERAL)
   // ==========================================
   openEditLocationModal(room: Room): void {
     this.editLocationRoom = room;
@@ -2395,8 +2395,8 @@ export class App implements OnInit {
     } else if (zone === 'utea') {
       this.editLatitude = '-13.6385';
       this.editLongitude = '-72.8860';
-      this.editDistrict = 'Las Am?ricas (UTEA)';
-      if (!this.editAddress) this.editAddress = 'Av. Per? cuadra 3 cerca a UTEA';
+      this.editDistrict = 'Las Américas (UTEA)';
+      if (!this.editAddress) this.editAddress = 'Av. Perú cuadra 3 cerca a UTEA';
     } else if (zone === 'tamburco') {
       this.editLatitude = '-13.6150';
       this.editLongitude = '-72.8700';
@@ -2413,7 +2413,7 @@ export class App implements OnInit {
   saveRoomLocation(): void {
     if (!this.editLocationRoom) return;
     if (!this.editAddress.trim()) {
-      this.showToast('Ingresa la direcci?n o calle del cuarto en Abancay', 'error');
+      this.showToast('Ingresa la dirección o calle del cuarto en Abancay', 'error');
       return;
     }
 
@@ -2434,14 +2434,14 @@ export class App implements OnInit {
         this.editLocationSaving = false;
         if (res.success) {
           this.closeEditLocationModal();
-          this.showToast(`?Ubicaci?n del cuarto #${roomId} fijada manualmente con ?xito!`, 'success');
+          this.showToast(`¡Ubicación del cuarto #${roomId} fijada manualmente con éxito!`, 'success');
           this.loadAdminData();
           this.loadRooms();
         }
       },
       error: err => {
         this.editLocationSaving = false;
-        const msg = err.error?.message || 'Error al actualizar la ubicaci?n manual';
+        const msg = err.error?.message || 'Error al actualizar la ubicación manual';
         this.showToast(msg, 'error');
       }
     });
@@ -2566,7 +2566,7 @@ export class App implements OnInit {
   }
 
   authPasswordHasUppercase(): boolean {
-    return /[A-Z???????]/.test(this.authPassword);
+    return /[A-ZÁÉÍÓÚÜÑ]/.test(this.authPassword);
   }
 
   authPasswordHasNumber(): boolean {
@@ -2574,7 +2574,7 @@ export class App implements OnInit {
   }
 
   authPasswordHasSpecialCharacter(): boolean {
-    return /[^A-Za-z??????????????\d\s]/.test(this.authPassword);
+    return /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\d\s]/.test(this.authPassword);
   }
 
   authPasswordIsValid(): boolean {
@@ -2611,11 +2611,11 @@ export class App implements OnInit {
       if (!firstName || firstName.length < 2 || firstName.length > 50) errors.firstName = 'Por favor, ingresa tu nombre.';
       if (!lastName || lastName.length < 2 || lastName.length > 50) errors.lastName = 'Por favor, ingresa tu apellido.';
       if (!this.authRole) errors.role = 'Selecciona si buscas cuarto o tienes cuartos.';
-      if (!/^\d{9}$/.test(phone)) errors.phone = 'Ingresa tu n?mero de celular de 9 d?gitos.';
-      if (!this.isAllowedEmail(emailVal)) errors.email = 'Ingresa un correo electr?nico v?lido.';
-      if (!this.authPasswordIsValid()) errors.password = 'La contrase?a debe cumplir con los 4 requisitos de seguridad.';
-      if (!this.authConfirmPassword) errors.confirmPassword = 'Confirma tu contrase?a.';
-      else if (passwordVal !== this.authConfirmPassword) errors.confirmPassword = 'Las contrase?as no coinciden';
+      if (!/^\d{9}$/.test(phone)) errors.phone = 'Ingresa tu número de celular de 9 dígitos.';
+      if (!this.isAllowedEmail(emailVal)) errors.email = 'Ingresa un correo electrónico válido.';
+      if (!this.authPasswordIsValid()) errors.password = 'La contraseña debe cumplir con los 4 requisitos de seguridad.';
+      if (!this.authConfirmPassword) errors.confirmPassword = 'Confirma tu contraseña.';
+      else if (passwordVal !== this.authConfirmPassword) errors.confirmPassword = 'Las contraseñas no coinciden';
 
       if (errors.phone) errors.phone = 'Ingresa tu n\u00famero de celular de 9 d\u00edgitos.';
       if (errors.email) errors.email = 'Ingresa un correo electr\u00f3nico v\u00e1lido.';
@@ -2629,21 +2629,21 @@ export class App implements OnInit {
       this.authFieldErrors = {};
     }
 
-    // Validaci?n r?pida e instant?nea de campos requeridos
+    // Validación rápida e instantánea de campos requeridos
     if (!emailVal && !passwordVal) {
       this.authError = isRegister
-        ? 'Por favor ingresa tu correo y contrase?a para crear tu cuenta.'
-        : 'Por favor ingresa tu correo y contrase?a.';
+        ? 'Por favor ingresa tu correo y contraseña para crear tu cuenta.'
+        : 'Por favor ingresa tu correo y contraseña.';
       return;
     }
     if (!emailVal) {
-      this.authError = 'Por favor ingresa tu correo electr?nico.';
+      this.authError = 'Por favor ingresa tu correo electrónico.';
       return;
     }
-    // Validaci?n b?sica de formato de correo
+    // Validación básica de formato de correo
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(emailVal)) {
-      this.authError = 'El formato del correo electr?nico no es v?lido.';
+      this.authError = 'El formato del correo electrónico no es válido.';
       return;
     }
     if (!this.isAllowedEmail(emailVal)) {
@@ -2651,7 +2651,7 @@ export class App implements OnInit {
       return;
     }
     if (!passwordVal) {
-      this.authError = 'Por favor ingresa tu contrase?a.';
+      this.authError = 'Por favor ingresa tu contraseña.';
       return;
     }
 
@@ -2671,19 +2671,19 @@ export class App implements OnInit {
         return;
       }
       if (passwordVal.length < 8) {
-        this.authError = 'La contrase?a debe tener al menos 8 caracteres.';
+        this.authError = 'La contraseña debe tener al menos 8 caracteres.';
         return;
       }
       if (!this.authPasswordIsValid()) {
-        this.authError = 'La contrase?a debe tener 8 caracteres e incluir una may?scula, un n?mero y un s?mbolo.';
+        this.authError = 'La contraseña debe tener 8 caracteres e incluir una mayúscula, un número y un símbolo.';
         return;
       }
       if (!this.authConfirmPassword) {
-        this.authError = 'Por favor confirma tu contrase?a.';
+        this.authError = 'Por favor confirma tu contraseña.';
         return;
       }
       if (passwordVal !== this.authConfirmPassword) {
-        this.authError = 'Las contrase?as no coinciden. Por favor verifica ambos campos.';
+        this.authError = 'Las contraseñas no coinciden. Por favor verifica ambos campos.';
         return;
       }
     }
@@ -2696,7 +2696,7 @@ export class App implements OnInit {
           if (res.success) {
             // Limpieza estricta de formularios y seguridad (no guardar correos ni claves en memoria de formulario)
             this.closeAuth();
-            this.showToast(`?Bienvenido de nuevo, ${res.data.user.firstName}!`, 'success');
+            this.showToast(`¡Bienvenido de nuevo, ${res.data.user.firstName}!`, 'success');
             if (this.auth.isAdmin()) {
               this.activeTab.set('admin-panel');
               this.loadAdminData();
@@ -2711,11 +2711,11 @@ export class App implements OnInit {
         },
         error: err => {
           this.authLoading = false;
-          if (err.status === 401 && err.error?.message === 'Verifica tu correo electr?nico antes de iniciar sesi?n.') {
+          if (err.status === 401 && err.error?.message === 'Verifica tu correo electrónico antes de iniciar sesión.') {
             this.openEmailVerification(emailVal);
             return;
           }
-          this.authError = apiErrorMessage(err, 'Correo o contrase?a incorrectos');
+          this.authError = apiErrorMessage(err, 'Correo o contraseña incorrectos');
           this.cdr.markForCheck();
         }
       });
@@ -2733,14 +2733,14 @@ export class App implements OnInit {
           if (res.success) {
             this.openEmailVerification(emailVal);
           } else {
-            this.authError = res.message || 'No se pudo completar el registro. Int?ntalo nuevamente.';
+            this.authError = res.message || 'No se pudo completar el registro. Inténtalo nuevamente.';
           }
         },
         error: err => {
           this.authLoading = false;
           const details = err.error?.errors?.join(', ');
           this.authError = err.status === 409
-            ? (err.error?.message || 'Este correo ya est? registrado. Inicia sesi?n o utiliza otro correo.')
+            ? (err.error?.message || 'Este correo ya está registrado. Inicia sesión o utiliza otro correo.')
             : (details || err.error?.message || 'Error al registrar la cuenta');
         }
       });
@@ -2748,7 +2748,7 @@ export class App implements OnInit {
   }
 
   // ==========================================
-  // RECUPERACI?N DE CONTRASE?AS FUNCIONAL
+  // RECUPERACIÓN DE CONTRASEÑAS FUNCIONAL
   // ==========================================
   private openEmailVerification(email: string): void {
     this.authEmail = email;
@@ -2767,19 +2767,19 @@ export class App implements OnInit {
     if (this.authLoading) return;
     this.authError = '';
     this.authSuccessMessage = '';
-    if (!/^[0-9]{6}$/.test(this.authOtpCode)) { this.authError = 'Ingresa los 6 d?gitos del c?digo.'; return; }
+    if (!/^[0-9]{6}$/.test(this.authOtpCode)) { this.authError = 'Ingresa los 6 dígitos del código.'; return; }
     this.authLoading = true;
     const email = this.authEmail.trim();
     this.auth.verifyOtp(email, this.authOtpCode).subscribe({
       next: () => {
         this.authLoading = false;
         this.openSignInPage(email);
-        this.authSuccessMessage = '?Cuenta verificada! Ya puedes iniciar sesi?n.';
+        this.authSuccessMessage = '¡Cuenta verificada! Ya puedes iniciar sesión.';
         this.cdr.markForCheck();
       },
       error: err => {
         this.authLoading = false;
-        this.authError = apiErrorMessage(err, 'No se pudo verificar el c?digo.');
+        this.authError = apiErrorMessage(err, 'No se pudo verificar el código.');
         this.cdr.markForCheck();
       }
     });
@@ -2793,12 +2793,12 @@ export class App implements OnInit {
     this.auth.resendOtp(this.authEmail.trim()).subscribe({
       next: () => {
         this.authLoading = false;
-        this.authSuccessMessage = 'Si tu cuenta est? pendiente, enviamos un c?digo nuevo.';
+        this.authSuccessMessage = 'Si tu cuenta está pendiente, enviamos un código nuevo.';
         this.cdr.markForCheck();
       },
       error: err => {
         this.authLoading = false;
-        this.authError = apiErrorMessage(err, 'No se pudo reenviar el c?digo.');
+        this.authError = apiErrorMessage(err, 'No se pudo reenviar el código.');
         this.cdr.markForCheck();
       }
     });
@@ -2820,7 +2820,7 @@ export class App implements OnInit {
     this.authError = '';
     this.authResetSuccessMessage = '';
     if (!this.authResetEmail.trim() || !this.authResetEmail.includes('@')) {
-      this.authError = 'Por favor ingresa un correo electr?nico v?lido.';
+      this.authError = 'Por favor ingresa un correo electrónico válido.';
       return;
     }
 
@@ -2838,7 +2838,7 @@ export class App implements OnInit {
       },
       error: err => {
         this.authResetLoading = false;
-        this.authError = apiErrorMessage(err, 'No se pudo enviar el c?digo. Int?ntalo de nuevo.');
+        this.authError = apiErrorMessage(err, 'No se pudo enviar el código. Inténtalo de nuevo.');
         this.cdr.markForCheck();
       }
     });
@@ -2849,7 +2849,7 @@ export class App implements OnInit {
     this.authResetSuccessMessage = '';
 
     if (!this.authResetCode.trim() || this.authResetCode.trim().length !== 6) {
-      this.authError = 'Ingresa el c?digo de 6 d?gitos que fue enviado a tu correo.';
+      this.authError = 'Ingresa el código de 6 dígitos que fue enviado a tu correo.';
       return;
     }
 
@@ -2860,7 +2860,7 @@ export class App implements OnInit {
     }
 
     if (this.authNewPassword !== this.authConfirmPassword) {
-      this.authError = 'Las contrase?as no coinciden. Por favor verif?calas.';
+      this.authError = 'Las contraseñas no coinciden. Por favor verifícalas.';
       return;
     }
 
@@ -2870,14 +2870,14 @@ export class App implements OnInit {
         this.authResetLoading = false;
         if (res.success) {
           this.openSignInPage(this.authResetEmail.trim());
-          this.showToast(res.message || 'Tu contrase?a se actualiz?. Ya puedes iniciar sesi?n.', 'success');
+          this.showToast(res.message || 'Tu contraseña se actualizó. Ya puedes iniciar sesión.', 'success');
         } else {
           this.authError = res.message;
         }
       },
       error: err => {
         this.authResetLoading = false;
-        this.authError = apiErrorMessage(err, 'No se pudo restablecer la contrase?a.');
+        this.authError = apiErrorMessage(err, 'No se pudo restablecer la contraseña.');
         this.cdr.markForCheck();
       }
     });
@@ -2895,13 +2895,13 @@ export class App implements OnInit {
       this.authPhone = profile.phone;
       this.authEmailVerifiedByGoogle = true;
       this.authError = '';
-      this.authSuccessMessage = 'Correo verificado con Google. Completa los dem?s campos para crear tu cuenta.';
+      this.authSuccessMessage = 'Correo verificado con Google. Completa los demás campos para crear tu cuenta.';
       this.showAuthModal.set(true);
       this.cdr.markForCheck();
     });
     this.googleAuth.signedIn.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(({ user, isNew }) => {
       this.closeAuth();
-      this.showToast(isNew ? `?Bienvenido a RoomiGo, ${user.firstName}!` : `?Bienvenido de nuevo, ${user.firstName}!`, 'success');
+      this.showToast(isNew ? `¡Bienvenido a RoomiGo, ${user.firstName}!` : `¡Bienvenido de nuevo, ${user.firstName}!`, 'success');
       if (this.auth.isAdmin()) {
         this.activeTab.set('admin-panel');
         this.loadAdminData();
@@ -2925,11 +2925,11 @@ export class App implements OnInit {
     this.auth.logout();
     this.googleAuth.forgetAutoSelect();
     this.activeTab.set('explore');
-    this.showToast('Has cerrado sesi?n correctamente', 'success');
+    this.showToast('Has cerrado sesión correctamente', 'success');
   }
 
   // ==========================================
-  // MI CUENTA (p?gina /cuenta; el formulario vive en AccountComponent)
+  // MI CUENTA (página /cuenta; el formulario vive en AccountComponent)
   // ==========================================
   openAccountPage(): void {
     this.mobileMenuOpen.set(false);
@@ -2943,7 +2943,7 @@ export class App implements OnInit {
   readonly showSettingsModal = signal<boolean>(false);
   readonly notificationsOpen = signal<boolean>(true);
 
-  /** Tras cambiar de modo en Configuraci?n: si estaba en un panel, abre el del modo nuevo. */
+  /** Tras cambiar de modo en Configuración: si estaba en un panel, abre el del modo nuevo. */
   openPanelForCurrentRole(): void {
     const tab = this.activeTab();
     if (tab !== 'owner-panel' && tab !== 'my-bookings') return;
@@ -3077,14 +3077,13 @@ export class App implements OnInit {
     if (!this.auth.isLoggedIn()) {
       this.authRole = 'ROLE_OWNER';
       this.openRegistration();
-      this.showToast('Reg?strate o inicia sesi?n como Propietario para publicar tu inmueble', 'info');
+      this.showToast('Regístrate o inicia sesión como Propietario para publicar tu inmueble', 'info');
       return;
     }
     if (!this.auth.isOwner()) {
-      this.showToast('Tu cuenta actual es de Inquilino. Inicia sesi?n como Propietario para publicar inmuebles.', 'info');
+      this.showToast('Tu cuenta actual es de Inquilino. Inicia sesión como Propietario para publicar inmuebles.', 'info');
       return;
     }
     this.openNewRoomModal();
   }
 }
-
