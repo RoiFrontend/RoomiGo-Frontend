@@ -132,7 +132,7 @@
       </div>
 
       @if (app.loadingRooms()) {
-        <div class="rg-catalog-state" role="status">
+        <div class="rg-catalog-state rg-catalog-state--loading" role="status">
           <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
           <span>Buscando inmuebles disponibles...</span>
         </div>
@@ -148,7 +148,7 @@
           @for (room of paginatedRooms; track room.id) {
             <article class="rg-property-card">
               <button class="rg-property-card__photo" type="button" (click)="app.openRoomPage(room)"
-                [attr.aria-label]="'Ver ' + room.title">
+                [attr.aria-label]="(app.isForSale(room) ? 'En venta' : 'En alquiler') + ': ver ' + room.title">
                 @if (room.mainImageUrl) {
                   <img [src]="room.mainImageUrl" [alt]="room.title" loading="lazy">
                 } @else {
@@ -171,7 +171,7 @@
                   <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                   {{ room.propertyAddress || 'Ubicación por confirmar' }} · {{ room.propertyCity || 'Abancay' }}
                 </p>
-                <button class="rg-property-card__title" type="button" (click)="app.openRoomPage(room)">{{ room.title }}</button>
+                <a class="rg-property-card__title" [href]="'/inmueble/' + room.id" (click)="$event.preventDefault(); app.openRoomPage(room)">{{ room.title }}</a>
                 <p class="rg-property-card__segment">
                   <i [class]="app.roomTypeIcon(room.roomType)" aria-hidden="true"></i>
                   {{ app.getRoomTypeName(room.roomType) }} <span aria-hidden="true">·</span> {{ app.audienceLabel(room.roomType) }}

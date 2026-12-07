@@ -51,7 +51,7 @@
             <img
               [src]="room.mainImageUrl || roomFallbackImages[roomIndex % roomFallbackImages.length]"
               [alt]="'Habitación: ' + room.title"
-              loading="lazy">
+              loading="lazy" decoding="async" fetchpriority="low" width="800" height="600">
             <button class="rg-room-heart" type="button" (click)="app.toggleFavorite(room); $event.stopPropagation()"
               [class.is-favorite]="app.isFavorite(room.id)"
               [attr.aria-label]="app.isFavorite(room.id) ? 'Quitar ' + room.title + ' de favoritos' : 'Guardar ' + room.title + ' en favoritos'"
@@ -64,7 +64,7 @@
           </div>
           <div class="rg-room-details">
             <p class="rg-room-location">{{ room.propertyAddress || (room.propertyDistrict ? (room.propertyDistrict + ', Abancay') : (room.propertyCity || 'Abancay')) }}</p>
-            <h3>{{ room.title }}</h3>
+            <h3><a class="rg-room-link" [href]="'/inmueble/' + room.id" (click)="$event.preventDefault()">{{ room.title }}</a></h3>
             <p class="rg-room-meta">
               <span>{{ app.getRoomTypeName(room.roomType) }}</span>
               @if (room.privateBathroom) { <span>Baño privado</span> }

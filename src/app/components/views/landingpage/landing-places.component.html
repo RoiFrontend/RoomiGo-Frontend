@@ -7,7 +7,7 @@
       </div>
       <div class="rg-neighborhood-grid">
         <button class="rg-neighborhood-card" type="button" (click)="app.applyChipFilter('centro'); app.scrollToSection('cuartos-section')">
-          <span class="rg-neighborhood-image"><img src="/images/landing/abancay-centro.jpg" alt="Plaza de Armas de Abancay" loading="lazy"><span class="rg-reference-photo">Foto de referencia</span></span>
+          <span class="rg-neighborhood-image"><picture><source type="image/webp" srcset="/images/landing/abancay-centro-400.webp 400w, /images/landing/abancay-centro-800.webp 800w" sizes="(max-width: 767px) 100vw, 33vw"><img src="/images/landing/abancay-centro.jpg" alt="Plaza de Armas de Abancay" loading="lazy" decoding="async" width="800" height="600" fetchpriority="low"></picture><span class="rg-reference-photo">Foto de referencia</span></span>
           <span class="rg-neighborhood-content">
             <span class="rg-neighborhood-title">Abancay centro <img src="/figma/landing/arrow-up-right.svg" alt=""></span>
             <strong>Todo a unos pasos</strong>
@@ -16,7 +16,7 @@
           </span>
         </button>
         <button class="rg-neighborhood-card" type="button" (click)="app.applyChipFilter('unamba'); app.scrollToSection('cuartos-section')">
-          <span class="rg-neighborhood-image"><img src="/images/landing/tamburco-plaza.jpg" alt="Vista de la plaza de Tamburco" loading="lazy"><span class="rg-reference-photo">Foto de referencia</span></span>
+          <span class="rg-neighborhood-image"><picture><source type="image/webp" srcset="/images/landing/tamburco-plaza-400.webp 400w, /images/landing/tamburco-plaza-800.webp 800w" sizes="(max-width: 767px) 100vw, 33vw"><img src="/images/landing/tamburco-plaza.jpg" alt="Vista de la plaza de Tamburco" loading="lazy" decoding="async" width="800" height="600" fetchpriority="low"></picture><span class="rg-reference-photo">Foto de referencia</span></span>
           <span class="rg-neighborhood-content">
             <span class="rg-neighborhood-title">Tamburco <img src="/figma/landing/arrow-up-right.svg" alt=""></span>
             <strong>Estudia, vive, conecta</strong>
@@ -25,7 +25,7 @@
           </span>
         </button>
         <button class="rg-neighborhood-card" type="button" (click)="app.applyChipFilter('patibamba'); app.scrollToSection('cuartos-section')">
-          <span class="rg-neighborhood-image"><img src="/images/landing/patibamba-instituto.jpeg" alt="Instituto Superior Tecnológico Público Abancay" loading="lazy"><span class="rg-reference-photo">Foto de referencia</span></span>
+          <span class="rg-neighborhood-image"><picture><source type="image/webp" srcset="/images/landing/patibamba-instituto-400.webp 400w, /images/landing/patibamba-instituto-800.webp 800w" sizes="(max-width: 767px) 100vw, 33vw"><img src="/images/landing/patibamba-instituto.jpeg" alt="Instituto Superior Tecnológico Público Abancay" loading="lazy" decoding="async" width="800" height="600" fetchpriority="low"></picture><span class="rg-reference-photo">Foto de referencia</span></span>
           <span class="rg-neighborhood-content">
             <span class="rg-neighborhood-title">Patibamba <img src="/figma/landing/arrow-up-right.svg" alt=""></span>
             <strong>Un ritmo más tranquilo</strong>
@@ -59,7 +59,16 @@
         <button class="rg-map-tag" [class.active]="app.activeMapZone() === 'patibamba'" [attr.aria-pressed]="app.activeMapZone() === 'patibamba'" type="button" (click)="app.exploreMapZone('patibamba')">Patibamba</button>
       </div>
       <div class="rg-map-canvas">
-        <iframe [src]="app.safeMapUrl" title="Mapa interactivo de Abancay en Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- Google Maps pesa ~480 KiB de JavaScript: se monta solo cuando el mapa entra en pantalla
+             (loading="lazy" no basta: el navegador lo descarga con mucha anticipación en móvil). -->
+        @defer (on viewport) {
+          <iframe [src]="app.safeMapUrl" title="Mapa interactivo de Abancay en Google Maps" loading="lazy" width="800" height="450" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        } @placeholder {
+          <div class="rg-map-placeholder" aria-hidden="true">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Cargando mapa de Abancay…</span>
+          </div>
+        }
       </div>
       <p class="rg-map-note">Mapa interactivo de Google · Referencias aproximadas</p>
     </div>

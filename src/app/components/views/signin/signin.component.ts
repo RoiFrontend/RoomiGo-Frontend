@@ -1,8 +1,8 @@
 import { Component, Inject, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { GoogleButtonComponent } from '../../ui/google-button/google-button.component';
 import { App } from '../../../app';
+import { GoogleButtonComponent } from '../../ui/google-button/google-button.component';
 
 @Component({
   selector: 'app-signin',

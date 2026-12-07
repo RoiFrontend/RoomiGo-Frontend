@@ -1,171 +1,177 @@
 import { Injectable, NgZone, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subject } from 'rxjs';
-import { firstValueFrom } from 'rxjs';
 import { AuthService } from './auth.service';
-import { supabase } from './supabase.client';
-import { User, UserRole } from './models';
+import { GoogleLoginResponse, User, UserRole } from './models';
 
+/** Lo mínimo de Google Identity Services que usamos (https://accounts.google.com/gsi/client). */
+interface GoogleAccountsId {
+  initialize(config: {
+    client_id: string;
+    callback: (response: { credential: string }) => void;
+    ux_mode?: 'popup' | 'redirect';
+    auto_select?: boolean;
+    cancel_on_tap_outside?: boolean;
+    context?: 'signin' | 'signup' | 'use';
+    itp_support?: boolean;
+    use_fedcm_for_button?: boolean;
+  }): void;
+  renderButton(parent: HTMLElement, options: Record<string, string | number>): void;
+  disableAutoSelect(): void;
+}
+
+declare global {
+  interface Window {
+    google?: { accounts: { id: GoogleAccountsId } };
+  }
+}
+
+const GSI_SRC = 'https://accounts.google.com/gsi/client';
+
+/** Paso intermedio de la primera vez: Google ya validó a la persona, falta el rol. */
 export interface PendingGoogleSignup {
+  credential: string;
   email: string;
   firstName: string;
   lastName: string;
   picture: string | null;
-  phone: string;
-  session: any;
 }
 
-export type GoogleAuthIntent = 'login' | 'register';
-interface SupabaseProfile {
-  id?: string; email?: string; role?: string; phone?: string; mobile_phone?: string;
-  first_name?: string; last_name?: string; firstName?: string; lastName?: string;
-  [key: string]: any;
-}
-
-/** OAuth de Google gestionado por Supabase. El navegador nunca recibe el client secret. */
+/**
+ * Inicio de sesión con Google: el botón oficial entrega un ID token firmado por Google,
+ * el backend lo verifica (POST /auth/google) y devuelve la sesión de RoomiGo.
+ * Si la cuenta no existe, primero se pide elegir inquilino o propietario.
+ */
 @Injectable({ providedIn: 'root' })
 export class GoogleAuthService {
   private readonly auth = inject(AuthService);
   private readonly zone = inject(NgZone);
-  readonly enabled = signal(true);
+
+  /** true cuando el backend tiene GOOGLE_CLIENT_ID; si no, el botón no se muestra. */
+  readonly enabled = signal(false);
   readonly loading = signal(false);
   readonly pending = signal<PendingGoogleSignup | null>(null);
   readonly pendingError = signal('');
+
+  /** Sesión iniciada: App cierra el modal, saluda y abre el panel que corresponde. */
   readonly signedIn = new Subject<{ user: User; isNew: boolean }>();
+  /** Errores fuera del paso de rol (token rechazado, cuenta suspendida, sin conexión). */
   readonly failures = new Subject<string>();
-  readonly registrationPrefill = new Subject<PendingGoogleSignup>();
+
+  private clientId = '';
+  private scriptPromise: Promise<GoogleAccountsId> | null = null;
   private initialized = false;
-  private handledSessionId = '';
-  private handlingSessionId = '';
+  /** Último pedido de dibujo por contenedor: si llegan dos seguidos (tema, activación), gana el último. */
+  private readonly renderSeq = new WeakMap<HTMLElement, number>();
 
-  constructor() { this.listenForSupabaseSession(); }
-
-  async signInWithGoogle(_intent: GoogleAuthIntent = 'login'): Promise<void> {
-    this.loading.set(true);
-    this.pendingError.set('');
-    // Empieza a despertar la API mientras la persona elige su cuenta en Google.
-    // La apertura de OAuth no espera esta petición ni depende de su resultado.
-    this.auth.googleConfig().subscribe({ error: () => {} });
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: window.location.origin,
-        queryParams: { prompt: 'select_account', access_type: 'offline' }
-      }
+  constructor() {
+    this.auth.googleConfig().subscribe({
+      next: res => {
+        this.clientId = res.data?.enabled ? res.data.clientId ?? '' : '';
+        this.enabled.set(!!this.clientId);
+      },
+      error: () => this.enabled.set(false) // sin backend no se ofrece Google
     });
-    if (error) {
-      this.loading.set(false);
-      this.failures.next('No se pudo abrir Google. Verifica las URLs autorizadas en Supabase y Google.');
-    }
   }
 
-  async completeProfile(role: UserRole, firstName: string, lastName: string, phone: string): Promise<void> {
+  /** Dibuja el botón oficial de Google dentro de `parent`. */
+  async renderButton(parent: HTMLElement, options: { text: 'signin_with' | 'signup_with' | 'continue_with'; dark: boolean }): Promise<void> {
+    if (!this.clientId) return;
+    const seq = (this.renderSeq.get(parent) ?? 0) + 1;
+    this.renderSeq.set(parent, seq);
+    const gis = await this.loadScript();
+    if (this.renderSeq.get(parent) !== seq) return; // otro pedido más reciente ya lo dibuja
+    if (!this.initialized) {
+      gis.initialize({
+        client_id: this.clientId,
+        callback: response => this.zone.run(() => this.submit(response.credential, null)),
+        ux_mode: 'popup',
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        itp_support: true,
+        use_fedcm_for_button: true
+      });
+      this.initialized = true;
+    }
+    parent.replaceChildren();
+    gis.renderButton(parent, {
+      type: 'standard',
+      theme: options.dark ? 'filled_black' : 'outline',
+      size: 'large',
+      shape: 'pill',
+      text: options.text,
+      logo_alignment: 'center',
+      locale: 'es-419',
+      width: Math.min(400, Math.max(220, Math.round(parent.clientWidth || 320)))
+    });
+  }
+
+  /** Segundo paso de la primera vez: crea la cuenta con el rol elegido. */
+  chooseRole(role: UserRole): void {
     const pending = this.pending();
     if (!pending || this.loading()) return;
-    this.loading.set(true);
-    this.pendingError.set('');
-    const profile = { id: pending.session.user.id, email: pending.email, first_name: firstName,
-      last_name: lastName, role, phone };
-    try {
-      const result = await firstValueFrom(this.auth.supabaseLogin(
-        pending.session.access_token, role, { firstName, lastName, phone }));
-      if (!result.success || !result.data?.session) throw new Error(result.message || 'Sin sesión de RoomiGo');
-      this.handledSessionId = pending.session.user.id;
-      // El perfil obligatorio ya está guardado en RoomiGo. Esta copia auxiliar
-      // en Supabase no debe retrasar el acceso al panel ni bloquear una sesión válida.
-      void this.syncProfile(profile);
-      this.loading.set(false);
-      this.pending.set(null);
-      this.signedIn.next({ user: result.data.session.user, isNew: true });
-    } catch (error) {
-      console.error('[GoogleAuth] No se pudo crear la sesión RoomiGo:', error);
-      this.loading.set(false);
-      this.pendingError.set(this.loginError(error));
-    }
+    this.submit(pending.credential, role);
   }
 
-  cancelSignup(): void { this.pending.set(null); this.pendingError.set(''); }
+  cancelSignup(): void {
+    this.pending.set(null);
+    this.pendingError.set('');
+  }
+
+  /** Al cerrar sesión, que Google no vuelva a entrar solo con la misma cuenta. */
   forgetAutoSelect(): void {
-    this.handledSessionId = '';
-    void supabase.auth.signOut();
+    window.google?.accounts.id.disableAutoSelect();
   }
 
-  private async syncProfile(profile: Record<string, unknown>): Promise<void> {
-    try {
-      const { error } = await supabase.from('profiles').upsert(profile, { onConflict: 'id' });
-      if (error) console.warn('[GoogleAuth] No se pudo sincronizar el perfil auxiliar.');
-    } catch {
-      console.warn('[GoogleAuth] No se pudo sincronizar el perfil auxiliar.');
-    }
-  }
-
-  private listenForSupabaseSession(): void {
-    if (this.initialized) return;
-    this.initialized = true;
-    supabase.auth.onAuthStateChange((event, session) => {
-      if (event !== 'SIGNED_IN' || !session) return;
-      setTimeout(() => this.zone.run(() => void this.handleSignedIn(session)), 0);
-    });
-    void supabase.auth.getSession().then(({ data }) => { if (data.session) void this.handleSignedIn(data.session); });
-  }
-
-  private async handleSignedIn(session: any): Promise<void> {
-    if (this.handledSessionId === session.user.id || this.handlingSessionId === session.user.id) return;
-    if (this.loading() && this.pending()) return;
-    this.handlingSessionId = session.user.id;
+  private submit(credential: string, role: UserRole | null): void {
     this.loading.set(true);
     this.pendingError.set('');
-    try {
-      // El backend es la fuente de la cuenta y del rol. Un usuario registrado
-      // no necesita consultar profiles antes de recibir su sesión y abrir su panel.
-      const result = await firstValueFrom(this.auth.supabaseLogin(session.access_token, null));
-      if (!result.success || !result.data) throw new Error(result.message || 'Sin respuesta de RoomiGo');
-      if (result.data.session) {
-        this.handledSessionId = session.user.id;
-        this.pending.set(null);
-        this.signedIn.next({ user: result.data.session.user, isNew: false });
-        return;
+    this.auth.googleLogin(credential, role).subscribe({
+      next: res => {
+        this.loading.set(false);
+        this.handleResponse(credential, res.data, role !== null);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.loading.set(false);
+        const message = err.error?.message
+          || (err.status === 0 ? 'No hay conexión con el servidor. Inténtalo en un momento.' : 'No pudimos iniciar sesión con Google.');
+        if (this.pending()) {
+          this.pendingError.set(message);
+        } else {
+          this.failures.next(message);
+        }
       }
-      if (!result.data.roleRequired) throw new Error('Sin sesión de RoomiGo');
-      await this.prepareSignup(session);
-    } catch (error) {
-      this.pendingError.set(this.loginError(error));
-      const metadata = session.user.user_metadata ?? {};
-      const names = String(metadata.full_name ?? metadata.name ?? '').trim().split(/\s+/);
-      this.pending.set({ email: session.user.email ?? '',
-        firstName: metadata.given_name ?? names[0] ?? '',
-        lastName: metadata.family_name ?? names.slice(1).join(' '),
-        picture: metadata.avatar_url ?? null, phone: '', session });
-    } finally {
-      this.handlingSessionId = '';
-      this.loading.set(false);
+    });
+  }
+
+  private handleResponse(credential: string, data: GoogleLoginResponse, isNew: boolean): void {
+    if (data.roleRequired && data.profile) {
+      this.pending.set({ credential, ...data.profile });
+      return;
+    }
+    if (data.session) {
+      this.pending.set(null);
+      this.signedIn.next({ user: data.session.user, isNew });
     }
   }
 
-  private async prepareSignup(session: any): Promise<void> {
-    const profilesResult = await supabase.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-    if (profilesResult.error && profilesResult.error.code !== 'PGRST116') {
-      console.error('[GoogleAuth] No se pudo consultar el perfil:', profilesResult.error);
-    }
-    const profile: SupabaseProfile | null = profilesResult.error ? null : profilesResult.data;
-    const phone = String(profile?.phone ?? profile?.mobile_phone ?? '').replace(/\D/g, '');
-    const metadata = session.user.user_metadata ?? {};
-    const fullName = String(metadata.full_name ?? metadata.name ?? '').trim().split(/\s+/).filter(Boolean);
-    const firstName = String(profile?.first_name ?? profile?.firstName ?? metadata.given_name ?? fullName[0] ?? '');
-    const lastName = String(profile?.last_name ?? profile?.lastName ?? metadata.family_name ?? fullName.slice(1).join(' '));
-    const email = String(profile?.email ?? session.user.email ?? '');
-    this.pending.set({ email, firstName, lastName, picture: metadata.avatar_url ?? null, phone, session });
+  private loadScript(): Promise<GoogleAccountsId> {
+    if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id);
+    if (this.scriptPromise) return this.scriptPromise;
+    this.scriptPromise = new Promise<GoogleAccountsId>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = GSI_SRC;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => window.google?.accounts?.id
+        ? resolve(window.google.accounts.id)
+        : reject(new Error('Google Identity Services no se inicializó.'));
+      script.onerror = () => {
+        this.scriptPromise = null;
+        reject(new Error('No se pudo cargar Google Identity Services.'));
+      };
+      document.head.appendChild(script);
+    });
+    return this.scriptPromise;
   }
-
-  private loginError(error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 0 || error.status >= 500) {
-        return 'No pudimos conectar con el servidor de RoomiGo. Tu cuenta de Google ya está verificada. Inténtalo nuevamente en unos momentos.';
-      }
-      const message = error.error?.message;
-      if (typeof message === 'string' && message.trim()) return message;
-    }
-    return 'No pudimos iniciar tu sesión en RoomiGo. Tu cuenta de Google ya está verificada; no necesitas un código por correo. Inténtalo nuevamente.';
-  }
-
 }

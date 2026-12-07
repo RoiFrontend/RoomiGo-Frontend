@@ -10,7 +10,7 @@
   height: 30px;
   place-items: center;
   padding: 0 7px;
-  color: var(--ui-text-muted, #667995);
+  color: var(--ui-text-muted, #5b6b82);
   background: var(--ui-surface, #fff);
   border: 1px solid var(--ui-border, #e1e8f1);
   border-radius: 7px;
@@ -41,7 +41,7 @@
   max-width: 300px;
   margin: 0;
   color: var(--ui-text-strong, #142b49);
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Outfit Fallback", sans-serif;
   font-size: 20px;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -49,7 +49,7 @@
 .rg-nearby-panel__copy > p:not(.rg-eyebrow) {
   max-width: 330px;
   margin: 8px 0 12px;
-  color: var(--ui-text-muted, #667995);
+  color: var(--ui-text-muted, #5b6b82);
   font-size: 11px;
   line-height: 1.6;
 }

@@ -132,6 +132,15 @@ app-root .modal-dialog {
   border-radius: 24px;
   overscroll-behavior: contain;
 }
+/* Property forms keep their vertical rhythm while using a calmer reading width. */
+app-root .publish-room-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-width: 640px !important;
+}
+app-root :is(.owner-edit-room-dialog, .admin-edit-room-dialog) {
+  width: min(520px, calc(100vw - 32px));
+  max-width: 520px !important;
+}
 app-root .modal-dialog .modal-header h2 { font-weight: 700; letter-spacing: -.025em; }
 app-root .modal-dialog .modal-header p { color: var(--ui-text-muted, #64748b); line-height: 1.65; }
 app-root :is(.empty-state, .empty-state-card) {
@@ -278,4 +287,3 @@ app-root button:focus-visible:not(:disabled) { transform: none !important; }
     border-color: var(--desktop-primary-hover) !important;
   }
 }
-

@@ -194,6 +194,14 @@
       </div>
     </div>
   </section>
+} @else if (app.detailRoomId()) {
+  <section class="rg-detail rg-detail--missing" aria-busy="true">
+    <div class="rg-detail-missing" role="status">
+      <span class="rg-detail-icon"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i></span>
+      <h1>Cargando la publicación…</h1>
+      <p>Estamos trayendo los datos de este inmueble en Abancay.</p>
+    </div>
+  </section>
 } @else {
   <section class="rg-detail rg-detail--missing">
     <div class="rg-detail-missing">

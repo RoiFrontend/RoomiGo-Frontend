@@ -5,7 +5,6 @@
       @if (app.adminTab() === 'explore') {
         <app-room-catalog></app-room-catalog>
       } @else {
-        @if (app.adminTab() === 'crud') {
         <header class="dashboard-header rg-dashboard-overview__header">
           <div>
             <p class="rg-dashboard-eyebrow">CUENTA AUTORIZADA · {{ app.auth.currentUser()?.firstName }}</p>
@@ -40,7 +39,6 @@
             <i class="fa-solid fa-wallet" aria-hidden="true"></i>
           </article>
         </div>
-        }
         <app-admin-crud></app-admin-crud>
         <app-admin-pending></app-admin-pending>
         <app-admin-reports></app-admin-reports>

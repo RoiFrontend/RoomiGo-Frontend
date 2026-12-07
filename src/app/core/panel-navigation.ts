@@ -7,7 +7,7 @@ export const PANELS = {
 } as const satisfies Record<string, { role: string; title: string; shortcut: string; tab: AppTab }>;
 
 export const TENANT_SECTIONS: Record<TenantSection, string> = {
-  ALL: 'Resumen', BOOKINGS: 'Mi vivienda y reservas', VISITS: 'Mis visitas', FAVORITES: 'Favoritos',
+  ALL: 'Resumen', BOOKINGS: 'Mi vivienda y reservas', VISITS: 'Mis visitas',
   CONFIRMED: 'Confirmadas', PENDING: 'En espera', REJECTED: 'Rechazadas', EXPLORE: 'Explorar inmuebles'
 };
 export const OWNER_SECTIONS: Record<OwnerSection, string> = {

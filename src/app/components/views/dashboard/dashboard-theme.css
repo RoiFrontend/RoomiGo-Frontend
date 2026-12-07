@@ -10,7 +10,7 @@
   background: var(--ui-panel-canvas, #f3f6fa);
 }
 :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .section-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: clamp(24px, 2.6vw, 36px);
   color: var(--ui-text-strong, #142b49);
   font-weight: 700;
@@ -47,7 +47,7 @@ app-admin-dashboard .crud-search-box { max-width: none; min-width: 0; background
 app-admin-dashboard .crud-search-input { min-width: 0; }
 app-admin-dashboard .crud-desc { max-width: 640px; }
 app-admin-dashboard .moderation-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
-app-admin-dashboard .moderation-heading h3 { margin: 0 0 8px; color: var(--ui-text-strong, #142b49); font: 500 22px/1.2 'Outfit', sans-serif; }
+app-admin-dashboard .moderation-heading h3 { margin: 0 0 8px; color: var(--ui-text-strong, #142b49); font: 500 22px/1.2 'Outfit', 'Outfit Fallback', sans-serif; }
 app-admin-dashboard .moderation-heading p { margin: 0; color: var(--ui-text-muted, #64748b); font-size: 12px; line-height: 1.5; }
 @media (max-width: 860px) {
   app-admin-dashboard .moderation-heading { align-items: flex-start; flex-direction: column; }
@@ -138,10 +138,6 @@ app-root app-admin-dashboard .admin-metric-card:nth-child(4) .metric-icon {
   color: var(--ui-warning-text, #a16207);
   background: var(--ui-tint-warning, #fff4df);
 }
-app-root app-admin-dashboard .admin-metric-card:nth-child(n) .metric-icon {
-  color: var(--ui-text-muted, #64748b);
-  background: var(--ui-surface-muted, #f1f5f9);
-}
 app-root app-admin-dashboard .admin-metric-card .metric-icon { border-radius: 12px; }
 app-root .rg-dashboard-metric:has(.fa-circle-check) {
   --metric-ink: var(--ui-success-text, #047857);
@@ -194,12 +190,4 @@ app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) :is
 @media (prefers-reduced-motion: reduce) {
   app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric { transition: none; transform: none; }
   app-root :is(app-owner-dashboard, app-admin-dashboard) :is(.owner-metric-card, .admin-metric-card) { transition: none; transform: none; }
-}
-
-/* Keep decorative dashboard icons neutral; status labels retain their meaning. */
-app-root :is(app-tenant-dashboard, app-owner-dashboard, app-admin-dashboard) .rg-dashboard-metric > i,
-app-root app-owner-dashboard .owner-metric-card:nth-child(n) .metric-icon,
-app-root app-admin-dashboard .admin-metric-card:nth-child(n) .metric-icon {
-  color: var(--ui-text-muted, #64748b);
-  background: var(--ui-surface-muted, #f1f5f9);
 }

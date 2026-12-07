@@ -1,4 +1,4 @@
-import { Component, Inject, forwardRef, input } from '@angular/core';
+import { Component, Inject, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { App } from '../../../app';
 import { FavoritesService } from '../../../core/favorites.service';
@@ -8,11 +8,9 @@ import { FavoritesService } from '../../../core/favorites.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './favorites.component.html',
-  styleUrl: './favorites.component.css',
-  host: { '[class.panel-embedded]': 'embedded()' }
+  styleUrl: './favorites.component.css'
 })
 export class FavoritesComponent {
-  readonly embedded = input(false);
   constructor(
     @Inject(forwardRef(() => App)) public app: App,
     public favorites: FavoritesService

@@ -167,13 +167,37 @@
   border: 0;
 }
 
+/* Mismo alto que el mapa para que al cargarlo no se mueva nada (CLS) */
+.rg-map-placeholder {
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ui-text-muted, #64748b);
+  background: var(--ui-surface-muted, #f8fafc);
+  font-size: 14px;
+}
+
+.rg-map-placeholder i {
+  font-size: 28px;
+  color: var(--ui-accent-text, #1264e8);
+}
+
 .rg-map-note {
   margin-top: 8px;
   color: var(--rg-muted);
   font-size: 11px;
 }
 
-.rg-neighborhood-image > img {
+.rg-neighborhood-image > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rg-neighborhood-image > picture > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -183,7 +207,7 @@
 
 @media (hover: hover) and (pointer: fine) {
 
-.rg-neighborhood-card:hover .rg-neighborhood-image > img {
+.rg-neighborhood-card:hover .rg-neighborhood-image > picture > img {
   transform: scale(1.035);
 }
 }

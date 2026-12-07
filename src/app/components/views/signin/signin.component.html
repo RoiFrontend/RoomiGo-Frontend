@@ -11,11 +11,11 @@
       </p>
     </aside>
 
-    <form class="rg-signin-card" (ngSubmit)="app.submitAuth('login')">
+    <form class="rg-signin-card" (ngSubmit)="app.submitAuth()">
       <div class="rg-signin-card__heading">
         <p class="rg-eyebrow">ACCESO A ROOMIGO</p>
         <h2>Qué bueno verte de nuevo.</h2>
-        <p>Ingresa con el correo y la contraseña de tu cuenta RoomiGo.</p>
+        <p>Entra con Google o con el correo de tu cuenta RoomiGo.</p>
       </div>
 
       @if (app.authError) {
@@ -32,8 +32,12 @@
         </div>
       }
 
+      <!-- Acceso con Google: si es la primera vez, se elige inquilino o propietario en el paso siguiente -->
       @if (app.googleAuth.enabled()) {
-        <app-google-button appearance="auth" text="continue_with" intent="login"></app-google-button>
+        <div class="rg-signin-google">
+          <app-google-button text="signin_with"></app-google-button>
+          <div class="rg-signin-divider" role="separator"><span>o con tu correo</span></div>
+        </div>
       }
 
       <label class="rg-signin-field" for="rg-signin-email">
@@ -41,7 +45,6 @@
         <span class="rg-signin-field__input">
           <img src="/figma/auth/mail.svg" alt="">
           <input id="rg-signin-email" name="email" type="email" [(ngModel)]="app.authEmail"
-            maxlength="254" pattern="[^\\s@]+@((gmail|hotmail|outlook)\\.com|([a-z0-9-]+\\.)+edu\\.pe)"
             autocomplete="email" placeholder="tu@correo.com" required>
         </span>
       </label>
@@ -61,7 +64,7 @@
 
       <div class="rg-signin-preferences">
         <label><input type="checkbox" name="remember" [(ngModel)]="app.authRememberMe"><span>Recordar mi cuenta</span></label>
-        <button type="button" (click)="app.openForgotPassword()">Olvidé mi contraseña</button>
+        <button type="button" (click)="app.openAuth('login'); app.openForgotPassword()">Olvidé mi contraseña</button>
       </div>
 
       <button class="rg-signin-submit" type="submit" [disabled]="app.authLoading">
@@ -79,7 +82,7 @@
 
       <p class="rg-signin-register">
         ¿Aún no tienes cuenta?
-        <button type="button" (click)="app.openRegistration()">Crear una cuenta</button>
+        <button type="button" (click)="app.openAuth('register')">Crear una cuenta</button>
       </p>
     </form>
   </div>
