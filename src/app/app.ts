@@ -421,16 +421,16 @@ export class App implements OnInit {
   newRoomOperation: ListingOperation = 'RENT';
   newRoomTitle = '';
   newRoomDescription = '';
-  newRoomPrice = 320;
-  newRoomDeposit = 150;
+  newRoomPrice: number | null = null;
+  newRoomDeposit: number | null = null;
   newRoomSalePrice: number | null = null;
   newRoomBedrooms: number | null = null;
   newRoomBathrooms: number | null = null;
   newRoomLandArea: number | null = null;
   newRoomType: RoomType = 'ROOM';
   newRoomBathroom = true;
-  newRoomCapacity = 1;
-  newRoomSize: number | null = 18;
+  newRoomCapacity: number | null = null;
+  newRoomSize: number | null = null;
   newRoomWifi = true;
   newRoomPets = false;
   /** Tarifa de publicación por defecto; el backend la cobra por Mercado Pago (Room.publicationFeeAmount). */
@@ -1301,16 +1301,16 @@ export class App implements OnInit {
     this.newRoomOperation = 'RENT';
     this.newRoomTitle = '';
     this.newRoomDescription = '';
-    this.newRoomPrice = 320;
-    this.newRoomDeposit = 150;
+    this.newRoomPrice: number | null = null;
+    this.newRoomDeposit: number | null = null;
     this.newRoomSalePrice = null;
     this.newRoomBedrooms = null;
     this.newRoomBathrooms = null;
     this.newRoomLandArea = null;
     this.newRoomType = 'ROOM';
     this.newRoomBathroom = true;
-    this.newRoomCapacity = 1;
-    this.newRoomSize = 18;
+    this.newRoomCapacity: number | null = null;
+    this.newRoomSize = null;
     this.newRoomWifi = true;
     this.newRoomPets = false;
     this.resetNewRoomPhotos();
@@ -1435,8 +1435,20 @@ export class App implements OnInit {
       this.showToast('Indica el precio de venta.', 'error');
       return;
     }
-    if (!forSale && !(this.newRoomPrice > 0)) {
+    if (!forSale && !(this.newRoomPrice !== null && this.newRoomPrice > 0)) {
       this.showToast('Indica la renta mensual.', 'error');
+      return;
+    }
+    if (!forSale && !(this.newRoomDeposit !== null && this.newRoomDeposit >= 0)) {
+      this.showToast('Indica el depósito de garantía.', 'error');
+      return;
+    }
+    if (!(this.newRoomCapacity !== null && this.newRoomCapacity >= 1)) {
+      this.showToast('Indica la capacidad de personas.', 'error');
+      return;
+    }
+    if (!(this.newRoomSize !== null && this.newRoomSize > 0)) {
+      this.showToast('Indica el área del inmueble.', 'error');
       return;
     }
     if (this.newRoomPropertyMode === 'manual') {
@@ -1494,8 +1506,8 @@ export class App implements OnInit {
       salePrice: forSale ? this.newRoomSalePrice : null,
       roomType: this.newRoomType,
       privateBathroom: this.newRoomBathroom,
-      capacity: this.newRoomCapacity,
-      sizeSqm: this.newRoomSize || null,
+      capacity: this.newRoomCapacity!,
+      sizeSqm: this.newRoomSize,
       bedrooms: hasRooms ? this.newRoomBedrooms : null,
       bathrooms: hasRooms ? this.newRoomBathrooms : null,
       landAreaSqm: forSale && this.newRoomType === 'HOUSE' ? this.newRoomLandArea : null,
