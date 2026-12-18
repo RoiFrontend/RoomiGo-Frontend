@@ -32,6 +32,7 @@ import { filter } from 'rxjs/operators';
 import { apiErrorMessage } from './core/api-errors';
 import { GoogleAuthService } from './core/google-auth.service';
 import { passwordWeakness } from './core/password-rules';
+import { downloadBlob } from './core/download';
 import { isAllowedRegistrationEmail, isValidEmailFormat, isWholeNumberAtLeast, passwordChecks, roomPriceError } from './core/form-rules';
 import { AppTab, TenantSection, OwnerSection, AdminSection, ViewState, urlToView, viewToUrl } from './core/view-url';
 import { CommonModule } from '@angular/common';
@@ -1020,6 +1021,7 @@ export class App implements OnInit {
           this.showToast(res.message || 'No se pudo enviar la solicitud.', 'error');
           return;
         }
+        this.analytics.trackEvent('booking_request', { room_id: room.id, months: this.bookingMonths, value: this.calculateBookingTotal(), currency: 'PEN' });
         this.closeBookingModal();
         this.showToast('Solicitud enviada. Espera la respuesta del propietario.', 'success');
         this.activeTab.set('my-bookings');
@@ -1130,6 +1132,7 @@ export class App implements OnInit {
           this.showToast(res.message || 'No se pudo enviar el pedido.', 'error');
           return;
         }
+        this.analytics.trackEvent('visit_request', { room_id: room.id });
         this.closeVisitModal();
         this.showToast('Pedido enviado. El propietario confirmará la visita.', 'success');
         this.activeTab.set('my-bookings');
@@ -2142,14 +2145,7 @@ export class App implements OnInit {
     `;
 
     const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Auditoria_Inventario_General_Abancay_${dateStr}.xls`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `Auditoria_Inventario_General_Abancay_${dateStr}.xls`);
 
     this.showToast('Auditoría del Inventario exportada a Excel exitosamente', 'success');
   }
@@ -2239,7 +2235,8 @@ export class App implements OnInit {
       doc.setFontSize(8);
       doc.setTextColor(100, 116, 139);
       doc.text(`Total de registros: ${rooms.length} · Documento generado desde RoomiGo.`, 14, finalY + 10);
-      doc.save(`Auditoria_Inventario_General_Abancay_${fileDate}.pdf`);
+      // Descarga directa del archivo (antes se abría la ventana de impresión y no se descargaba nada).
+      downloadBlob(doc.output('blob'), `Auditoria_Inventario_General_Abancay_${fileDate}.pdf`);
       this.analytics.trackEvent('export_report', { format: 'pdf', rows: rooms.length });
       this.showToast('Reporte PDF descargado exitosamente', 'success');
     } catch (err) {
@@ -2552,6 +2549,7 @@ export class App implements OnInit {
           if (res.success) {
             // Limpieza estricta de formularios y seguridad (no guardar correos ni claves en memoria de formulario)
             this.closeAuth();
+            this.analytics.trackEvent('login', { method: 'email' });
             this.showToast(`¡Bienvenido de nuevo, ${res.data.user.firstName}!`, 'success');
             if (this.auth.isAdmin()) {
               this.activeTab.set('admin-panel');
@@ -2590,6 +2588,7 @@ export class App implements OnInit {
         next: res => {
           this.authLoading = false;
           if (res.success) {
+            this.analytics.trackEvent('sign_up', { method: 'email', role: this.authRole });
             this.openEmailVerification(emailVal);
           } else {
             this.authError = res.message || 'No se pudo completar el registro. Inténtalo nuevamente.';

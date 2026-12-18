@@ -228,7 +228,7 @@ async function run() {
     }
   });
 
-  await scenario('Admin: «Descargar PDF» genera un PDF válido', async ({ page }) => {
+  await scenario('Admin: «Descargar PDF» y «Exportar a Excel» descargan archivos válidos', async ({ page }) => {
     await page.goto(BASE + '/admin/reportes');
     const button = page.getByRole('button', { name: /Descargar PDF/ });
     await expectVisible(button, 15000);
@@ -238,6 +238,10 @@ async function run() {
     assert(head === '%PDF-', `el archivo no es PDF (${head})`);
     assert(/\.pdf$/.test(download.suggestedFilename()), 'nombre sin .pdf');
     await expectToast(page, /PDF descargado/, 'success');
+    const [xls] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }),
+      page.getByRole('button', { name: /Exportar a Excel/ }).click()]);
+    assert(/\.xls$/.test(xls.suggestedFilename()), 'el Excel no se descargó con extensión .xls');
+    assert(fs.statSync(await xls.path()).size > 500, 'el Excel descargado está vacío');
   }, { session: 'admin' });
 
   await scenario('Admin: editar con renta 0 se bloquea sin llamar a la API', async ({ page, api }) => {
