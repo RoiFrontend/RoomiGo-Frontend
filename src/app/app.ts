@@ -42,6 +42,7 @@ import { AuthService } from './core/auth.service';
 import { ThemeService } from './core/theme.service';
 import { MercadoPagoService } from './core/mercado-pago.service';
 import { FavoritesService } from './core/favorites.service';
+import { AnalyticsService } from './core/analytics.service';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { MapSectionComponent } from './components/ui/map-section/map-section.component';
@@ -531,7 +532,8 @@ export class App implements OnInit {
     public favorites: FavoritesService,
     private sanitizer: DomSanitizer,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private analytics: AnalyticsService
   ) {
     this.setupUrlSync();
     this.setupGoogleSignIn();
@@ -651,6 +653,12 @@ export class App implements OnInit {
 
     // Load initial rooms for Abancay
     this.loadRooms();
+
+    this.analytics.trackPageView(this.router.url);
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(event => this.analytics.trackPageView(event.urlAfterRedirects));
 
     // ¿Volvemos de Mercado Pago? Confirmar el pago con el backend
     this.handlePaymentReturn();
