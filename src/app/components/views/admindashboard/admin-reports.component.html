@@ -18,8 +18,10 @@
         </div>
         <div class="reports-action-group">
           <button class="btn btn-sm btn-pdf-export" (click)="app.exportInventoryToPdf()"
-            title="Imprimir solo la Auditoría Detallada en PDF">
-            <i class="fa-solid fa-file-pdf"></i> Imprimir en PDF
+            [disabled]="app.pdfExporting()" [attr.aria-busy]="app.pdfExporting()"
+            title="Descargar la Auditoría Detallada en PDF">
+            <i class="fa-solid" [class.fa-file-pdf]="!app.pdfExporting()" [class.fa-spinner]="app.pdfExporting()" [class.fa-spin]="app.pdfExporting()"></i>
+            {{ app.pdfExporting() ? 'Generando PDF…' : 'Descargar PDF' }}
           </button>
           <button class="btn btn-sm btn-excel-export" (click)="app.exportInventoryToExcel()"
             title="Descargar la Auditoría Detallada en formato Excel">

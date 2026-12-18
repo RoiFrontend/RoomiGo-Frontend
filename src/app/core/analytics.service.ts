@@ -12,12 +12,20 @@ declare global {
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
   private initialized = false;
+  private lastTrackedPath: string | null = null;
 
   constructor() {
     if (typeof window === 'undefined') return;
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || ((...args: unknown[]) => window.dataLayer.push(args));
+    // gtag.js solo procesa el objeto `arguments` (no un arreglo): así lo define el fragmento oficial de Google.
+    // Con `(...args) => dataLayer.push(args)` los comandos quedan en la cola pero GA nunca envía nada.
+    if (!window.gtag) {
+      window.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+    }
     window.gtag('js', new Date());
     window.gtag('config', MEASUREMENT_ID, { send_page_view: false });
 
@@ -35,6 +43,8 @@ export class AnalyticsService {
 
   trackPageView(path: string): void {
     if (!this.initialized || !window.gtag) return;
+    if (path === this.lastTrackedPath) return;
+    this.lastTrackedPath = path;
     window.gtag('event', 'page_view', {
       page_path: path,
       page_location: window.location.href,
