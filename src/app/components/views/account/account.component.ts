@@ -107,6 +107,11 @@ export class AccountComponent implements OnInit {
     return list;
   }
 
+  /** false solo si la cuenta nació con Google y aún no creó una contraseña propia. */
+  get hasPassword(): boolean {
+    return this.auth.currentUser()?.passwordSet !== false;
+  }
+
   get phoneChanged(): boolean {
     return normalizePhone(this.auth.currentUser()?.phone) !== normalizePhone(this.phone);
   }
@@ -138,7 +143,7 @@ export class AccountComponent implements OnInit {
 
   saveProfile(): void {
     if (this.profileSaving) return;
-    if (this.phoneChanged && !this.confirmPassword) {
+    if (this.phoneChanged && this.hasPassword && !this.confirmPassword) {
       this.profileError = 'Escribe tu contraseña actual para cambiar el teléfono.';
       return;
     }
@@ -149,7 +154,7 @@ export class AccountComponent implements OnInit {
       lastName: this.lastName.trim(),
       phone: this.phone.trim(),
       profileImage: this.image,
-      currentPassword: this.phoneChanged ? this.confirmPassword : undefined
+      currentPassword: this.phoneChanged && this.hasPassword ? this.confirmPassword : undefined
     }).subscribe({
       next: () => {
         this.profileSaving = false;
@@ -188,7 +193,7 @@ export class AccountComponent implements OnInit {
   changePassword(): void {
     if (this.pwSaving) return;
     this.pwError = '';
-    if (!this.pwCurrent) {
+    if (this.hasPassword && !this.pwCurrent) {
       this.pwError = 'Escribe tu contraseña actual.';
       return;
     }
@@ -202,11 +207,14 @@ export class AccountComponent implements OnInit {
       return;
     }
     this.pwSaving = true;
+    const creating = !this.hasPassword; // tras guardar, el usuario ya figura con contraseña
     this.auth.changePassword(this.pwCurrent, this.pwNew).subscribe({
       next: () => {
         this.pwSaving = false;
         this.pwCurrent = this.pwNew = this.pwRepeat = '';
-        this.app.showToast('Contraseña actualizada. Cerramos las sesiones abiertas en otros dispositivos.', 'success');
+        this.app.showToast(creating
+          ? 'Creamos tu contraseña. Ya puedes entrar también con tu correo.'
+          : 'Contraseña actualizada. Cerramos las sesiones abiertas en otros dispositivos.', 'success');
         this.refresh();
       },
       error: err => {

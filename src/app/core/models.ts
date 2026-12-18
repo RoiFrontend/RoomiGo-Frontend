@@ -34,6 +34,8 @@ export interface User {
   email: string;
   phone?: string;
   profileImage?: string;
+  /** false si la cuenta entra solo con Google y aún no tiene contraseña propia. */
+  passwordSet?: boolean;
   role: string;
   status: string;
   createdAt?: string;

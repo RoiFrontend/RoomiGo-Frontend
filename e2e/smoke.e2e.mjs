@@ -37,6 +37,7 @@ const room = (id, extra = {}) => ({
 const ROOMS = [room(1), room(2, { title: 'Departamento amplio', roomType: 'APARTMENT', pricePerMonth: 900 })];
 const USERS = {
   tenant: { id: 10, firstName: 'Ana', lastName: 'Huamán', email: 'ana@gmail.com', phone: '987654321', role: 'ROLE_TENANT', status: 'ACTIVE' },
+  google: { id: 11, firstName: 'Luis', lastName: 'Quispe', email: 'luis@gmail.com', phone: '987654321', role: 'ROLE_TENANT', status: 'ACTIVE', passwordSet: false },
   admin: { id: 1, firstName: 'Roger', lastName: 'Admin', email: 'admin@roomigo.pe', role: 'ROLE_ADMIN', status: 'ACTIVE' }
 };
 const ok = data => ({ success: true, message: 'OK', data });
@@ -227,6 +228,42 @@ async function run() {
       'PATCH /notifications/5/read': { body: ok(null) }
     }
   });
+
+  await scenario('Mi cuenta (entró con Google): cambiar el teléfono NO pide contraseña', async ({ page, api }) => {
+    await page.goto(BASE + '/cuenta');
+    await page.locator('input[type=tel]').fill('912345678');
+    await page.getByRole('button', { name: 'Revisar cambios' }).click();
+    await expectVisible(page.getByRole('button', { name: 'Confirmar y guardar' }));
+    assert(await page.getByText('Contraseña actual').count() === 0, 'pide la contraseña a una cuenta de Google');
+    await page.getByRole('button', { name: 'Confirmar y guardar' }).click();
+    await expectToast(page, /Guardamos los cambios/, 'success');
+    const put = api.calls.find(c => c.key === 'PUT /users/me');
+    assert(put && !JSON.parse(put.body).currentPassword, 'envió currentPassword sin tenerla');
+  }, { session: 'google', overrides: { 'PUT /users/me': { body: ok({ ...USERS.google, phone: '912345678' }) }, 'GET /users/me': { body: ok(USERS.google) } } });
+
+  await scenario('Mi cuenta (entró con Google): puede crear su contraseña sin la actual', async ({ page, api }) => {
+    await page.goto(BASE + '/cuenta');
+    assert(await page.getByRole('button', { name: 'Crear contraseña' }).count() === 1, 'no ofrece «Crear contraseña»');
+    await page.locator('input[name=pwNew]').fill('Nueva456#');
+    await page.locator('input[name=pwRepeat]').fill('Nueva456#');
+    await page.getByRole('button', { name: 'Crear contraseña' }).click();
+    await expectToast(page, /Creamos tu contraseña/, 'success');
+    const put = api.calls.find(c => c.key === 'PUT /users/me/password');
+    assert(put && JSON.parse(put.body).newPassword === 'Nueva456#', 'no envió la contraseña nueva');
+  }, { session: 'google', overrides: {
+    'GET /users/me': { body: ok(USERS.google) },
+    'PUT /users/me/password': { body: ok({ accessToken: 'nuevo', tokenType: 'Bearer', user: { ...USERS.google, passwordSet: true } }) } } });
+
+  await scenario('Mi cuenta (con contraseña): cambiar el teléfono sí la pide', async ({ page, api }) => {
+    await page.goto(BASE + '/cuenta');
+    await page.locator('input[type=tel]').fill('912345678');
+    await page.getByRole('button', { name: 'Revisar cambios' }).click();
+    await expectVisible(page.getByRole('button', { name: 'Confirmar y guardar' }));
+    await page.getByRole('button', { name: 'Confirmar y guardar' }).click();
+    await expectVisible(page.locator('.rg-account-error'));
+    assert(/contraseña actual/i.test(await page.locator('.rg-account-error').innerText()), 'no pidió la contraseña');
+    assert(!api.calls.some(c => c.key === 'PUT /users/me'), 'llamó a la API sin contraseña');
+  }, { session: 'tenant', overrides: { 'GET /users/me': { body: ok(USERS.tenant) } } });
 
   await scenario('Admin: «Descargar PDF» y «Exportar a Excel» descargan archivos válidos', async ({ page }) => {
     await page.goto(BASE + '/admin/reportes');

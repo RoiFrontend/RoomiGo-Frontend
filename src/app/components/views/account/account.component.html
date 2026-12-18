@@ -44,7 +44,7 @@
         <label class="rg-account-field">
           <span>Celular</span>
           <input type="tel" [(ngModel)]="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="985 660 123" [disabled]="confirming()">
-          <small>Se muestra cuando confirmas una reserva o una visita. Cambiarlo pide tu contraseña.</small>
+          <small>Se muestra cuando confirmas una reserva o una visita.@if (hasPassword) { Cambiarlo pide tu contraseña. }</small>
         </label>
         <label class="rg-account-field">
           <span>Correo</span>
@@ -72,7 +72,7 @@
               </li>
             }
           </ul>
-          @if (phoneChanged) {
+          @if (phoneChanged && hasPassword) {
             <label class="rg-account-field">
               <span>Contraseña actual</span>
               <input type="password" [(ngModel)]="confirmPassword" autocomplete="current-password" (keyup.enter)="saveProfile()">
@@ -103,16 +103,18 @@
       <div class="rg-account-card__head">
         <div>
           <h2 id="account-password-title">Contraseña</h2>
-          <p>Al cambiarla se cierran las sesiones abiertas en otros dispositivos.</p>
+          @if (hasPassword) { <p>Al cambiarla se cierran las sesiones abiertas en otros dispositivos.</p> } @else { <p>Entraste con Google. Crea una contraseña si también quieres entrar con tu correo.</p> }
         </div>
         <span class="rg-account-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
       </div>
       <form class="rg-account-stack" (ngSubmit)="changePassword()">
         <input type="email" class="rg-account-hidden" [value]="auth.currentUser()?.email || ''" autocomplete="username" tabindex="-1" aria-hidden="true">
-        <label class="rg-account-field">
-          <span>Contraseña actual</span>
-          <input type="password" [(ngModel)]="pwCurrent" name="pwCurrent" autocomplete="current-password">
-        </label>
+        @if (hasPassword) {
+          <label class="rg-account-field">
+            <span>Contraseña actual</span>
+            <input type="password" [(ngModel)]="pwCurrent" name="pwCurrent" autocomplete="current-password">
+          </label>
+        }
         <label class="rg-account-field">
           <span>Contraseña nueva</span>
           <input type="password" [(ngModel)]="pwNew" name="pwNew" autocomplete="new-password">
@@ -126,8 +128,8 @@
           <p class="rg-account-error" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ pwError }}</p>
         }
         <div class="rg-account-actions">
-          <button type="submit" class="rg-account-btn" [disabled]="pwSaving || !pwCurrent || !pwNew || !pwRepeat">
-            @if (pwSaving) { <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Guardando… } @else { Cambiar contraseña }
+          <button type="submit" class="rg-account-btn" [disabled]="pwSaving || (hasPassword && !pwCurrent) || !pwNew || !pwRepeat">
+            @if (pwSaving) { <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Guardando… } @else if (hasPassword) { Cambiar contraseña } @else { Crear contraseña }
           </button>
         </div>
       </form>
