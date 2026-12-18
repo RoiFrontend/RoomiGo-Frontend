@@ -6,13 +6,16 @@
  */
 export function getApiBaseUrl(): string {
   if (typeof window !== 'undefined') {
-    const custom = (window as any).__ROOMIX_API_URL__ || localStorage.getItem('ROOMIX_API_URL');
+    const hostname = window.location.hostname;
+    const isLocal = !hostname || hostname === 'localhost' || hostname === '127.0.0.1';
+    // La URL personalizada solo se acepta en desarrollo: en producción, un valor plantado en
+    // localStorage desviaría las peticiones (con el token de sesión) a otro servidor.
+    const custom = isLocal ? ((window as any).__ROOMIX_API_URL__ || localStorage.getItem('ROOMIX_API_URL')) : null;
     if (custom) {
       return custom.replace(/\/+$/, '');
     }
 
-    const hostname = window.location.hostname;
-    if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
+    if (!isLocal) {
       // En Vercel o dominio externo, usamos ruta relativa '/api/v1'
       // que vercel.json redirige al backend público de Render.
       return '/api/v1';

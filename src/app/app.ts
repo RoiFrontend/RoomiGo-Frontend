@@ -32,6 +32,7 @@ import { filter } from 'rxjs/operators';
 import { apiErrorMessage } from './core/api-errors';
 import { GoogleAuthService } from './core/google-auth.service';
 import { passwordWeakness } from './core/password-rules';
+import { isAllowedRegistrationEmail, isValidEmailFormat, isWholeNumberAtLeast, passwordChecks, roomPriceError } from './core/form-rules';
 import { AppTab, TenantSection, OwnerSection, AdminSection, ViewState, urlToView, viewToUrl } from './core/view-url';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -1155,8 +1156,10 @@ export class App implements OnInit {
         if (res.success) {
           const text = { CONFIRMED: 'Visita confirmada. Avisamos a la persona interesada.',
             DECLINED: 'Avisamos que no puedes en esa fecha.', CANCELLED: 'Visita cancelada.', PENDING: '' }[status];
-          this.showToast(text, 'success');
+          if (text) this.showToast(text, 'success');
           this.loadVisits();
+        } else {
+          this.showToast(res.message || 'No se pudo actualizar la visita.', 'error');
         }
       },
       error: err => {
@@ -1195,7 +1198,11 @@ export class App implements OnInit {
   }
 
   submitReview(): void {
-    if (!this.reviewBookingId) return;
+    if (!this.reviewBookingId || this.reviewSubmitting) return;
+    if (!(this.reviewRating >= 1 && this.reviewRating <= 5)) {
+      this.showToast('Elige una calificación de 1 a 5 estrellas.', 'error');
+      return;
+    }
     if (!this.reviewComment.trim()) {
       this.showToast('Escribe una opinión sobre tu estadía en el cuarto', 'error');
       return;
@@ -1213,12 +1220,13 @@ export class App implements OnInit {
           this.closeReviewModal();
           this.showToast('¡Reseña publicada exitosamente!', 'success');
           this.loadRooms();
+        } else {
+          this.showToast(res.message || 'No se pudo publicar la reseña.', 'error');
         }
       },
       error: err => {
         this.reviewSubmitting = false;
-        const msg = err.error?.message || 'Error al publicar la reseña';
-        this.showToast(msg, 'error');
+        this.showToast(apiErrorMessage(err, 'Error al publicar la reseña'), 'error');
       }
     });
   }
@@ -1438,21 +1446,23 @@ export class App implements OnInit {
       return;
     }
     const forSale = this.newRoomOperation === 'SALE';
-    if (forSale && !(this.newRoomSalePrice && this.newRoomSalePrice > 0)) {
-      this.showToast('Indica el precio de venta.', 'error');
+    const priceError = roomPriceError({ forSale, pricePerMonth: this.newRoomPrice,
+      depositPrice: this.newRoomDeposit, salePrice: this.newRoomSalePrice });
+    if (priceError) {
+      this.showToast(priceError, 'error');
       return;
     }
-    if (!forSale && !(this.newRoomPrice !== null && this.newRoomPrice > 0)) {
-      this.showToast('Indica la renta mensual.', 'error');
+    if (!isWholeNumberAtLeast(this.newRoomCapacity, 1)) {
+      this.showToast('Indica la capacidad de personas (número entero, mínimo 1).', 'error');
       return;
     }
-    if (!forSale && !(this.newRoomDeposit !== null && this.newRoomDeposit >= 0)) {
-      this.showToast('Indica el depósito de garantía.', 'error');
-      return;
-    }
-    if (!(this.newRoomCapacity !== null && this.newRoomCapacity >= 1)) {
-      this.showToast('Indica la capacidad de personas.', 'error');
-      return;
+    if (this.newRoomType !== 'ROOM') {
+      for (const [value, label] of [[this.newRoomBedrooms, 'dormitorios'], [this.newRoomBathrooms, 'baños']] as const) {
+        if (value !== null && value !== undefined && !isWholeNumberAtLeast(value, 0)) {
+          this.showToast(`El número de ${label} debe ser un entero de 0 o más.`, 'error');
+          return;
+        }
+      }
     }
     if (!(this.newRoomSize !== null && this.newRoomSize > 0)) {
       this.showToast('Indica el área del inmueble.', 'error');
@@ -1535,8 +1545,7 @@ export class App implements OnInit {
       },
       error: err => {
         this.newRoomSubmitting = false;
-        const msg = err.error?.message || 'Error al publicar';
-        this.showToast(msg, 'error');
+        this.showToast(apiErrorMessage(err, 'Error al publicar'), 'error');
       }
     });
   }
@@ -1670,18 +1679,16 @@ export class App implements OnInit {
   }
 
   saveOwnerEditRoom(): void {
-    if (!this.ownerEditingRoom) return;
+    if (!this.ownerEditingRoom || this.ownerEditSaving) return;
     if (!this.ownerEditTitle.trim()) {
       this.showToast('El título del cuarto es obligatorio', 'error');
       return;
     }
     const forSale = isForSale(this.ownerEditingRoom);
-    if (forSale && !(this.ownerEditSalePrice && this.ownerEditSalePrice > 0)) {
-      this.showToast('El precio de venta debe ser mayor a 0', 'error');
-      return;
-    }
-    if (!forSale && this.ownerEditPrice <= 0) {
-      this.showToast('El precio mensual debe ser mayor a 0', 'error');
+    const priceError = roomPriceError({ forSale, pricePerMonth: this.ownerEditPrice,
+      depositPrice: this.ownerEditDeposit, salePrice: this.ownerEditSalePrice });
+    if (priceError) {
+      this.showToast(priceError, 'error');
       return;
     }
     if (this.ownerEditPhotosProcessing > 0) {
@@ -1720,6 +1727,8 @@ export class App implements OnInit {
           this.showToast(`Publicación «${title}» actualizada.`, 'success');
           this.loadOwnerData();
           this.loadRooms();
+        } else {
+          this.showToast(res.message || 'No se pudo actualizar la publicación.', 'error');
         }
       },
       error: err => {
@@ -1847,8 +1856,13 @@ export class App implements OnInit {
   }
 
   rejectRoom(room: Room): void {
-    const reason = prompt('Motivo del rechazo de publicación:', 'Comprobante Yape/Plin no verificado o datos incompletos');
-    if (reason === null) return;
+    const input = prompt('Motivo del rechazo de publicación:', 'Comprobante Yape/Plin no verificado o datos incompletos');
+    if (input === null) return;
+    const reason = input.trim();
+    if (!reason) {
+      this.showToast('Escribe el motivo del rechazo: el propietario lo recibe en su aviso.', 'error');
+      return;
+    }
 
     this.api.rejectRoom(room.id, reason).subscribe({
       next: res => {
@@ -1960,9 +1974,15 @@ export class App implements OnInit {
   }
 
   saveAdminEditRoom(): void {
-    if (!this.adminEditingRoom) return;
+    if (!this.adminEditingRoom || this.adminEditSaving) return;
     if (!this.adminEditTitle.trim()) {
       this.showToast('El título del anuncio es obligatorio', 'error');
+      return;
+    }
+    const priceError = roomPriceError({ forSale: isForSale(this.adminEditingRoom),
+      pricePerMonth: this.adminEditPrice, depositPrice: this.adminEditDeposit, salePrice: this.adminEditSalePrice });
+    if (priceError) {
+      this.showToast(priceError, 'error');
       return;
     }
     this.adminEditSaving = true;
@@ -1986,6 +2006,8 @@ export class App implements OnInit {
           this.showToast(`¡Anuncio #${roomId} actualizado correctamente por el Administrador!`, 'success');
           this.loadAdminData();
           this.loadRooms();
+        } else {
+          this.showToast(res.message || 'No se pudo actualizar el anuncio.', 'error');
         }
       },
       error: err => {
@@ -2436,20 +2458,22 @@ export class App implements OnInit {
     });
   }
 
+  // Mismas reglas que el backend (core/form-rules.ts): antes «Ñ»/«Á» contaban como mayúscula aquí
+  // pero no en el backend, y el registro fallaba con un error de validación genérico.
   authPasswordHasMinLength(): boolean {
-    return this.authPassword.length >= 8;
+    return passwordChecks(this.authPassword).minLength;
   }
 
   authPasswordHasUppercase(): boolean {
-    return /[A-ZÁÉÍÓÚÜÑ]/.test(this.authPassword);
+    return passwordChecks(this.authPassword).uppercase;
   }
 
   authPasswordHasNumber(): boolean {
-    return /\d/.test(this.authPassword);
+    return passwordChecks(this.authPassword).number;
   }
 
   authPasswordHasSpecialCharacter(): boolean {
-    return /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\d\s]/.test(this.authPassword);
+    return passwordChecks(this.authPassword).symbol;
   }
 
   authPasswordIsValid(): boolean {
@@ -2464,9 +2488,7 @@ export class App implements OnInit {
   }
 
   isAllowedEmail(value: string): boolean {
-    const email = (value || '').trim().toLowerCase();
-    return /^[^\s@]+@(gmail|hotmail|outlook)\.com$/.test(email)
-      || /^[^\s@]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.edu\.pe$/.test(email);
+    return isAllowedRegistrationEmail(value);
   }
 
   submitAuth(mode: 'login' | 'register'): void {
@@ -2487,15 +2509,11 @@ export class App implements OnInit {
       if (!lastName || lastName.length < 2 || lastName.length > 50) errors.lastName = 'Por favor, ingresa tu apellido.';
       if (!this.authRole) errors.role = 'Selecciona si buscas cuarto o tienes cuartos.';
       if (!/^\d{9}$/.test(phone)) errors.phone = 'Ingresa tu número de celular de 9 dígitos.';
-      if (!this.isAllowedEmail(emailVal)) errors.email = 'Ingresa un correo electrónico válido.';
+      if (!isValidEmailFormat(emailVal)) errors.email = 'Ingresa un correo electrónico válido.';
+      else if (!this.isAllowedEmail(emailVal)) errors.email = 'Usa Gmail, Hotmail, Outlook o tu correo institucional .edu.pe.';
       if (!this.authPasswordIsValid()) errors.password = 'La contraseña debe cumplir con los 4 requisitos de seguridad.';
       if (!this.authConfirmPassword) errors.confirmPassword = 'Confirma tu contraseña.';
       else if (passwordVal !== this.authConfirmPassword) errors.confirmPassword = 'Las contraseñas no coinciden';
-
-      if (errors.phone) errors.phone = 'Ingresa tu n\u00famero de celular de 9 d\u00edgitos.';
-      if (errors.email) errors.email = 'Ingresa un correo electr\u00f3nico v\u00e1lido.';
-      if (errors.password) errors.password = 'La contrase\u00f1a debe cumplir con los 4 requisitos de seguridad.';
-      if (errors.confirmPassword && !this.authConfirmPassword) errors.confirmPassword = 'Confirma tu contrase\u00f1a.';
 
       if (Object.keys(errors).length) {
         this.showFirstAuthFieldError(errors);
@@ -2515,52 +2533,15 @@ export class App implements OnInit {
       this.authError = 'Por favor ingresa tu correo electrónico.';
       return;
     }
-    // Validación básica de formato de correo
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(emailVal)) {
+    // Al iniciar sesión solo se valida el formato: la restricción de dominios es solo para registrarse
+    // (si no, cuentas existentes con otros dominios no podían entrar).
+    if (!isValidEmailFormat(emailVal)) {
       this.authError = 'El formato del correo electrónico no es válido.';
-      return;
-    }
-    if (!this.isAllowedEmail(emailVal)) {
-      this.authError = 'Usa Gmail, Hotmail, Outlook o tu correo institucional terminado en .edu.pe.';
       return;
     }
     if (!passwordVal) {
       this.authError = 'Por favor ingresa tu contraseña.';
       return;
-    }
-
-    if (isRegister) {
-      const firstName = this.authFirstName.trim();
-      const lastName = this.authLastName.trim();
-      if (!firstName || !lastName) {
-        this.authError = 'Por favor ingresa tu nombre y apellido.';
-        return;
-      }
-      if (firstName.length < 2 || lastName.length < 2) {
-        this.authError = 'El nombre y el apellido deben tener al menos 2 caracteres.';
-        return;
-      }
-      if (firstName.length > 50 || lastName.length > 50) {
-        this.authError = 'El nombre y el apellido no pueden superar los 50 caracteres.';
-        return;
-      }
-      if (passwordVal.length < 8) {
-        this.authError = 'La contraseña debe tener al menos 8 caracteres.';
-        return;
-      }
-      if (!this.authPasswordIsValid()) {
-        this.authError = 'La contraseña debe tener 8 caracteres e incluir una mayúscula, un número y un símbolo.';
-        return;
-      }
-      if (!this.authConfirmPassword) {
-        this.authError = 'Por favor confirma tu contraseña.';
-        return;
-      }
-      if (passwordVal !== this.authConfirmPassword) {
-        this.authError = 'Las contraseñas no coinciden. Por favor verifica ambos campos.';
-        return;
-      }
     }
 
     this.authLoading = true;
@@ -2582,7 +2563,10 @@ export class App implements OnInit {
               this.activeTab.set('my-bookings');
               this.loadTenantBookings();
             }
+          } else {
+            this.authError = res.message || 'No se pudo iniciar sesión. Inténtalo de nuevo.';
           }
+          this.cdr.markForCheck();
         },
         error: err => {
           this.authLoading = false;
@@ -2600,7 +2584,7 @@ export class App implements OnInit {
         lastName: this.authLastName.trim(),
         email: emailVal,
         password: passwordVal,
-        phone: this.authPhone.trim(),
+        phone: this.sanitizeAuthPhone(this.authPhone),
         role: this.authRole as UserRole
       }).subscribe({
         next: res => {
@@ -2610,6 +2594,7 @@ export class App implements OnInit {
           } else {
             this.authError = res.message || 'No se pudo completar el registro. Inténtalo nuevamente.';
           }
+          this.cdr.markForCheck();
         },
         error: err => {
           this.authLoading = false;
@@ -2617,6 +2602,7 @@ export class App implements OnInit {
           this.authError = err.status === 409
             ? (err.error?.message || 'Este correo ya está registrado. Inicia sesión o utiliza otro correo.')
             : (details || err.error?.message || 'Error al registrar la cuenta');
+          this.cdr.markForCheck();
         }
       });
     }
@@ -2895,11 +2881,17 @@ export class App implements OnInit {
   // TOAST NOTIFICATIONS
   // ==========================================
   showToast(message: string, type: 'success' | 'error' | 'info' = 'info'): void {
+    if (!message?.trim()) return; // nunca mostrar un aviso vacío
     if (this.toastTimeout) clearTimeout(this.toastTimeout);
     this.toast.set({ message, type });
+    // La app no usa zone.js: los flags normales (bookingSubmitting, visitSubmitting, ownerEditSaving…) que
+    // cambian dentro de una respuesta HTTP no repintan los modales por sí solos. Todos esos flujos terminan
+    // en un aviso, así que aquí se pide el repintado (antes el botón quedaba en «Registrando…» tras un error).
+    this.cdr.markForCheck();
+    // Los errores quedan más tiempo: suelen explicar qué corregir.
     this.toastTimeout = setTimeout(() => {
       this.toast.set(null);
-    }, 4000);
+    }, type === 'error' ? 7000 : 4000);
   }
 
   // ==========================================

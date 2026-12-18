@@ -22,6 +22,8 @@ export class NotificationService {
   readonly items = signal<AppNotification[]>([]);
   readonly unreadCount = signal<number>(0);
   readonly loading = signal<boolean>(false);
+  /** La última carga de la lista falló (se muestra «reintentar» en vez de «no tienes notificaciones»). */
+  readonly loadError = signal<boolean>(false);
   readonly panelOpen = signal<boolean>(false);
 
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -59,6 +61,7 @@ export class NotificationService {
 
   loadList(): void {
     this.loading.set(true);
+    this.loadError.set(false);
     this.http.get<ApiResponse<PageResponse<AppNotification>>>(this.baseUrl, {
       headers: this.auth.getAuthHeaders(), params: { page: 0, size: 20 }
     }).subscribe({
@@ -67,7 +70,10 @@ export class NotificationService {
         this.loading.set(false);
         this.refreshCount();
       },
-      error: () => this.loading.set(false)
+      error: () => {
+        this.loading.set(false);
+        this.loadError.set(true);
+      }
     });
   }
 
@@ -86,14 +92,26 @@ export class NotificationService {
     this.items.update(list => list.map(n => (n.id === notification.id ? { ...n, read: true } : n)));
     this.unreadCount.update(c => Math.max(0, c - 1));
     this.http.patch(`${this.baseUrl}/${notification.id}/read`, null, { headers: this.auth.getAuthHeaders() })
-      .subscribe({ error: () => this.refreshCount() });
+      .subscribe({
+        error: () => {
+          // No se guardó: se deshace el cambio para que la lista y el contador coincidan con el servidor.
+          this.items.update(list => list.map(n => (n.id === notification.id ? { ...n, read: false } : n)));
+          this.refreshCount();
+        }
+      });
   }
 
   markAllAsRead(): void {
+    const previous = this.items();
     this.items.update(list => list.map(n => ({ ...n, read: true })));
     this.unreadCount.set(0);
     this.http.patch(`${this.baseUrl}/read-all`, null, { headers: this.auth.getAuthHeaders() })
-      .subscribe({ error: () => this.refreshCount() });
+      .subscribe({
+        error: () => {
+          this.items.set(previous);
+          this.refreshCount();
+        }
+      });
   }
 
   private start(): void {

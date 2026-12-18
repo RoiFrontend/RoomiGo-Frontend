@@ -37,11 +37,19 @@
         @if (!n.read) {<span class="nb-dot" aria-label="Sin leer"></span>}
       </button>
       } @empty {
+      @if (notifications.loadError()) {
+      <div class="nb-empty" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p>No pudimos cargar tus notificaciones.</p>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="notifications.loadList()">Reintentar</button>
+      </div>
+      } @else {
       <div class="nb-empty">
         <i class="fa-regular fa-bell-slash" aria-hidden="true"></i>
         <p>No tienes notificaciones todavía.</p>
         <small>Aquí verás tus solicitudes, aprobaciones y pagos.</small>
       </div>
+      }
       }
       }
     </div>

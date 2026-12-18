@@ -1,7 +1,7 @@
 <!-- ==================== TOAST NOTIFICATION ==================== -->
 <div role="region" aria-label="Avisos del sistema" aria-live="polite">
   @if (app.toast(); as t) {
-  <div class="toast-banner" [class]="'toast-banner toast-' + t.type">
+  <div class="toast-banner" [class]="'toast-banner toast-' + t.type" [attr.role]="t.type === 'error' ? 'alert' : 'status'">
     <div class="toast-icon" aria-hidden="true">
       @if (t.type === 'success') { <i class="fa-solid fa-check"></i> }
       @else if (t.type === 'error') { <i class="fa-solid fa-exclamation"></i> }
