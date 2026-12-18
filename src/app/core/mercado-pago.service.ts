@@ -6,6 +6,14 @@ import { AuthService } from './auth.service';
 import { ApiResponse, CheckoutSession, PaymentStatusResult } from './models';
 import { getApiBaseUrl } from './api-config';
 
+export function validateCheckout(session: CheckoutSession): CheckoutSession {
+  const url = new URL(session.checkoutUrl);
+  if (url.origin !== 'https://www.mercadopago.com.pe' || url.username || url.password) {
+    throw new Error('Mercado Pago no devolvió un enlace de pago válido para Perú.');
+  }
+  return session;
+}
+
 /** Parámetros con los que Mercado Pago devuelve al comprador desde Checkout Pro. */
 export interface CheckoutReturnParams {
   paymentId: string | null;
@@ -34,14 +42,14 @@ export class MercadoPagoService {
   startBookingCheckout(reservationId: number): Observable<CheckoutSession> {
     return this.http.post<ApiResponse<CheckoutSession>>(`${this.baseUrl}/checkout/bookings/${reservationId}`, null, {
       headers: this.auth.getAuthHeaders()
-    }).pipe(map(res => res.data));
+    }).pipe(map(res => validateCheckout(res.data)));
   }
 
   /** Crea el checkout de la tarifa de publicación de un cuarto. */
   startPublicationCheckout(roomId: number): Observable<CheckoutSession> {
     return this.http.post<ApiResponse<CheckoutSession>>(`${this.baseUrl}/checkout/rooms/${roomId}/publication`, null, {
       headers: this.auth.getAuthHeaders()
-    }).pipe(map(res => res.data));
+    }).pipe(map(res => validateCheckout(res.data)));
   }
 
   /** Pide al backend que consulte y concilie el pago con el que volvió el usuario. */
