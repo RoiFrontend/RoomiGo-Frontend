@@ -43,11 +43,12 @@ export class AnalyticsService {
 
   trackPageView(path: string): void {
     if (!this.initialized || !window.gtag) return;
+    path = path.split(/[?#]/, 1)[0];
     if (path === this.lastTrackedPath) return;
     this.lastTrackedPath = path;
     window.gtag('event', 'page_view', {
       page_path: path,
-      page_location: window.location.href,
+      page_location: window.location.origin + path,
       page_title: document.title
     });
   }

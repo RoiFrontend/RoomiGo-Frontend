@@ -32,6 +32,7 @@ describe('AnalyticsService', () => {
     analytics.trackPageView('/');
     analytics.trackPageView('/');
     analytics.trackPageView('/buscar');
+    analytics.trackPageView('/buscar?token=privado#detalle');
     analytics.trackPageView('/');
     expect(pageViews()).toBe(3);
   });
