@@ -42,6 +42,8 @@ import { AuthService } from './core/auth.service';
 import { ThemeService } from './core/theme.service';
 import { MercadoPagoService } from './core/mercado-pago.service';
 import { FavoritesService } from './core/favorites.service';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { MapSectionComponent } from './components/ui/map-section/map-section.component';
 import {
   MAX_PHOTOS,
@@ -2116,6 +2118,82 @@ export class App implements OnInit {
   }
 
   exportInventoryToPdf(): void {
+    const rooms = this.adminAllRooms();
+    if (!rooms || rooms.length === 0) {
+      this.showToast('No hay datos en el inventario para descargar', 'info');
+      return;
+    }
+
+    const now = new Date();
+    const fileDate = now.toISOString().slice(0, 10);
+    const dateFormatted = now.toLocaleDateString('es-PE', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+    const adminUser = this.auth.currentUser();
+    const adminName = adminUser
+      ? `${adminUser.firstName || ''} ${adminUser.lastName || ''}`.trim()
+      : 'Administrador General';
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+    doc.setProperties({
+      title: 'Auditoría del Inventario General - RoomiGo',
+      subject: 'Reporte de inventario',
+      author: adminName,
+      creator: 'RoomiGo'
+    });
+    doc.setTextColor(0, 82, 255);
+    doc.setFontSize(18);
+    doc.setFont('helvetica', 'bold');
+    doc.text('ROOMIGO · APURÍMAC', 14, 16);
+    doc.setTextColor(71, 85, 105);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Auditoría del inventario · ${dateFormatted} · ${adminName}`, 14, 23);
+    doc.setDrawColor(0, 82, 255);
+    doc.setLineWidth(0.6);
+    doc.line(14, 27, 283, 27);
+
+    autoTable(doc, {
+      startY: 33,
+      head: [['ID', 'Habitación / Inmueble', 'Propietario', 'Dirección', 'Precio / Mes', 'Billetera', 'Código Op.', 'Estado']],
+      body: rooms.map(room => [
+        `#${room.id}`,
+        room.title || 'Sin título',
+        room.ownerName || 'Propietario',
+        room.propertyAddress || 'Abancay',
+        `S/. ${Number(room.pricePerMonth || 0).toFixed(2)}`,
+        room.paymentMethod || 'YAPE',
+        room.paymentReference || 'N/A',
+        room.status === 'AVAILABLE' ? 'Disponible' : (room.status === 'RENTED' ? 'Alquilado' : room.status)
+      ]),
+      theme: 'grid',
+      headStyles: { fillColor: [0, 82, 255], textColor: 255, fontStyle: 'bold' },
+      alternateRowStyles: { fillColor: [248, 250, 252] },
+      styles: { font: 'helvetica', fontSize: 8, cellPadding: 2.5, overflow: 'linebreak' },
+      columnStyles: {
+        0: { cellWidth: 13, halign: 'center' },
+        1: { cellWidth: 45 },
+        2: { cellWidth: 35 },
+        3: { cellWidth: 53 },
+        4: { cellWidth: 25, halign: 'right' },
+        5: { cellWidth: 24, halign: 'center' },
+        6: { cellWidth: 30, halign: 'center' },
+        7: { cellWidth: 25, halign: 'center' }
+      },
+      margin: { left: 14, right: 14 }
+    });
+
+    const finalY = (doc as any).lastAutoTable?.finalY || 40;
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    doc.text(`Total de registros: ${rooms.length} · Documento generado desde RoomiGo.`, 14, finalY + 10);
+    doc.save(`Auditoria_Inventario_General_Abancay_${fileDate}.pdf`);
+    this.showToast('Reporte PDF descargado exitosamente', 'success');
+  }
+
+  private exportInventoryToPdfLegacy(): void {
     const rooms = this.adminAllRooms();
     if (!rooms || rooms.length === 0) {
       this.showToast('No hay datos en el inventario para imprimir', 'info');
